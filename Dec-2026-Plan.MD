@@ -159,7 +159,7 @@ Each item is a checkbox. File paths point to where the change goes.
 
 ### 6.2 Changes (restrained, not over the top)
 - [ ] **Moodboard first.** Collect 5–10 sites, game UIs, posters or menus I like, and note what I like about each before changing anything.
-- [ ] **A signature colour from my own work.** For example, the cryo blue or a HUD colour from Untitled Shooter, or a warm lamplight or lava orange from Caved In or Snaked Together. Use one accent and one secondary colour, and keep contrast at WCAG AA or better.
+- [ ] **A signature colour from my own work or my own space (see 6.4).** For example, the cryo blue or a HUD colour from Untitled Shooter, or a warm lamplight or lava orange from Caved In or Snaked Together. Use one accent and one secondary colour, and keep contrast at WCAG AA or better.
 - [ ] **A heading font with character.** Pair a condensed or slightly retro display face (a nod to retro FPS menus) with a readable body font. Keep Inter for body text or swap it for something warmer. Test both themes.
 - [ ] **Drop the boxed hero panel.** Let the avatar and name sit directly on the page, or over a full-width gameplay still or muted loop.
 - [ ] **Vary the layout.** Big alternating image/text rows for featured games instead of a uniform grid.
@@ -178,6 +178,37 @@ Since the home page now shows the 3D model by default, my real face should be vi
 - [ ] Use a small thumbnail (see 7.2), not the full-size photo.
 - [ ] Style it in `css/header-and-profile.css` with `border-radius: 50%` and a thin accent ring that matches the hero avatar.
 - [ ] Check it on mobile: the name and photo should stay on one line next to the theme toggle.
+
+### 6.4 Palette and motifs taken from my own room
+Looking at photos of my desk and room over the years, a few things are consistent enough to count as genuine taste rather than a trend. That makes them a better source for the "signature colour" in 6.2 than anything picked from a palette generator.
+
+What keeps showing up:
+- **Sage / pistachio green walls,** the same from childhood to now. This is the strongest signal.
+- **Warm pine wood with black,** in the desk top, black legs and black shelf brackets.
+- **Deep, dusty blue as the accent,** in the chair (bright cyan as a kid, navy now), the slate-blue keycaps, the drink bottle, the controller and the night-sky Halo wallpaper. So blue is genuinely mine; the problem today is only that it's the stock Tailwind sky-blue. A deeper, greyer blue keeps the familiarity without the SaaS look.
+- **A topographic contour-line pattern** on the desk mat.
+- **Flat, layered silhouette art** (the framed Halo Infinite poster: muted greens, simple shapes, one figure).
+- **A shelf of things I like:** WALL-E, Master Chief, LEGO, Minecraft, a Mario block, basketball trophies, plus Terraria, Skylanders and Sydney Kings posters from when I was younger.
+
+Suggested direction (pick from this, don't use all of it):
+- [ ] **Light theme: "sage room".** Background a pale sage instead of white or grey, near-black green text, deep navy accent, wood tone only for small decorative details.
+- [ ] **Dark theme: "night sky".** Background a deep navy instead of slate, off-white text, sage green as the accent (links, rings, focus states), with a warm wood tone as an occasional secondary.
+- [ ] Starting values to test (contrast ratios checked against the backgrounds):
+
+  | Role | Light theme | Dark theme |
+  |---|---|---|
+  | Background | `#eef2e6` (pale sage) | `#121a26` (deep navy) |
+  | Text | `#1f2a24` (13.1:1) | `#e8ede2` (14.7:1) |
+  | Accent | `#2c4a78` dusty navy (7.8:1) | `#a9c98f` sage (9.5:1) |
+  | Secondary / wood | `#8a5526` for text (5.4:1); `#c98a4b` is decorative only (2.6:1) | `#d9a066` (7.6:1) |
+  | Muted blue (tags, borders) | n/a | `#7f9bc4` (6.1:1) |
+
+  These are a starting point. Adjust by eye against real screenshots, and recheck contrast after any change.
+- [ ] **Contour lines as the one background texture.** A very faint topographic SVG pattern behind the hero or section breaks (low opacity, no animation). It is personal, quietly "map / level design" themed, and much less generic than a gradient glow. Make my own SVG rather than copying the mat's pattern.
+- [ ] **Layered silhouette shapes for one spot only,** for example a section divider or the 404 page, in the flat style of the poster I like. Draw my own shapes; don't use any game's artwork.
+- [ ] **A small "on my shelf" line in the About section** instead of a generic interests list: what got me into games as a kid, what I play now, and the basketball. Text only. Don't put other companies' characters or logos on the site as decoration.
+- [ ] **Optional: a desk photo or a short "setup" note** (MacBook Air at school, then laptop and monitor, then a PC I built myself). A built-it-myself PC is a nice human detail for a games developer. If I use a photo, crop it to the desk, check nothing private is visible, and strip EXIF location data before committing. Don't commit the originals to this public repo.
+- [ ] **Keep it restrained:** colour swap first, then at most the contour texture. Live with that for a week before adding anything else.
 
 ---
 
