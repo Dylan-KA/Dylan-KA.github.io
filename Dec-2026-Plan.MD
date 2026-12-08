@@ -222,34 +222,36 @@ Suggested direction (pick from this, don't use all of it):
 ### 6.5 Image slider and full-screen viewer
 The slider is used on 11 project pages (`Scripts/ImageCarousel.js`, styles in `css/utilities.css`, markup copied into each page). It works, but it looks like a stock widget and has some real problems.
 
+**Done 8 Dec 2026.** Every bug below is fixed and the slider is rebuilt as one shared component: `_includes/components/gallery.njk`, `Scripts/Gallery.js` and `css/gallery.css`. Each page lists its screenshots in front matter (`gallery:`). The slider loads 1280px copies and the thumbnails 320px copies from a `sized/` folder next to each screenshot (`npm run gallery` makes them); full screen loads the original. `Scripts/ImageCarousel.js` is gone.
+
 **Bugs to fix first**
-- [ ] **Autoplay stacks up.** Pressing Escape when full screen isn't open calls `CloseFullView()`, which starts a new 7-second timer without clearing the old one. Each press adds another timer, so the slides start changing faster and faster.
-- [ ] **Autoplay keeps running behind full screen.** Using the arrows inside full screen calls `moveSlide()`, which restarts the timer, so the full-screen image then changes on its own.
-- [ ] **Arrow keys are hijacked on the whole page.** The keydown listener is on `document`, so Left/Right change slides even when the slider isn't focused or on screen.
-- [ ] **Dots aren't usable by keyboard or screen reader.** They're `<span>`s with no labels, so the existing `:focus-visible` style can never apply.
-- [ ] **Alt text is "Image 1", "Image 2"** (also listed in 7.3).
-- [ ] **Full screen isn't a real dialog.** Focus isn't moved into it or returned afterwards, the page behind still scrolls, and screen readers aren't told it opened.
-- [ ] **Tapping the image closes full screen,** which is what people do on mobile when they're trying to zoom.
-- [ ] **No swipe on mobile,** only small buttons below the image.
-- [ ] Mobile height uses `82vh`, which jumps around as the browser bars show and hide; the bottom controls can overlap the image on short screens.
+- [x] **Autoplay stacks up.** Pressing Escape when full screen isn't open calls `CloseFullView()`, which starts a new 7-second timer without clearing the old one. Each press adds another timer, so the slides start changing faster and faster.
+- [x] **Autoplay keeps running behind full screen.** Using the arrows inside full screen calls `moveSlide()`, which restarts the timer, so the full-screen image then changes on its own.
+- [x] **Arrow keys are hijacked on the whole page.** The keydown listener is on `document`, so Left/Right change slides even when the slider isn't focused or on screen.
+- [x] **Dots aren't usable by keyboard or screen reader.** They're `<span>`s with no labels, so the existing `:focus-visible` style can never apply.
+- [x] **Alt text is "Image 1", "Image 2"** (also listed in 7.3).
+- [x] **Full screen isn't a real dialog.** Focus isn't moved into it or returned afterwards, the page behind still scrolls, and screen readers aren't told it opened.
+- [x] **Tapping the image closes full screen,** which is what people do on mobile when they're trying to zoom.
+- [x] **No swipe on mobile,** only small buttons below the image.
+- [x] Mobile height uses `82vh`, which jumps around as the browser bars show and hide; the bottom controls can overlap the image on short screens.
 
 **Redesign**
-- [ ] **One shared component.** Move the markup into a Nunjucks macro (like `project-card.njk`), with each page passing a list of `{ src, alt, caption }`. Then fixes and restyling happen in one place, and the design history page (11.4) gets it for free.
-- [ ] **Drop autoplay,** or at least pause it on hover and focus and turn it off for `prefers-reduced-motion`. Anything that moves on its own for more than 5 seconds needs a pause control (WCAG 2.2.2). On a portfolio, people would rather look at a screenshot for as long as they like.
-- [ ] **Use CSS scroll-snap for the slide track** instead of switching `display: none/block`. That gives native swipe and momentum on phones, smooth movement on desktop, and much less JavaScript. Set a fixed aspect ratio (16:9) on the frame, so different-sized screenshots don't make the page jump.
-- [ ] **Controls on the image, not under it:** prev/next as large tap areas on the left and right edges on desktop (fading in on hover), a "2 / 5" counter, and the expand button in a corner. On mobile, rely on swipe plus the counter.
-- [ ] **Thumbnails instead of dots** for game screenshots: a small strip of thumbnails is more useful and more "game gallery" than dots. Make them real `<button>`s with `aria-label="Show screenshot 3 of 5"` and `aria-current` on the active one.
-- [ ] **Optional captions** under each image (what the screenshot shows, what I built in it). This is a good place for the human-voice copy from 2.2.
-- [ ] **Keyboard:** arrow keys only when focus is inside the slider or full screen is open.
-- [ ] **Style it to match the new palette (6.4).** Today the hover colours hard-code the old sky-blue (`rgba(56, 189, 248, ...)`); switch them to CSS variables. Lose the bordered, shadowed panel around the slider (part of the SaaS look), and the near-invisible `scale(1.002)` hover.
+- [x] **One shared component.** Move the markup into a Nunjucks macro (like `project-card.njk`), with each page passing a list of `{ src, alt, caption }`. Then fixes and restyling happen in one place, and the design history page (11.4) gets it for free.
+- [x] **Drop autoplay,** or at least pause it on hover and focus and turn it off for `prefers-reduced-motion`. Anything that moves on its own for more than 5 seconds needs a pause control (WCAG 2.2.2). On a portfolio, people would rather look at a screenshot for as long as they like.
+- [x] **Use CSS scroll-snap for the slide track** instead of switching `display: none/block`. That gives native swipe and momentum on phones, smooth movement on desktop, and much less JavaScript. Set a fixed aspect ratio (16:9) on the frame, so different-sized screenshots don't make the page jump.
+- [x] **Controls on the image, not under it:** prev/next as large tap areas on the left and right edges on desktop (fading in on hover), a "2 / 5" counter, and the expand button in a corner. On mobile, rely on swipe plus the counter.
+- [x] **Thumbnails instead of dots** for game screenshots: a small strip of thumbnails is more useful and more "game gallery" than dots. Make them real `<button>`s with `aria-label="Show screenshot 3 of 5"` and `aria-current` on the active one.
+- [ ] **Optional captions** under each image (what the screenshot shows, what I built in it). This is a good place for the human-voice copy from 2.2. *(The gallery supports a `caption` per image now; none are written yet.)*
+- [x] **Keyboard:** arrow keys only when focus is inside the slider or full screen is open.
+- [x] **Style it to match the new palette (6.4).** Today the hover colours hard-code the old sky-blue (`rgba(56, 189, 248, ...)`); switch them to CSS variables. Lose the bordered, shadowed panel around the slider (part of the SaaS look), and the near-invisible `scale(1.002)` hover.
 
 **Full-screen viewer**
-- [ ] **Use the native `<dialog>` element** with `showModal()`. It gives Escape to close, makes the rest of the page inert, and handles focus. Return focus to the button that opened it when it closes.
-- [ ] **Close button top-right,** same style as the other buttons. The current bright red pill is the most jarring element on those pages.
-- [ ] **Close by tapping the dark backdrop, not the image.**
-- [ ] **Mobile:** fill the screen using `100dvh`; swipe left/right to change image; allow pinch-zoom (don't block it), and ideally swipe down to close; controls sit at the bottom inside the safe area (`env(safe-area-inset-bottom)`) so they don't overlap the image or the phone's home bar.
-- [ ] **Load a bigger image in full screen than in the slider** (use `srcset`, or a separate larger file), and preload the next image so swiping doesn't flash.
-- [ ] Alternative if building pinch-zoom and swipe-to-close gets fiddly: use a small, well-maintained lightbox library (for example PhotoSwipe) for full screen only, and keep the simple scroll-snap slider for the page itself.
+- [x] **Use the native `<dialog>` element** with `showModal()`. It gives Escape to close, makes the rest of the page inert, and handles focus. Return focus to the button that opened it when it closes.
+- [x] **Close button top-right,** same style as the other buttons. The current bright red pill is the most jarring element on those pages.
+- [x] **Close by tapping the dark backdrop, not the image.**
+- [x] **Mobile:** fill the screen using `100dvh`; swipe left/right to change image; allow pinch-zoom (don't block it), and ideally swipe down to close; controls sit at the bottom inside the safe area (`env(safe-area-inset-bottom)`) so they don't overlap the image or the phone's home bar.
+- [x] **Load a bigger image in full screen than in the slider** (use `srcset`, or a separate larger file), and preload the next image so swiping doesn't flash.
+- [x] Alternative if building pinch-zoom and swipe-to-close gets fiddly: use a small, well-maintained lightbox library (for example PhotoSwipe) for full screen only, and keep the simple scroll-snap slider for the page itself. *(Not needed: the native `<dialog>` viewer handles swipe, swipe-down to close and pinch-zoom.)*
 - [ ] **Support video slides later,** so the gameplay clips from section 4 can sit in the same gallery.
 
 **Testing**
@@ -405,14 +407,14 @@ A web project card and page that shows how the site's design has changed over ti
 - [x] Work experience and skills sections (5) (done 8 Dec 2026; numbers for the work results still to add)
 - [x] Featured section and curation (5) (done 8 Dec 2026)
 - [x] JSON-LD (8) (done 8 Dec 2026)
-  - [ ] Once live, test the home page and a game page (for example Caved In) in Google's Rich Results Test (search.google.com/test/rich-results) and the Schema Markup Validator (validator.schema.org), and fix any errors or warnings.
+  - [x] Once live, test the home page and a game page (for example Caved In) in Google's Rich Results Test and the Schema Markup Validator. Done 8 Dec 2026: the validator found 0 errors and 0 warnings on both. Google's test says "No items detected", which is expected: Google shows no rich results for `Person`, and only shows `VideoGame` as a software app result when it has a price and reviews. The data still helps search engines and AI search understand the pages.
 - [x] itch.io links for every game (3.2) (done 8 Dec 2026; no more builds planned)
 
 **Phase 3: design refresh**
 - [ ] Moodboard, then colour, type, hero and layout changes (6.2)
 - [ ] Gameplay reel and hover clips (4)
 - [ ] Social share image (4)
-- [ ] Slider and full-screen viewer redesign (6.5); fix its bugs earlier if they annoy me
+- [x] Slider and full-screen viewer redesign (6.5); fix its bugs earlier if they annoy me (done 8 Dec 2026; still to do: test on a real phone and with VoiceOver)
 - [ ] "This website" design history project, as the last step (11)
 
 **Phase 4: ongoing**

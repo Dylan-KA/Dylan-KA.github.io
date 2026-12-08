@@ -5,6 +5,11 @@ seo_title: "PacStudent — Pac‑Man Recreation (Unity)"
 seo_description: "A recreation of the classic Pac-Man in Unity, built while learning the engine for the first time: object transforms, gameplay programming and minor variations."
 image: "Images/Project Screenshots/PacStudent/PacStudent1.webp"
 permalink: "{{ page.fileSlug }}.html"
+gallery:
+  - src: "Images/Project Screenshots/PacStudent/PacStudent2.webp"
+    alt: "PacStudent in play: the maze with pellets, four numbered ghosts, the score, the timer and three lives"
+  - src: "Images/Project Screenshots/PacStudent/PacStudent1.webp"
+    alt: "The PacStudent start screen, with the high score, the title, a Play button and the four ghost characters"
 ---
 
 <!-- Header -->
@@ -31,35 +36,11 @@ permalink: "{{ page.fileSlug }}.html"
   </div>
 
   <div class="right-column">
-    <div class="carousel-container" id="carousel">
-      <img class="carousel-slide" src="Images/Project Screenshots/PacStudent/PacStudent2.webp" alt="PacStudent in play: the maze with pellets, four numbered ghosts, the score, the timer and three lives"
-        onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/PacStudent/PacStudent1.webp" alt="The PacStudent start screen, with the high score, the title, a Play button and the four ghost characters"
-        onclick="FullView()">
-      <div class="dot-container">
-        <!-- Dots will be dynamically generated -->
-      </div>
-      <!-- Navigation buttons -->
-      <div class="carousel-nav">
-        <button class="carousel-button" onclick="moveSlide(-1)" aria-label="Previous slide">{% icon "chevron-left" %}</button>
-        <button class="carousel-button" onclick="moveSlide(1)" aria-label="Next slide">{% icon "chevron-right" %}</button>
-        <button class="carousel-button" id="FullScreenButton" onclick="FullView()" aria-label="Open full screen">{% icon "expand" %}</button>
-      </div>
-    </div>
+    {% include "components/gallery.njk" %}
   </div>
 </div>
 
-<!-- Full Screen Image-->
-<div id="FullImageView">
-  <img id="FullImage" onclick="CloseFullView()" />
-  <!-- Navigation buttons -->
-  <div class="fullscreen-controls">
-    <button class="overlay-button" onclick="moveSlide(-1)" aria-label="Previous slide">{% icon "chevron-left" %}</button>
-    <button class="overlay-button close-button" onclick="CloseFullView()" aria-label="Close full screen">{% icon "xmark" %}</button>
-    <button class="overlay-button" onclick="moveSlide(1)" aria-label="Next slide">{% icon "chevron-right" %}</button>
-  </div>
-</div>
 
 {% block scripts %}
-<script src="Scripts/ImageCarousel.js"></script>
+<script src="Scripts/Gallery.js"></script>
 {% endblock %}

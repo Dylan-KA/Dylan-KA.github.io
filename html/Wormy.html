@@ -5,6 +5,13 @@ seo_title: "Wormy — 2D Puzzle Game (Unity)"
 seo_description: "Wormy is a 2D Unity puzzle game where you play a worm navigating underground tunnels to fertilise a seed. Each team member designed a level with its own mechanic."
 image: "Images/Project Screenshots/Wormy/Wormy (1).webp"
 permalink: "{{ page.fileSlug }}.html"
+gallery:
+  - src: "Images/Project Screenshots/Wormy/Wormy (1).webp"
+    alt: "A pink worm crawls along an underground tunnel towards a seed"
+  - src: "Images/Project Screenshots/Wormy/Wormy (2).webp"
+    alt: "The worm in a branching tunnel beside two green portals"
+  - src: "Images/Project Screenshots/Wormy/Wormy (3).webp"
+    alt: "The loading screen: a seed in a pot in a pixel-art autumn forest"
 ---
 
 <!-- Header -->
@@ -49,38 +56,12 @@ permalink: "{{ page.fileSlug }}.html"
         allowfullscreen>
       </iframe>
     </div>
-    <div class="carousel-container" id="carousel">
-      <img class="carousel-slide" src="Images/Project Screenshots/Wormy/Wormy (1).webp" alt="A pink worm crawls along an underground tunnel towards a seed"
-        onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Wormy/Wormy (2).webp" alt="The worm in a branching tunnel beside two green portals"
-        onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Wormy/Wormy (3).webp" alt="The loading screen: a seed in a pot in a pixel-art autumn forest"
-        onclick="FullView()">
-      <div class="dot-container">
-        <!-- Dots will be dynamically generated -->
-      </div>
-      <!-- Navigation buttons -->
-      <div class="carousel-nav">
-        <button class="carousel-button" onclick="moveSlide(-1)" aria-label="Previous slide">{% icon "chevron-left" %}</button>
-        <button class="carousel-button" onclick="moveSlide(1)" aria-label="Next slide">{% icon "chevron-right" %}</button>
-        <button class="carousel-button" id="FullScreenButton" onclick="FullView()" aria-label="Open full screen">{% icon "expand" %}</button>
-      </div>
-    </div>
+    {% include "components/gallery.njk" %}
   </div>
 </div>
 
-<!-- Full Screen Image-->
-<div id="FullImageView">
-  <img id="FullImage" onclick="CloseFullView()" />
-  <!-- Navigation buttons -->
-  <div class="fullscreen-controls">
-    <button class="overlay-button" onclick="moveSlide(-1)" aria-label="Previous slide">{% icon "chevron-left" %}</button>
-    <button class="overlay-button close-button" onclick="CloseFullView()" aria-label="Close full screen">{% icon "xmark" %}</button>
-    <button class="overlay-button" onclick="moveSlide(1)" aria-label="Next slide">{% icon "chevron-right" %}</button>
-  </div>
-</div>
 
 {% block scripts %}
-<script src="Scripts/ImageCarousel.js"></script>
+<script src="Scripts/Gallery.js"></script>
 <script src="https://www.youtube.com/iframe_api"></script>
 {% endblock %}

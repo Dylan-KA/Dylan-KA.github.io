@@ -1,0 +1,60 @@
+{#- Screenshot gallery with a full-screen viewer.
+    Each page lists its images in front matter:
+      gallery:
+        - src: "Images/Project Screenshots/Game/Shot.webp"
+          alt: "What the screenshot shows"
+          caption: "Optional line shown under the image"
+    The slider loads the 1280px copy from sized/, the thumbnails the 320px copy,
+    and full screen the original file. To add a screenshot, make the two copies with `npm run gallery`. -#}
+{%- set shots = gallery -%}
+{%- set count = shots | length -%}
+{%- set hasCaptions = shots | selectattr("caption") | length -%}
+<div class="gallery" data-gallery aria-roledescription="carousel" aria-label="{{ title }} screenshots">
+  <div class="gallery-frame">
+    <div class="gallery-track" tabindex="0" aria-label="Screenshots. Use the arrow keys or swipe to browse.">
+      {%- for shot in shots %}
+      <figure class="gallery-slide" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ count }}">
+        <img src="{{ shot.src | gallerySize(1280) }}" data-full="{{ shot.src }}" alt="{{ shot.alt }}"
+          {%- if shot.caption %} data-caption="{{ shot.caption }}"{% endif %} width="1280" height="720" decoding="async"{% if not loop.first %} loading="lazy"{% endif %}>
+      </figure>
+      {%- endfor %}
+    </div>
+    {%- if count > 1 %}
+    <button class="gallery-arrow gallery-prev" type="button" aria-label="Previous screenshot"><span>{% icon "chevron-left" %}</span></button>
+    <button class="gallery-arrow gallery-next" type="button" aria-label="Next screenshot"><span>{% icon "chevron-right" %}</span></button>
+    <span class="gallery-chip gallery-counter" aria-hidden="true"><span data-current>1</span> / {{ count }}</span>
+    {%- endif %}
+    <button class="gallery-chip gallery-expand" type="button" aria-label="View screenshot full screen" aria-haspopup="dialog">{% icon "expand" %}</button>
+  </div>
+  {%- if hasCaptions %}
+  <p class="gallery-caption">{{ shots[0].caption }}</p>
+  {%- endif %}
+  {%- if count > 1 %}
+  <div class="gallery-thumbs" role="group" aria-label="Choose a screenshot">
+    {%- for shot in shots %}
+    <button class="gallery-thumb" type="button" aria-label="Show screenshot {{ loop.index }} of {{ count }}"{% if loop.first %} aria-current="true"{% endif %}>
+      <img src="{{ shot.src | gallerySize(320) }}" alt="" width="320" height="180" loading="lazy" decoding="async">
+    </button>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+  <p class="visually-hidden" aria-live="polite" data-status></p>
+
+  <dialog class="lightbox" aria-label="{{ title }} screenshots, full screen">
+    <div class="lightbox-stage">
+      <img class="lightbox-image" alt="">
+    </div>
+    <button class="lightbox-button lightbox-close" type="button" aria-label="Close full screen">{% icon "xmark" %}</button>
+    <div class="lightbox-bar">
+      <p class="lightbox-caption"></p>
+      <div class="lightbox-controls">
+        {%- if count > 1 %}
+        <button class="lightbox-button lightbox-prev" type="button" aria-label="Previous screenshot">{% icon "chevron-left" %}</button>
+        <span class="lightbox-counter"><span data-current>1</span> / {{ count }}</span>
+        <button class="lightbox-button lightbox-next" type="button" aria-label="Next screenshot">{% icon "chevron-right" %}</button>
+        {%- endif %}
+      </div>
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-status></p>
+  </dialog>
+</div>

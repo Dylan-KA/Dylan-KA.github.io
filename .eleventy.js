@@ -9,7 +9,8 @@ const CSS_BUNDLE_FILES = [
     "css/experience.css",
     "css/contact.css",
     "css/footer.css",
-    "css/utilities.css"
+    "css/utilities.css",
+    "css/gallery.css"
 ];
 
 // Small stroke icons drawn for this site (24x24, currentColor), replacing Font Awesome.
@@ -55,6 +56,8 @@ module.exports = function (eleventyConfig) {
     eleventyConfig.on("eleventy.before", bundleCss);
 
     eleventyConfig.addFilter("encodeUri", (value) => encodeURI(value));
+    // Path of a gallery image's smaller copy, made by tools/make-gallery-sizes.sh.
+    eleventyConfig.addFilter("gallerySize", (src, width) => src.replace(/\/([^/]+)\.webp$/, `/sized/$1-${width}.webp`));
     eleventyConfig.addShortcode("icon", icon);
     eleventyConfig.addShortcode("structuredData", require("./_includes/lib/structured-data.js"));
 

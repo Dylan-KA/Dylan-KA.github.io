@@ -5,6 +5,17 @@ seo_title: "Untitled Shooter Project — Work-in-Progress Unity FPS (Personal Pr
 seo_description: "A work-in-progress, single-player retro FPS built in Unity. A personal project revisiting the dual-wield design of Dual Wield, with independent per-hand firing, per-weapon ammo and 21 weapon combinations."
 image: "Images/Project Screenshots/Untitled Shooter/Untitled Shooter Ice Bomb.webp"
 permalink: "{{ page.fileSlug }}.html"
+gallery:
+  - src: "Images/Project Screenshots/Untitled Shooter/Untitled Shooter Ice Bomb.webp"
+    alt: "A rocket and a cryo bolt fired together explode into an ice bomb that freezes a group of aliens in a car park"
+  - src: "Images/Project Screenshots/Untitled Shooter/Untitled Shooter Shard Storm.webp"
+    alt: "An energy beam shatters a frozen alien into a storm of ice shards in an office lobby"
+  - src: "Images/Project Screenshots/Untitled Shooter/Untitled Shooter Barrel Explosion.webp"
+    alt: "A burning napalm rocket sets off two explosive barrels beside a lava pool in a server room"
+  - src: "Images/Project Screenshots/Untitled Shooter/Untitled Shooter Scorched Earth.webp"
+    alt: "Two flamethrowers leave a pool of burning ground under a group of burning aliens in an office"
+  - src: "Images/Project Screenshots/Untitled Shooter/Untitled Shooter Airburst.webp"
+    alt: "An energy beam detonates a rocket in mid-air above a group of aliens in a long hall"
 ---
 
 <!-- Header -->
@@ -58,41 +69,11 @@ permalink: "{{ page.fileSlug }}.html"
   </div>
 
   <div class="right-column">
-    <div class="carousel-container" id="carousel">
-      <img class="carousel-slide" src="Images/Project Screenshots/Untitled Shooter/Untitled Shooter Ice Bomb.webp"
-        alt="A rocket and a cryo bolt fired together explode into an ice bomb that freezes a group of aliens in a car park" onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Untitled Shooter/Untitled Shooter Shard Storm.webp"
-        alt="An energy beam shatters a frozen alien into a storm of ice shards in an office lobby" onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Untitled Shooter/Untitled Shooter Barrel Explosion.webp"
-        alt="A burning napalm rocket sets off two explosive barrels beside a lava pool in a server room" onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Untitled Shooter/Untitled Shooter Scorched Earth.webp"
-        alt="Two flamethrowers leave a pool of burning ground under a group of burning aliens in an office" onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Untitled Shooter/Untitled Shooter Airburst.webp"
-        alt="An energy beam detonates a rocket in mid-air above a group of aliens in a long hall" onclick="FullView()">
-      <div class="dot-container">
-        <!-- Dots will be dynamically generated -->
-      </div>
-      <!-- Navigation buttons -->
-      <div class="carousel-nav">
-        <button class="carousel-button" onclick="moveSlide(-1)" aria-label="Previous slide">{% icon "chevron-left" %}</button>
-        <button class="carousel-button" onclick="moveSlide(1)" aria-label="Next slide">{% icon "chevron-right" %}</button>
-        <button class="carousel-button" id="FullScreenButton" onclick="FullView()" aria-label="Open full screen">{% icon "expand" %}</button>
-      </div>
-    </div>
+    {% include "components/gallery.njk" %}
   </div>
 </div>
 
-<!-- Full Screen Image-->
-<div id="FullImageView">
-  <img id="FullImage" onclick="CloseFullView()" />
-  <!-- Navigation buttons -->
-  <div class="fullscreen-controls">
-    <button class="overlay-button" onclick="moveSlide(-1)" aria-label="Previous slide">{% icon "chevron-left" %}</button>
-    <button class="overlay-button close-button" onclick="CloseFullView()" aria-label="Close full screen">{% icon "xmark" %}</button>
-    <button class="overlay-button" onclick="moveSlide(1)" aria-label="Next slide">{% icon "chevron-right" %}</button>
-  </div>
-</div>
 
 {% block scripts %}
-<script src="Scripts/ImageCarousel.js"></script>
+<script src="Scripts/Gallery.js"></script>
 {% endblock %}

@@ -4,7 +4,8 @@
   "main": "index.html",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "resume": "./resume/build-pdf.sh"
+    "resume": "./resume/build-pdf.sh",
+    "gallery": "./tools/make-gallery-sizes.sh"
   },
   "author": "",
   "license": "ISC",

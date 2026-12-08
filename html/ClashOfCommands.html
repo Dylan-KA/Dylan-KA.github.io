@@ -5,6 +5,13 @@ seo_title: "Clash of Commands — Learn UNIX Commands Through Gamification"
 seo_description: "Web-based educational game that teaches UNIX terminal commands with gamification, leaderboards and realistic command-line challenges for students."
 image: "Images/Project Screenshots/Clash of Commands/ClashOfCommands1.webp"
 permalink: "{{ page.fileSlug }}.html"
+gallery:
+  - src: "Images/Project Screenshots/Clash of Commands/ClashOfCommands1.webp"
+    alt: "The Clash of Commands title screen, with ASCII-art lettering, a Start button and the high score"
+  - src: "Images/Project Screenshots/Clash of Commands/ClashOfCommands2.webp"
+    alt: "A medium round, where the player types ls, cd and rmdir commands to delete a folder before the timer runs out"
+  - src: "Images/Project Screenshots/Clash of Commands/ClashOfCommands3.webp"
+    alt: "A hard round with the command hint list open, and a task to remove all permissions from a file"
 ---
 
 <!-- Header -->
@@ -42,36 +49,10 @@ permalink: "{{ page.fileSlug }}.html"
   </div>
 
   <div class="right-column">
-    <div class="carousel-container" id="carousel">
-      <img class="carousel-slide" src="Images/Project Screenshots/Clash of Commands/ClashOfCommands1.webp" alt="The Clash of Commands title screen, with ASCII-art lettering, a Start button and the high score"
-        onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Clash of Commands/ClashOfCommands2.webp" alt="A medium round, where the player types ls, cd and rmdir commands to delete a folder before the timer runs out"
-        onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Clash of Commands/ClashOfCommands3.webp" alt="A hard round with the command hint list open, and a task to remove all permissions from a file"
-        onclick="FullView()">
-      <div class="dot-container">
-        <!-- Dots will be dynamically generated -->
-      </div>
-      <!-- Navigation buttons -->
-      <div class="carousel-nav">
-        <button class="carousel-button" onclick="moveSlide(-1)" aria-label="Previous slide">{% icon "chevron-left" %}</button>
-        <button class="carousel-button" onclick="moveSlide(1)" aria-label="Next slide">{% icon "chevron-right" %}</button>
-        <button class="carousel-button" id="FullScreenButton" onclick="FullView()" aria-label="Open full screen">{% icon "expand" %}</button>
-      </div>
-    </div>
+    {% include "components/gallery.njk" %}
   </div>
 
-  <!-- Full Screen Image-->
-  <div id="FullImageView">
-    <img id="FullImage" onclick="CloseFullView()" />
-    <!-- Navigation buttons -->
-    <div class="fullscreen-controls">
-    <button class="overlay-button" onclick="moveSlide(-1)" aria-label="Previous slide">{% icon "chevron-left" %}</button>
-    <button class="overlay-button close-button" onclick="CloseFullView()" aria-label="Close full screen">{% icon "xmark" %}</button>
-    <button class="overlay-button" onclick="moveSlide(1)" aria-label="Next slide">{% icon "chevron-right" %}</button>
-  </div>
-  </div>
 
   {% block scripts %}
-  <script src="Scripts/ImageCarousel.js"></script>
+  <script src="Scripts/Gallery.js"></script>
   {% endblock %}

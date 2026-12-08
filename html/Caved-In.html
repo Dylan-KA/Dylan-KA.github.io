@@ -5,6 +5,23 @@ seo_title: "Caved In — Cooperative Survival Extraction (Unreal Engine)"
 seo_description: "Cooperative first-person survival-extraction game built in Unreal Engine. Team-based sample collection, infection mechanics, inventory and UI systems."
 image: "Images/Project Screenshots/Caved In/Caved In Menu.webp"
 permalink: "{{ page.fileSlug }}.html"
+gallery:
+  - src: "Images/Project Screenshots/Caved In/Caved In Bridge.webp"
+    alt: "A player walks through a timber-framed mine tunnel, with the item hotbar, sample count and timer on screen"
+  - src: "Images/Project Screenshots/Caved In/Caved In Compass.webp"
+    alt: "A first-person view of the player holding a compass that points through a pile of fallen rocks"
+  - src: "Images/Project Screenshots/Caved In/Caved In Elevator.webp"
+    alt: "A lantern-lit cave chamber with the glowing elevator door that players must open to escape"
+  - src: "Images/Project Screenshots/Caved In/Caved In Heat Vision.webp"
+    alt: "Heat vision tints a mine tunnel red and shows another player glowing in the distance"
+  - src: "Images/Project Screenshots/Caved In/Caved In Infected Tunnel.webp"
+    alt: "An infected player's view of a long mine tunnel, tinted red, with a flashlight and pickaxe in the hotbar"
+  - src: "Images/Project Screenshots/Caved In/Caved In Mining.webp"
+    alt: "A highlighted player mining with a pickaxe in a dark cave"
+  - src: "Images/Project Screenshots/Caved In/Caved In Tunnel.webp"
+    alt: "A pitch-dark mine tunnel lit only by lamps at its far end"
+  - src: "Images/Project Screenshots/Caved In/Caved In Lobby.webp"
+    alt: "The lobby's host and join screen, with max player, LAN and IP address options, over a timber room with the elevator"
 ---
 
 <!-- Header -->
@@ -50,47 +67,11 @@ permalink: "{{ page.fileSlug }}.html"
         allowfullscreen>
       </iframe>
     </div>
-    <div class="carousel-container" id="carousel">
-      <img class="carousel-slide" src="Images/Project Screenshots/Caved In/Caved In Bridge.webp" alt="A player walks through a timber-framed mine tunnel, with the item hotbar, sample count and timer on screen"
-        onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Caved In/Caved In Compass.webp" alt="A first-person view of the player holding a compass that points through a pile of fallen rocks"
-        onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Caved In/Caved In Elevator.webp" alt="A lantern-lit cave chamber with the glowing elevator door that players must open to escape"
-        onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Caved In/Caved In Heat Vision.webp" alt="Heat vision tints a mine tunnel red and shows another player glowing in the distance"
-        onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Caved In/Caved In Infected Tunnel.webp" alt="An infected player's view of a long mine tunnel, tinted red, with a flashlight and pickaxe in the hotbar"
-        onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Caved In/Caved In Mining.webp" alt="A highlighted player mining with a pickaxe in a dark cave"
-        onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Caved In/Caved In Tunnel.webp" alt="A pitch-dark mine tunnel lit only by lamps at its far end"
-        onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Caved In/Caved In Lobby.webp" alt="The lobby's host and join screen, with max player, LAN and IP address options, over a timber room with the elevator"
-        onclick="FullView()">
-      <div class="dot-container">
-        <!-- Dots will be dynamically generated -->
-      </div>
-      <!-- Navigation buttons -->
-      <div class="carousel-nav">
-        <button class="carousel-button" onclick="moveSlide(-1)" aria-label="Previous slide">{% icon "chevron-left" %}</button>
-        <button class="carousel-button" onclick="moveSlide(1)" aria-label="Next slide">{% icon "chevron-right" %}</button>
-        <button class="carousel-button" id="FullScreenButton" onclick="FullView()" aria-label="Open full screen">{% icon "expand" %}</button>
-      </div>
-    </div>
+    {% include "components/gallery.njk" %}
   </div>
 </div>
 
-<!-- Full Screen Image-->
-<div id="FullImageView">
-  <img id="FullImage" onclick="CloseFullView()" />
-  <!-- Navigation buttons -->
-  <div class="fullscreen-controls">
-    <button class="overlay-button" onclick="moveSlide(-1)" aria-label="Previous slide">{% icon "chevron-left" %}</button>
-    <button class="overlay-button close-button" onclick="CloseFullView()" aria-label="Close full screen">{% icon "xmark" %}</button>
-    <button class="overlay-button" onclick="moveSlide(1)" aria-label="Next slide">{% icon "chevron-right" %}</button>
-  </div>
-</div>
 
 {% block scripts %}
-<script src="Scripts/ImageCarousel.js"></script>
+<script src="Scripts/Gallery.js"></script>
 {% endblock %}

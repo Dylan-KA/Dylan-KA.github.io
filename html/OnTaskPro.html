@@ -5,6 +5,15 @@ seo_title: "OnTaskPro — Productivity iOS App (SwiftUI)"
 seo_description: "OnTaskPro is an iOS task-tracking app built with Swift and SwiftUI (MVVM), with task logging, suggestions on what to work on next and a goal-oriented interface."
 image: "Images/Project Screenshots/OnTaskPro/TaskTracker.webp"
 permalink: "{{ page.fileSlug }}.html"
+gallery:
+  - src: "Images/Project Screenshots/OnTaskPro/QuestionMindmap.webp"
+    alt: "A challenge mind map that asks how to help users reach their productivity goals, branching into feature ideas"
+  - src: "Images/Project Screenshots/OnTaskPro/Personae.webp"
+    alt: "A domain persona of a 17-year-old high school student, covering his goals, problems and scenarios"
+  - src: "Images/Project Screenshots/OnTaskPro/SolutionMindmap.webp"
+    alt: "A solution mind map for a task tracking app, split into functionality, backend, user interface and user experience"
+  - src: "Images/Project Screenshots/OnTaskPro/Prototype.webp"
+    alt: "The first prototype's home, task list and focus timer screens, plus a notification telling the user they're distracted"
 ---
 
 <!-- Header -->
@@ -44,39 +53,11 @@ permalink: "{{ page.fileSlug }}.html"
       <source src="Images/Project Screenshots/OnTaskPro/OnTaskProWalkthrough.mp4" type="video/mp4">
       Your browser does not support video.
     </video>
-    <div class="carousel-container" id="carousel">
-      <img class="carousel-slide" src="Images/Project Screenshots/OnTaskPro/QuestionMindmap.webp" alt="A challenge mind map that asks how to help users reach their productivity goals, branching into feature ideas"
-        onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/OnTaskPro/Personae.webp" alt="A domain persona of a 17-year-old high school student, covering his goals, problems and scenarios"
-        onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/OnTaskPro/SolutionMindmap.webp" alt="A solution mind map for a task tracking app, split into functionality, backend, user interface and user experience"
-        onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/OnTaskPro/Prototype.webp" alt="The first prototype's home, task list and focus timer screens, plus a notification telling the user they're distracted"
-        onclick="FullView()">
-      <div class="dot-container">
-        <!-- Dots will be dynamically generated -->
-      </div>
-      <!-- Navigation buttons -->
-      <div class="carousel-nav">
-        <button class="carousel-button" onclick="moveSlide(-1)" aria-label="Previous slide">{% icon "chevron-left" %}</button>
-        <button class="carousel-button" onclick="moveSlide(1)" aria-label="Next slide">{% icon "chevron-right" %}</button>
-        <button class="carousel-button" id="FullScreenButton" onclick="FullView()" aria-label="Open full screen">{% icon "expand" %}</button>
-      </div>
-    </div>
+    {% include "components/gallery.njk" %}
   </div>
 </div>
 
-<!-- Full Screen Image-->
-<div id="FullImageView">
-  <img id="FullImage" onclick="CloseFullView()" />
-  <!-- Navigation buttons -->
-  <div class="fullscreen-controls">
-    <button class="overlay-button" onclick="moveSlide(-1)" aria-label="Previous slide">{% icon "chevron-left" %}</button>
-    <button class="overlay-button close-button" onclick="CloseFullView()" aria-label="Close full screen">{% icon "xmark" %}</button>
-    <button class="overlay-button" onclick="moveSlide(1)" aria-label="Next slide">{% icon "chevron-right" %}</button>
-  </div>
-</div>
 
 {% block scripts %}
-<script src="Scripts/ImageCarousel.js"></script>
+<script src="Scripts/Gallery.js"></script>
 {% endblock %}
