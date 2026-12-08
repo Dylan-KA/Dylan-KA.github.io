@@ -45,4 +45,5 @@ footer {
     height: auto;
     display: block;
     filter: var(--icon-filter);
+    user-select: none;
 }

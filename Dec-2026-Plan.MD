@@ -251,7 +251,7 @@ The slider is used on 11 project pages (`Scripts/ImageCarousel.js`, styles in `c
 ## 7. Bugs and technical fixes
 
 ### 7.1 Hero social icons are invisible in dark mode
-- [ ] In dark mode, the LinkedIn, GitHub and itch.io icons in the hero render black on a dark background.
+- [x] In dark mode, the LinkedIn, GitHub and itch.io icons in the hero render black on a dark background.
   - The footer icons use `filter: var(--icon-filter)` (`css/footer.css:47`), but `.social-links img` (`css/header-and-profile.css:152`) doesn't.
   - Fix: add `filter: var(--icon-filter);` to `.social-links img`.
 
@@ -382,7 +382,7 @@ A web project card and page that shows how the site's design has changed over ti
 ## 12. Suggested order
 
 **Phase 1: quick fixes (an evening or two)**
-- [ ] Hero icon contrast (7.1)
+- [x] Hero icon contrast (7.1)
 - [ ] Resize the profile photo and add the header avatar (7.2, 6.3)
 - [ ] "Check out" typo, Sydney keywords and the new title and description (2.2, 8)
 - [ ] Contact section and email (5)

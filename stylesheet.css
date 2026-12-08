@@ -626,26 +626,37 @@ hr {
   justify-content: center;
 }
 
-.social-links img {
+/* The chip is styled on the link so the icon filter only inverts the logo, not the chip. */
+.social-links a {
+  display: inline-flex;
   width: 45px;
   height: 45px;
   padding: 10px;
-  object-fit: contain;
   background: color-mix(in srgb, var(--color-text) 8%, transparent);
   border: 1px solid var(--color-border);
   border-radius: 999px;
-  cursor: pointer;
   transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
-.social-links a {
-  display: inline-flex;
+.social-links img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: var(--icon-filter);
+  /* The filter would also invert the blue selection tint to orange. */
+  user-select: none;
 }
 
-.social-links img:hover {
+.social-links a:hover,
+.social-links a:focus-visible {
   background: color-mix(in srgb, var(--color-accent) 16%, transparent);
   border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
   transform: translateY(-3px);
+}
+
+.social-links a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .about p { font-size: 1.08rem; }
@@ -1092,6 +1103,7 @@ footer {
     height: auto;
     display: block;
     filter: var(--icon-filter);
+    user-select: none;
 }
 
 /* Utilities */
