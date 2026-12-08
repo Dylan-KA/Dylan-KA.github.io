@@ -105,7 +105,7 @@ function gameData(site, project, url, description) {
         numberOfPlayers: playerCount(project.players),
         dateCreated: isoMonth(project.date),
         [solo ? "creator" : "contributor"]: personRef(site),
-        sameAs: [links.play, links.video, links.source].filter(Boolean)
+        sameAs: [links.play, links.playWeb, links.video, links.source].filter(Boolean)
     };
 }
 

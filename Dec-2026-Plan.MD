@@ -114,9 +114,7 @@ Each item is a checkbox. File paths point to where the change goes.
 - [ ] **Keep the scope small.** A short, finished, polished release is worth more than a big work-in-progress. Plan a vertical slice of Untitled Shooter rather than waiting for the full game.
 
 ### 3.2 Make everything playable now (before Steam)
-- [ ] Put a build of every game on itch.io, with WebGL builds where possible so people can play in the browser.
-- [ ] Add a "Play on itch.io" button to each game card. (Cards are now a single link, so "Play it on itch.io" is in each page's facts box instead.)
-- [ ] Embed the itch.io widget on every game page. Only `html/Caved-In.html` has it today.
+- [x] **Done 8 Dec 2026.** Every game on this site that has an itch.io page links to it from the "Play" button in its page's facts box. Dual Wield and Snaked Together link both their browser versions and their Windows downloads. Untitled Shooter has no public build yet. No more builds planned.
 
 ### 3.3 Game jams
 - [ ] Enter a jam or two (itch.io, or local Sydney jams). Each entry is a small finished game, plus a public page with my name and a link back to the site. The Snaked Together jam is a good precedent.
@@ -408,7 +406,7 @@ A web project card and page that shows how the site's design has changed over ti
 - [x] Featured section and curation (5) (done 8 Dec 2026)
 - [x] JSON-LD (8) (done 8 Dec 2026)
   - [ ] Once live, test the home page and a game page (for example Caved In) in Google's Rich Results Test (search.google.com/test/rich-results) and the Schema Markup Validator (validator.schema.org), and fix any errors or warnings.
-- [ ] itch.io builds and embeds for every game (3.2)
+- [x] itch.io links for every game (3.2) (done 8 Dec 2026; no more builds planned)
 
 **Phase 3: design refresh**
 - [ ] Moodboard, then colour, type, hero and layout changes (6.2)

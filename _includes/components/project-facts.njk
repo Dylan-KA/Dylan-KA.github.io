@@ -11,8 +11,11 @@
   </dl>
   {%- if fp.links %}
   <div class="project-facts-links">
+    {%- if fp.links.playWeb %}
+    <a class="project-facts-link primary" href="{{ fp.links.playWeb }}" target="_blank" rel="noopener">Play in your browser on itch.io {% icon "arrow-up-right-from-square" %}</a>
+    {%- endif %}
     {%- if fp.links.play %}
-    <a class="project-facts-link primary" href="{{ fp.links.play }}" target="_blank" rel="noopener">Play it on itch.io {% icon "arrow-up-right-from-square" %}</a>
+    <a class="project-facts-link{% if not fp.links.playWeb %} primary{% endif %}" href="{{ fp.links.play }}" target="_blank" rel="noopener">{% if fp.links.playWeb %}Download for Windows on itch.io{% else %}Play it on itch.io{% endif %} {% icon "arrow-up-right-from-square" %}</a>
     {%- endif %}
     {%- if fp.links.source %}
     <a class="project-facts-link" href="{{ fp.links.source }}" target="_blank" rel="noopener">See the code on GitHub {% icon "arrow-up-right-from-square" %}</a>

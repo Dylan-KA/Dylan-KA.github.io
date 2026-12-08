@@ -30,10 +30,11 @@
             "date": "June 2024",
             "duration": "3 months",
             "built": "Unity, C#",
-            "platform": "Windows",
+            "platform": "Windows, web browser",
             "status": "Released on itch.io",
             "scope": "10 weapon combinations",
             "links": {
+                "playWeb": "https://dylanka.itch.io/dual-wield-web",
                 "play": "https://dylanka.itch.io/dual-wield",
                 "video": "https://www.youtube.com/watch?v=bLp4YeF6UZA",
                 "award": "https://showcase.gamesstudio.org/autumn-2024/#portfolioModalgds1:~:text=own%20game%20mechanics-,Dual%20Wield,-by%20Dylan%20Archer",
@@ -80,10 +81,11 @@
             "date": "September 2025",
             "duration": "About 2 weeks, for the SXSW Sydney game jam",
             "built": "Unity, C#",
-            "platform": "Windows",
+            "platform": "Windows, web browser",
             "players": "2, co-op",
             "status": "Jam prototype",
             "links": {
+                "playWeb": "https://dylanka.itch.io/snaked-together-web-version",
                 "play": "https://dylanka.itch.io/snaked-together"
             },
             "logos": [
