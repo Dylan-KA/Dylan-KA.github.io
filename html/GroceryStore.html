@@ -14,6 +14,8 @@ permalink: "{{ page.fileSlug }}.html"
   </div>
 </header>
 
+{% include "components/project-facts.njk" %}
+
 <div class="project-page-container">
   <div class="left-column">
     <h2>About the project</h2>
@@ -25,8 +27,6 @@ permalink: "{{ page.fileSlug }}.html"
       AWS so it could be accessed from anywhere. The project gave me practical experience across full-stack
       development and cloud deployment.
     </p>
-    <button onclick="window.open('https://github.com/Dylan-KA/GroceryStore', '_blank')" class="small project-link-button">GitHub Repository
-      {% icon "arrow-up-right-from-square" %}</button>
   </div>
 
   <div class="right-column">

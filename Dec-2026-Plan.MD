@@ -86,12 +86,14 @@ Each item is a checkbox. File paths point to where the change goes.
 > After: "Built the inventory, character select and almost every player item for a 4–8 player co-op horror game in Unreal."
 
 ### 2.3 Role first, on every card and project page
-- [ ] Add a `role` field to each project in `_data/projects.json` and show it on the card (`_includes/components/project-card.njk`), above or instead of the summary.
-- [ ] Add a facts box to the top of each project page: Role, Team size, Duration, Engine, Platform, Status, and links (Play, Source, Trailer). Consider making it an include so every page matches.
-- [ ] Change generic button labels to say what happens: "Play it", "Watch the trailer", "Read the breakdown" instead of "View Project".
+- [x] Add a `role` field to each project in `_data/projects.json` and show it on the card (`_includes/components/project-card.njk`), above or instead of the summary.
+- [x] Add a facts box to the top of each project page: Role, Team size, Duration, Engine, Platform, Status, and links (Play, Source, Trailer). Consider making it an include so every page matches.
+- [x] Change generic button labels to say what happens: "Play it", "Watch the trailer", "Read the breakdown" instead of "View Project".
 
 ### 2.4 Add numbers wherever I have them
 - [ ] Playtester counts, itch.io views and downloads or ratings, weapon and combo counts, team sizes, frame rate targets, how many players a game supports.
+  - Done 8 Dec 2026: team sizes (from itch.io credits), player counts, Untitled Shooter's weapon, combo, enemy and arena counts, Dual Wield's 10 combos, and showcase nominations, all in the facts boxes.
+  - Still needed from me: playtester counts, itch.io views and downloads, and any frame rate targets.
 
 ### 2.5 Add a "Currently" line
 - [ ] Something like "Currently building: Untitled Shooter Project", linking to its page (and later to a devlog). It shows momentum.

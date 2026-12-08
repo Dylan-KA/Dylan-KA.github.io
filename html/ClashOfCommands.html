@@ -14,6 +14,8 @@ permalink: "{{ page.fileSlug }}.html"
   </div>
 </header>
 
+{% include "components/project-facts.njk" %}
+
 <div class="project-page-container">
   <div class="left-column">
     <h2>About the Project</h2>
@@ -37,8 +39,6 @@ permalink: "{{ page.fileSlug }}.html"
       ethical and user-centred design, with a focus on accessibility and engagement. Above all, it showed me
       how to build an interactive experience around a real learning problem.
     </p>
-    <button onclick="window.open('https://dadysherwin1.itch.io/clash-of-commands', '_blank')" class="small project-link-button">Play the
-      game on itch.io {% icon "arrow-up-right-from-square" %}</button>
   </div>
 
   <div class="right-column">

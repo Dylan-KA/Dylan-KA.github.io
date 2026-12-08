@@ -1091,6 +1091,92 @@ button:hover {
   margin: 10px 0;
 }
 
+/* Project facts box */
+.project-facts {
+  margin-top: 30px;
+  padding: 20px 24px;
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.project-facts dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 20px;
+  margin: 0;
+}
+
+.project-facts dt {
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-facts dd {
+  margin: 2px 0 0;
+  color: var(--color-text);
+  line-height: 1.45;
+}
+
+.project-facts-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.project-facts-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 9px 16px;
+  color: var(--color-text);
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.project-facts-link.primary {
+  color: var(--color-chip-text);
+  background: var(--color-chip-bg);
+  border-color: var(--color-chip-border);
+}
+
+.project-facts-link:hover,
+.project-facts-link:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+@media (max-width: 760px) {
+  .project-facts dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.project-facts-link.award .icon:first-child {
+  color: var(--color-accent);
+}
+
+/* Role line on project cards */
+.project-role {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.project-role span {
+  color: var(--color-accent);
+}
+
 /* Contact form (Scripts/ContactForm.js, sent through Web3Forms) */
 .contact-intro {
   max-width: 640px;

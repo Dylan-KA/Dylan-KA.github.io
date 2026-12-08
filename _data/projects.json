@@ -4,6 +4,12 @@
             "link": "UntitledShooter.html",
             "img": "Images/Project Screenshots/Untitled Shooter/Untitled Shooter Ice Bomb.webp",
             "title": "Untitled Shooter Project",
+            "role": "Solo developer",
+            "team": "Solo",
+            "duration": "Ongoing personal project",
+            "built": "Unity, C#",
+            "status": "In development",
+            "scope": "6 weapons, 21 weapon combos, 4 enemy types, 6 combat arenas",
             "logos": [
                 "Images/Logos/Unity-Logo.webp",
                 "Images/Logos/CSharp.webp"
@@ -16,6 +22,19 @@
             "link": "DualWield.html",
             "img": "Images/Project Screenshots/Dual Wield/Dual Wield Title Screen.webp",
             "title": "Dual Wield",
+            "role": "Gameplay programmer, 3D modeller",
+            "team": "5 developers",
+            "duration": "3 months",
+            "built": "Unity, C#",
+            "platform": "Windows",
+            "status": "Released on itch.io",
+            "scope": "10 weapon combinations",
+            "links": {
+                "play": "https://dylanka.itch.io/dual-wield",
+                "video": "https://www.youtube.com/watch?v=bLp4YeF6UZA",
+                "award": "https://showcase.gamesstudio.org/autumn-2024/#portfolioModalgds1:~:text=own%20game%20mechanics-,Dual%20Wield,-by%20Dylan%20Archer",
+                "awardLabel": "Nominated for UTS Tech Festival 2024"
+            },
             "logos": [
                 "Images/Logos/Unity-Logo.webp",
                 "Images/Logos/CSharp.webp"
@@ -28,6 +47,17 @@
             "link": "Caved-In.html",
             "img": "Images/Project Screenshots/Caved In/Caved In Menu.webp",
             "title": "Caved In",
+            "role": "Gameplay and UI programmer",
+            "team": "4 developers and a sound designer",
+            "duration": "3 months",
+            "built": "Unreal Engine, C++",
+            "platform": "Windows",
+            "players": "4–8, online multiplayer",
+            "status": "In development on itch.io",
+            "links": {
+                "play": "https://speedy139.itch.io/caved-in",
+                "video": "https://www.youtube.com/watch?v=cTclCnru9gY"
+            },
             "logos": [
                 "Images/Logos/UE5-Logo.webp",
                 "Images/Logos/C++.webp"
@@ -40,6 +70,14 @@
             "link": "PacStudent.html",
             "img": "Images/Project Screenshots/PacStudent/PacStudent1.webp",
             "title": "PacStudent",
+            "role": "Solo developer",
+            "team": "Solo",
+            "built": "Unity, C#",
+            "platform": "Web browser",
+            "status": "Released on itch.io",
+            "links": {
+                "play": "https://dylanka.itch.io/pacstudent"
+            },
             "logos": [
                 "Images/Logos/Unity-Logo.webp",
                 "Images/Logos/CSharp.webp"
@@ -52,6 +90,17 @@
             "link": "Wormy.html",
             "img": "Images/Project Screenshots/Wormy/Wormy (1).webp",
             "title": "Wormy",
+            "role": "Level designer, programmer",
+            "team": "3 developers",
+            "built": "Unity, C#",
+            "platform": "Web browser",
+            "status": "Prototype",
+            "links": {
+                "play": "https://dylanka.itch.io/wormy",
+                "video": "https://www.youtube.com/watch?v=PC1lzF1RcVo",
+                "award": "https://showcase.gamesstudio.org/autumn-2023/",
+                "awardLabel": "Nominated for UTS Tech Festival 2023"
+            },
             "logos": [
                 "Images/Logos/Unity-Logo.webp",
                 "Images/Logos/CSharp.webp"
@@ -64,6 +113,16 @@
             "link": "Snaked-Together.html",
             "img": "Images/Project Screenshots/Snaked/Snaked-Together-16x9.webp",
             "title": "Snaked Together",
+            "role": "Level designer and programmer",
+            "team": "3 developers",
+            "duration": "About 2 weeks, for the SXSW Sydney game jam",
+            "built": "Unity, C#",
+            "platform": "Windows",
+            "players": "2, co-op",
+            "status": "Jam prototype",
+            "links": {
+                "play": "https://dylanka.itch.io/snaked-together"
+            },
             "logos": [
                 "Images/Logos/Unity-Logo.webp",
                 "Images/Logos/CSharp.webp"
@@ -78,6 +137,13 @@
             "link": "GroceryStore.html",
             "img": "Images/Project Screenshots/Grocery Store/Grocery Store (1).webp",
             "title": "Online Grocery Store",
+            "role": "Solo developer",
+            "team": "Solo",
+            "built": "HTML, CSS, JavaScript, PHP, SQL",
+            "platform": "Web, deployed on AWS",
+            "links": {
+                "source": "https://github.com/Dylan-KA/GroceryStore"
+            },
             "logos": [
                 "Images/Logos/HTML.webp",
                 "Images/Logos/CSS.webp"
@@ -90,6 +156,14 @@
             "link": "CarRentalSystem.html",
             "img": "Images/Project Screenshots/Car Rental System/HomePage.webp",
             "title": "Online Car Rental",
+            "role": "Solo developer",
+            "team": "Solo",
+            "built": "HTML, CSS, JavaScript, PHP, AJAX, MySQL",
+            "platform": "Web, deployed on AWS Elastic Beanstalk",
+            "links": {
+                "source": "https://github.com/Dylan-KA/Car-Rental-System",
+                "video": "https://www.youtube.com/watch?v=KFFUtDctUtk"
+            },
             "logos": [
                 "Images/Logos/HTML.webp",
                 "Images/Logos/CSS.webp"
@@ -104,6 +178,14 @@
             "link": "Quiz-App.html",
             "img": "Images/Project Screenshots/Quiz App/Quiz App.webp",
             "title": "Quiz App",
+            "role": "API integration and quiz setup UI",
+            "team": "Group project",
+            "duration": "A few weeks",
+            "built": "Swift, SwiftUI",
+            "platform": "iOS",
+            "links": {
+                "source": "https://github.com/Dylan-KA/QuizApp"
+            },
             "logos": [
                 "Images/Logos/swift.svg",
                 "Images/Logos/iOS-Logo.webp"
@@ -116,6 +198,13 @@
             "link": "OnTaskPro.html",
             "img": "Images/Project Screenshots/OnTaskPro/TaskTracker.webp",
             "title": "Task Tracker App",
+            "role": "Solo developer",
+            "team": "Solo",
+            "built": "Swift, SwiftUI, MVVM",
+            "platform": "iOS",
+            "links": {
+                "source": "https://github.com/Dylan-KA/OnTaskPro"
+            },
             "logos": [
                 "Images/Logos/swift.svg",
                 "Images/Logos/iOS-Logo.webp"
@@ -130,6 +219,12 @@
             "link": "Blender.html",
             "img": "Images/Project Screenshots/Blender/Blender Shot (1).webp",
             "title": "3D Modelling Project",
+            "role": "Solo artist",
+            "team": "Solo",
+            "built": "Blender",
+            "links": {
+                "video": "https://www.youtube.com/watch?v=C7IPKDiFcdE"
+            },
             "logos": [
                 "Images/Logos/Blender-Logo.webp"
             ],
@@ -141,6 +236,13 @@
             "link": "3DAnim.html",
             "img": "Images/Project Screenshots/Why are we here.webp",
             "title": "Unity 3D Animation",
+            "role": "Animation, lighting and production",
+            "team": "Group project",
+            "duration": "A few weeks",
+            "built": "Unity HDRP",
+            "links": {
+                "video": "https://www.youtube.com/watch?v=xaNLWn2_d74"
+            },
             "logos": [
                 "Images/Logos/Unity-Logo.webp"
             ],
@@ -154,6 +256,14 @@
             "link": "ClashOfCommands.html",
             "img": "Images/Project Screenshots/Clash of Commands/ClashOfCommands1.webp",
             "title": "Clash of Commands",
+            "role": "Game design and development",
+            "team": "3 developers",
+            "built": "Unity",
+            "platform": "Web browser",
+            "status": "In development on itch.io",
+            "links": {
+                "play": "https://dadysherwin1.itch.io/clash-of-commands"
+            },
             "logos": [
                 "Images/Logos/Unity-Logo.webp"
             ],

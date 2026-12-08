@@ -1,0 +1,29 @@
+{#- Facts box for a project page: looks up this page in _data/projects.json by its link. -#}
+{%- set fp = null -%}
+{%- for cat, list in projects -%}{%- for p in list -%}{%- if p.link == page.fileSlug + ".html" -%}{%- set fp = p -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+{%- if fp %}
+<section class="project-facts" aria-label="Project facts">
+  <dl>
+    {%- set rows = [["Role", fp.role], ["Team", fp.team], ["Duration", fp.duration], ["Built with", fp.built], ["Platform", fp.platform], ["Players", fp.players], ["Status", fp.status], ["Scope", fp.scope]] %}
+    {%- for row in rows %}{% if row[1] %}
+    <div><dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd></div>
+    {%- endif %}{% endfor %}
+  </dl>
+  {%- if fp.links %}
+  <div class="project-facts-links">
+    {%- if fp.links.play %}
+    <a class="project-facts-link primary" href="{{ fp.links.play }}" target="_blank" rel="noopener">Play it on itch.io {% icon "arrow-up-right-from-square" %}</a>
+    {%- endif %}
+    {%- if fp.links.source %}
+    <a class="project-facts-link" href="{{ fp.links.source }}" target="_blank" rel="noopener">See the code on GitHub {% icon "arrow-up-right-from-square" %}</a>
+    {%- endif %}
+    {%- if fp.links.video %}
+    <a class="project-facts-link" href="{{ fp.links.video }}" target="_blank" rel="noopener">Watch the video on YouTube {% icon "arrow-up-right-from-square" %}</a>
+    {%- endif %}
+    {%- if fp.links.award %}
+    <a class="project-facts-link award" href="{{ fp.links.award }}" target="_blank" rel="noopener">{% icon "trophy" %} {{ fp.links.awardLabel }} {% icon "arrow-up-right-from-square" %}</a>
+    {%- endif %}
+  </div>
+  {%- endif %}
+</section>
+{%- endif %}

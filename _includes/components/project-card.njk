@@ -16,6 +16,7 @@
             </div>
             {% endif %}
         </div>
+        {% if project.role %}<p class="project-role"><span>Role:</span> {{ project.role }}</p>{% endif %}
         <p class="project-summary">{{ project.summary | default(project.description) }}</p>
         {% if project.tags %}
         <div class="project-tags" role="group" aria-label="Project metadata">
