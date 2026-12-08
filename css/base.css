@@ -102,6 +102,22 @@ body {
   color: var(--color-text);
   font-family: "Inter", Arial, sans-serif;
   background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-bg) 42rem);
+  position: relative;
+  isolation: isolate;
+}
+
+/* Faint wireframe terrain fixed behind the whole page, echoing the wireframe avatar.
+   Drawn by tools/make-terrain.py; the mask lets the lines take the accent colour in either theme. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-accent);
+  opacity: var(--contour-opacity, 0.09);
+  -webkit-mask: url("Images/terrain.svg") center / cover no-repeat;
+  mask: url("Images/terrain.svg") center / cover no-repeat;
+  pointer-events: none;
 }
 
 .site-shell {
