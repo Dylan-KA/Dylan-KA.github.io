@@ -89,6 +89,11 @@ Each item is a checkbox. File paths point to where the change goes.
 - [x] Add a `role` field to each project in `_data/projects.json` and show it on the card (`_includes/components/project-card.njk`), above or instead of the summary.
 - [x] Add a facts box to the top of each project page: Role, Team size, Duration, Engine, Platform, Status, and links (Play, Source, Trailer). Consider making it an include so every page matches.
 - [x] Change generic button labels to say what happens: "Play it", "Watch the trailer", "Read the breakdown" instead of "View Project".
+  - Page buttons now say "Play it on itch.io", "See the code on GitHub" and "Watch the video on YouTube". I tried "Read the breakdown" on the cards but preferred "View Project".
+- [x] Add a month and year to every project, from each repo's commit history (8 Dec 2026).
+- [x] Simplify the cards: drop the tags (they repeated the icons and facts box), show the role under the title and the date beside "View Project", and make the whole card one link.
+- [x] Redraw the engine and language icons as solid single-colour SVGs that flip in dark mode like the social icons (`Images/Logos/Tech/`, sources in `SOURCE.txt`).
+- [x] Move the showcase nominations and itch.io links into the facts box, and remove the itch.io embeds and duplicate buttons below the text.
 
 ### 2.4 Add numbers wherever I have them
 - [ ] Playtester counts, itch.io views and downloads or ratings, weapon and combo counts, team sizes, frame rate targets, how many players a game supports.
@@ -110,7 +115,7 @@ Each item is a checkbox. File paths point to where the change goes.
 
 ### 3.2 Make everything playable now (before Steam)
 - [ ] Put a build of every game on itch.io, with WebGL builds where possible so people can play in the browser.
-- [ ] Add a "Play on itch.io" button to each game card.
+- [ ] Add a "Play on itch.io" button to each game card. (Cards are now a single link, so "Play it on itch.io" is in each page's facts box instead.)
 - [ ] Embed the itch.io widget on every game page. Only `html/Caved-In.html` has it today.
 
 ### 3.3 Game jams
@@ -394,7 +399,7 @@ A web project card and page that shows how the site's design has changed over ti
 
 **Phase 2: content (one to two weeks)**
 - [x] ~~Decide the positioning (2.1)~~ (done: games-first) and rewrite all the copy in my own voice (2.2) (done 8 Dec 2026)
-- [ ] Role field, facts box and numbers (2.3, 2.4)
+- [x] Role field, facts box and numbers (2.3, 2.4) (done 8 Dec 2026; playtester counts and itch.io stats still to add when I have them)
 - [ ] Work experience and skills sections (5)
 - [ ] Featured section and curation (5)
 - [ ] JSON-LD (8)
