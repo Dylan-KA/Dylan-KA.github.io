@@ -102,6 +102,22 @@ body {
   color: var(--color-text);
   font-family: "Inter", Arial, sans-serif;
   background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-bg) 42rem);
+  position: relative;
+  isolation: isolate;
+}
+
+/* Faint wireframe terrain fixed behind the whole page, echoing the wireframe avatar.
+   Drawn by tools/make-terrain.py; the mask lets the lines take the accent colour in either theme. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-accent);
+  opacity: var(--contour-opacity, 0.09);
+  -webkit-mask: url("Images/terrain.svg") center / cover no-repeat;
+  mask: url("Images/terrain.svg") center / cover no-repeat;
+  pointer-events: none;
 }
 
 .site-shell {
@@ -142,8 +158,8 @@ body {
   -webkit-user-drag: none;
   user-select: none;
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   object-fit: cover;
   border: 2px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
   border-radius: 50%;
@@ -614,9 +630,7 @@ hr {
 
 /* Nav buttons: two equal columns on desktop, one column on mobile */
 .about > div { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 12px; }
-.about > div > .dropdown { display: block; min-width: 0; }
 .about > div > .project-link-button { min-width: 0; }
-.about .dropbtn,
 .about .project-link-button { width: 100%; box-sizing: border-box; }
 
 .profile { text-align: center; }
@@ -877,7 +891,6 @@ hr {
 
 .about p { font-size: 1.08rem; }
 .about div { text-align: center; }
-.about .dropdown-content { text-align: left; }
 
 /* Buttons */
 button {
@@ -979,73 +992,6 @@ button:hover {
   font-size: 1rem;
 }
 
-/* Dropdown */
-.dropdown { position: relative; display: inline-block; }
-
-.dropdown-content {
-  display: none;
-  position: absolute;
-  top: 100%;
-  min-width: 220px;
-  background-color: var(--color-surface-elevated);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-soft);
-  z-index: 20;
-  overflow: visible;
-  text-align: left;
-}
-
-.dropdown-content a {
-  color: var(--color-muted);
-  text-align: left;
-  padding: 12px 16px;
-  text-decoration: none;
-  display: block;
-  font-weight: 700;
-  transition: color 0.2s ease, background 0.2s ease;
-}
-
-.dropdown-content a:hover {
-  color: var(--color-text);
-  background-color: rgba(56, 189, 248, 0.12);
-}
-
-.dropdown:hover .dropdown-content,
-.dropdown:focus-within .dropdown-content { display: block; }
-
-.dropdown-sub { position: relative; }
-
-.dropdown-sub-content {
-  display: none;
-  position: absolute;
-  left: 100%;
-  top: 0;
-  min-width: 240px;
-  background-color: var(--color-surface-elevated);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-soft);
-  z-index: 1;
-}
-
-.dropdown-sub:hover .dropdown-sub-content,
-.dropdown-sub:focus-within .dropdown-sub-content {
-  display: block;
-}
-
-.dropdown-sub-content a {
-  color: var(--color-muted);
-  padding: 12px 16px;
-  text-decoration: none;
-  display: block;
-}
-
-.dropdown-sub-content a:hover,
-.dropdown-sub-content a:focus-visible {
-  color: var(--color-text);
-  background-color: rgba(56, 189, 248, 0.12);
-}
 
 /* Skills */
 .skills-container { display: flex; flex-wrap: wrap; gap: 20px; }
