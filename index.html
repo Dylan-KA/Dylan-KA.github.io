@@ -100,7 +100,7 @@
   <body>
     <nav class="site-nav" aria-label="Primary navigation">
       <a class="site-mark" href="/index.html">
-        <img class="site-mark-avatar" src="/Images/Profile/avatar-96.webp" srcset="/Images/Profile/avatar-96.webp 96w, /Images/Profile/avatar-192.webp 192w" sizes="32px" width="32" height="32" alt="">
+        <img class="site-mark-avatar" draggable="false" src="/Images/Profile/avatar-96.webp" srcset="/Images/Profile/avatar-96.webp 96w, /Images/Profile/avatar-192.webp 192w" sizes="32px" width="32" height="32" alt="">
         <span>Dylan Archer</span>
       </a>
       <div class="site-nav-links" id="site-nav-links">
@@ -158,8 +158,9 @@
   <div class="header-content">
     <div class="profile">
       <div class="profile-visual" data-avatar-viewer>
-        <img src="Images/Profile/profile-600.webp" srcset="Images/Profile/profile-400.webp 400w, Images/Profile/profile-600.webp 600w, Images/Profile/profile-800.webp 800w" sizes="(max-width: 420px) 70vw, 272px" class="profile-picture" alt="Dylan Archer">
+        <img src="Images/Profile/profile-600.webp" srcset="Images/Profile/profile-400.webp 400w, Images/Profile/profile-600.webp 600w, Images/Profile/profile-800.webp 800w" sizes="(max-width: 420px) 70vw, 272px" class="profile-picture" alt="Dylan Archer" draggable="false">
         <canvas class="avatar-canvas" aria-hidden="true"></canvas>
+        <div class="avatar-bubble" aria-hidden="true"><span class="avatar-bubble-text"></span><span class="avatar-bubble-dots"><span></span><span></span><span></span></span></div>
         <button class="avatar-toggle" type="button" aria-pressed="false" aria-label="Show photo" hidden>
           <svg class="icon icon-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg><svg class="icon icon-cube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
           <span class="avatar-toggle-label">Photo</span>
@@ -729,6 +730,7 @@
   }
 </script>
 <script type="module" src="Scripts/AvatarViewer.js"></script>
+<script src="Scripts/AvatarChat.js" defer></script>
 <script src="Scripts/ContactForm.js" defer></script>
 
 

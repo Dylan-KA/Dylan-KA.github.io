@@ -22,7 +22,32 @@
     <meta name="twitter:title" content="Online Grocery Store — Full-Stack Web Project">
     <meta name="twitter:description" content="A solo online grocery store built with HTML, CSS, JavaScript, PHP and SQL, with product search and filtering, a cart and checkout, deployed on AWS.">
     <meta name="twitter:image" content="https://dylan-archer-dev.com/Images/Project%20Screenshots/Grocery%20Store/Grocery%20Store%20(1).webp">
-    
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://dylan-archer-dev.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Web",
+      "item": "https://dylan-archer-dev.com/index.html#web-projects"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Online Grocery Store",
+      "item": "https://dylan-archer-dev.com/GroceryStore.html"
+    }
+  ]
+}
+</script>
 
     <link rel="icon" href="/Images/Favicon/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/Images/Favicon/favicon-32x32.png">
@@ -51,7 +76,7 @@
   <body>
     <nav class="site-nav" aria-label="Primary navigation">
       <a class="site-mark" href="/index.html">
-        <img class="site-mark-avatar" src="/Images/Profile/avatar-96.webp" srcset="/Images/Profile/avatar-96.webp 96w, /Images/Profile/avatar-192.webp 192w" sizes="32px" width="32" height="32" alt="">
+        <img class="site-mark-avatar" draggable="false" src="/Images/Profile/avatar-96.webp" srcset="/Images/Profile/avatar-96.webp 96w, /Images/Profile/avatar-192.webp 192w" sizes="32px" width="32" height="32" alt="">
         <span>Dylan Archer</span>
       </a>
       <div class="site-nav-links" id="site-nav-links">
@@ -107,6 +132,15 @@
 <!-- Header -->
 <header>
   <div>
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/index.html#web-projects">Web</a></li>
+    <li><span aria-current="page">Online Grocery Store</span></li>
+  </ol>
+</nav>
+
     <h1>Online Grocery Store</h1>
   </div>
 </header>

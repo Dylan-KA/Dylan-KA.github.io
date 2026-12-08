@@ -131,6 +131,13 @@ function init() {
   const target = { headYaw: 0, headPitch: 0, bodyYaw: 0 };
   let lastPointer = -Infinity;
   let revealStart = 0;
+  let talking = false;
+
+  // AvatarChat.js says when the speech bubble is typing, so the head can nod along.
+  container.addEventListener("avatar-talk", (event) => {
+    talking = event.detail.talking;
+    requestRender();
+  });
 
   window.addEventListener("pointermove", (event) => {
     if (event.pointerType === "touch") {
@@ -186,7 +193,8 @@ function init() {
       moving = moving || Math.abs(target[key] - pose[key]) > 1e-4;
     }
     avatar.rotation.y = pose.bodyYaw;
-    headPivot.rotation.set(pose.headPitch, pose.headYaw, 0, "YXZ");
+    const nod = talking && !reduceMotion.matches ? Math.sin(now / 1000 * 11) * 0.025 + Math.sin(now / 1000 * 4.3) * 0.015 : 0;
+    headPivot.rotation.set(pose.headPitch + nod, pose.headYaw, 0, "YXZ");
 
     if (revealStart && uniforms.reveal.value < REVEAL_END) {
       const k = Math.min((now - revealStart) / (REVEAL_SECONDS * 1000), 1);
@@ -195,7 +203,7 @@ function init() {
     }
 
     renderer.render(scene, camera);
-    if (moving || !reduceMotion.matches) {
+    if (moving || talking || !reduceMotion.matches) {
       requestRender();
     }
   }

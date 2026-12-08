@@ -25,6 +25,32 @@
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://dylan-archer-dev.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Games",
+      "item": "https://dylan-archer-dev.com/index.html#game-projects"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Untitled Shooter Project",
+      "item": "https://dylan-archer-dev.com/UntitledShooter.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "VideoGame",
   "name": "Untitled Shooter Project",
   "description": "A work-in-progress, single-player retro FPS built in Unity. A personal project revisiting the dual-wield design of Dual Wield, with independent per-hand firing, per-weapon ammo and 21 weapon combinations.",
@@ -70,7 +96,7 @@
   <body>
     <nav class="site-nav" aria-label="Primary navigation">
       <a class="site-mark" href="/index.html">
-        <img class="site-mark-avatar" src="/Images/Profile/avatar-96.webp" srcset="/Images/Profile/avatar-96.webp 96w, /Images/Profile/avatar-192.webp 192w" sizes="32px" width="32" height="32" alt="">
+        <img class="site-mark-avatar" draggable="false" src="/Images/Profile/avatar-96.webp" srcset="/Images/Profile/avatar-96.webp 96w, /Images/Profile/avatar-192.webp 192w" sizes="32px" width="32" height="32" alt="">
         <span>Dylan Archer</span>
       </a>
       <div class="site-nav-links" id="site-nav-links">
@@ -126,6 +152,15 @@
 <!-- Header -->
 <header>
   <div>
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/index.html#game-projects">Games</a></li>
+    <li><span aria-current="page">Untitled Shooter Project</span></li>
+  </ol>
+</nav>
+
     <h1>Untitled Shooter Project</h1>
   </div>
 </header>

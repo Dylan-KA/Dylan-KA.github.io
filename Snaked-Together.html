@@ -25,6 +25,32 @@
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://dylan-archer-dev.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Games",
+      "item": "https://dylan-archer-dev.com/index.html#game-projects"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Snaked Together",
+      "item": "https://dylan-archer-dev.com/Snaked-Together.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "VideoGame",
   "name": "Snaked Together",
   "description": "Cooperative 2D climbing game created for the SXSW Snake Jam. Players control opposite ends of a two-headed snake in rapid-prototype, team-driven gameplay.",
@@ -80,7 +106,7 @@
   <body>
     <nav class="site-nav" aria-label="Primary navigation">
       <a class="site-mark" href="/index.html">
-        <img class="site-mark-avatar" src="/Images/Profile/avatar-96.webp" srcset="/Images/Profile/avatar-96.webp 96w, /Images/Profile/avatar-192.webp 192w" sizes="32px" width="32" height="32" alt="">
+        <img class="site-mark-avatar" draggable="false" src="/Images/Profile/avatar-96.webp" srcset="/Images/Profile/avatar-96.webp 96w, /Images/Profile/avatar-192.webp 192w" sizes="32px" width="32" height="32" alt="">
         <span>Dylan Archer</span>
       </a>
       <div class="site-nav-links" id="site-nav-links">
@@ -136,6 +162,15 @@
 <!-- Header -->
 <header>
   <div>
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/index.html#game-projects">Games</a></li>
+    <li><span aria-current="page">Snaked Together</span></li>
+  </ol>
+</nav>
+
     <h1>Snaked Together</h1>
   </div>
 </header>
