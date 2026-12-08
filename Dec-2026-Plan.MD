@@ -42,7 +42,7 @@ Each item is a checkbox. File paths point to where the change goes.
 - [x] Decide which job the site is mainly for, and lead with it: **decided games-first (8 Dec 2026).**
   - Games-first: "Gameplay programmer (Unity and Unreal) who also builds full-stack web apps."
   - Web-first: "Full-stack developer with a games background", with games framed as proof of performance and UX skill.
-- [ ] Update the hero role line (`html/index.html:22`) ✓, the About text (still web-first; rewrite in Phase 2), the home `seo_title` and `seo_description` (`html/index.html:4-5`), the default description in `_includes/layout.njk`, and `llms.txt` to match.
+- [x] Update the hero role line (`html/index.html:22`) ✓, the About text ✓, the home `seo_title` and `seo_description` (`html/index.html:4-5`), the default description in `_includes/layout.njk`, and `llms.txt` to match.
 - [ ] Don't use the word "solo" for the brand. Most of my games are group projects; only Untitled Shooter and PacStudent are solo. "Game developer" or "gameplay programmer" are accurate and just as searchable.
 
 ### 2.2 Make the copy sound like me, not like AI or a corporate brochure
@@ -58,7 +58,7 @@ Each item is a checkbox. File paths point to where the change goes.
 - A little personality is fine: what I enjoyed, what annoyed me, what I'd do differently.
 - Read every paragraph out loud. If I wouldn't say it, rewrite it.
 
-**Phrases to rewrite (found by search):**
+**Phrases to rewrite (found by search):** all rewritten 8 Dec 2026.
 
 | File | Phrase(s) |
 | --- | --- |
@@ -391,7 +391,7 @@ A web project card and page that shows how the site's design has changed over ti
 - [x] Search Console, Bing, and the GitHub/LinkedIn/itch.io links (9)
 
 **Phase 2: content (one to two weeks)**
-- [ ] ~~Decide the positioning (2.1)~~ (done: games-first) and rewrite all the copy in my own voice (2.2)
+- [x] ~~Decide the positioning (2.1)~~ (done: games-first) and rewrite all the copy in my own voice (2.2) (done 8 Dec 2026)
 - [ ] Role field, facts box and numbers (2.3, 2.4)
 - [ ] Work experience and skills sections (5)
 - [ ] Featured section and curation (5)
