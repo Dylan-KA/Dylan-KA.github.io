@@ -6,6 +6,7 @@ const CSS_BUNDLE_FILES = [
     "css/header-and-profile.css",
     "css/buttons-and-dropdowns.css",
     "css/projects.css",
+    "css/contact.css",
     "css/footer.css",
     "css/utilities.css"
 ];

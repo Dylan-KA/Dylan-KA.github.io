@@ -142,7 +142,8 @@ Each item is a checkbox. File paths point to where the change goes.
   - Languages: C#, C++, JavaScript, PHP, SQL, Swift
   - Web: WordPress, Shopify
   - Tools: Git, Blender
-- [ ] **Contact section with an email address,** plus a line like "Open to game programming and full-stack roles in Sydney or remote". A domain address (for example `hello@dylan-archer-dev.com`) looks more professional. Add the email to the footer too.
+- [x] **Contact section with an email address,** plus a line like "Open to game programming and full-stack roles in Sydney or remote". A domain address (for example `hello@dylan-archer-dev.com`) looks more professional. Add the email to the footer too.
+  - **Done differently (8 Dec 2026):** a Web3Forms contact form instead of a visible email address, to keep the address away from scrapers. Free plan, about 250 messages a month; account under my Gmail.
 - [ ] **Simplify the Projects navigation.** There are two hover-only nested dropdowns: one in the nav (`_includes/layout.njk`) and a duplicate in the About hero (`html/index.html:48-92`). Hover menus are awkward on touch screens. Replace the hero copy with a plain "See my projects" button, and consider category pages or filter chips.
 - [ ] **Tighten the mobile hero.** On a phone, the photo and name fill the whole first screen and the About text is below the fold. Shrink the avatar on small screens so the headline and a call to action are visible straight away.
 
@@ -385,7 +386,7 @@ A web project card and page that shows how the site's design has changed over ti
 - [x] Hero icon contrast (7.1)
 - [x] Resize the profile photo and add the header avatar (7.2, 6.3)
 - [x] "Check out" typo, Sydney keywords and the new title and description (2.2, 8)
-- [ ] Contact section and email (5)
+- [x] Contact section and email (5): contact form via Web3Forms
 - [ ] Alt text (7.3), heading levels (7.4), clean-up (7.5)
 - [ ] Search Console, Bing, and the GitHub/LinkedIn/itch.io links (9)
 

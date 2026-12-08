@@ -156,6 +156,41 @@ permalink: "index.html"
   </section>
 </section>
 
+<section class="content-section contact-section" id="contact" aria-labelledby="contact-heading">
+  <div class="section-heading">
+    <h2 id="contact-heading">Contact</h2>
+  </div>
+  <p class="contact-intro">
+    Open to game programming and full-stack roles in Sydney or remote. Send me a message and I'll reply by email.
+  </p>
+  <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" data-contact-form>
+    <input type="hidden" name="access_key" value="{{ site.web3formsKey }}">
+    <input type="hidden" name="subject" value="New message from dylan-archer-dev.com">
+    <input type="hidden" name="from_name" value="Portfolio contact form">
+    <!-- Honeypot: people never see or tick this, so Web3Forms drops any submission where it is ticked. -->
+    <input type="checkbox" name="botcheck" class="contact-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <div class="contact-row">
+      <div class="contact-field">
+        <label for="contact-name">Name</label>
+        <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="100">
+      </div>
+      <div class="contact-field">
+        <label for="contact-email">Email</label>
+        <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="200">
+      </div>
+    </div>
+    <div class="contact-field">
+      <label for="contact-message">Message</label>
+      <textarea id="contact-message" name="message" rows="6" required maxlength="5000"></textarea>
+    </div>
+    <div class="contact-actions">
+      <button type="submit" class="contact-submit">Send message</button>
+      <p class="contact-status" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+</section>
+
 
 {% block scripts %}
 <script type="importmap">
@@ -167,4 +202,5 @@ permalink: "index.html"
   }
 </script>
 <script type="module" src="Scripts/AvatarViewer.js"></script>
+<script src="Scripts/ContactForm.js" defer></script>
 {% endblock %}
