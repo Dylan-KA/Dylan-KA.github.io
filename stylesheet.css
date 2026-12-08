@@ -81,6 +81,15 @@
 
 * { box-sizing: border-box; }
 
+/* Inline SVG icons from the {% icon %} shortcode in .eleventy.js */
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
 html {
   background: var(--color-bg);
   scroll-behavior: smooth;
@@ -602,6 +611,12 @@ hr {
   transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
+/* The toggle holds both icons: the camera switches to the photo, the cube back to 3D. */
+.avatar-toggle[aria-pressed="true"] .icon-camera,
+.avatar-toggle:not([aria-pressed="true"]) .icon-cube {
+  display: none;
+}
+
 .avatar-toggle[hidden] {
   display: none;
 }
@@ -777,7 +792,7 @@ button:hover {
   border-color: rgba(56, 189, 248, 0.45);
 }
 
-.back-to-top i {
+.back-to-top .icon {
   font-size: 1rem;
 }
 
@@ -858,8 +873,10 @@ button:hover {
   margin-top: 48px;
 }
 
-.project-group h2 {
-  margin-bottom: 22px;
+.project-group h3 {
+  margin: 0 0 22px;
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  font-weight: 800;
 }
 
 .project-container {
@@ -992,13 +1009,13 @@ button:hover {
   text-decoration: none;
 }
 
-.project-learn-more i {
+.project-learn-more .icon {
   margin-left: 6px;
   transition: transform 0.2s ease;
 }
 
-.project-learn-more:hover i,
-.project-learn-more:focus-visible i {
+.project-learn-more:hover .icon,
+.project-learn-more:focus-visible .icon {
   transform: translateX(2px);
 }
 
@@ -1320,8 +1337,8 @@ footer {
   background: rgba(56, 189, 248, 0.15);
 }
 
-.overlay-button i,
-.carousel-button i {
+.overlay-button .icon,
+.carousel-button .icon {
   font-size: 1rem;
 }
 

@@ -82,8 +82,8 @@
   background: rgba(56, 189, 248, 0.15);
 }
 
-.overlay-button i,
-.carousel-button i {
+.overlay-button .icon,
+.carousel-button .icon {
   font-size: 1rem;
 }
 

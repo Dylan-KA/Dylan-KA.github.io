@@ -94,7 +94,7 @@ button:hover {
   border-color: rgba(56, 189, 248, 0.45);
 }
 
-.back-to-top i {
+.back-to-top .icon {
   font-size: 1rem;
 }
 

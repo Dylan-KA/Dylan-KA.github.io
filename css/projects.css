@@ -7,8 +7,10 @@
   margin-top: 48px;
 }
 
-.project-group h2 {
-  margin-bottom: 22px;
+.project-group h3 {
+  margin: 0 0 22px;
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  font-weight: 800;
 }
 
 .project-container {
@@ -141,13 +143,13 @@
   text-decoration: none;
 }
 
-.project-learn-more i {
+.project-learn-more .icon {
   margin-left: 6px;
   transition: transform 0.2s ease;
 }
 
-.project-learn-more:hover i,
-.project-learn-more:focus-visible i {
+.project-learn-more:hover .icon,
+.project-learn-more:focus-visible .icon {
   transform: translateX(2px);
 }
 

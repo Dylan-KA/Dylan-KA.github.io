@@ -16,7 +16,7 @@ permalink: "{{ page.fileSlug }}.html"
 
 <div class="project-page-container">
   <div class="left-column">
-    <h2 style="margin-top: 0px;">About the Project</h2>
+    <h2>About the Project</h2>
     <p>
       Clash of Commands is a web-based educational game designed to help IT students at UTS master
       UNIX terminal commands through gamification. The Web Systems 31268 course is known for its difficulty, and this
@@ -31,7 +31,7 @@ permalink: "{{ page.fileSlug }}.html"
       learning, this tool
       enhances engagement, progress tracking, and knowledge retention.
     </p>
-    <h2 style="margin-top: 0px;">What I Learned</h2>
+    <h2>What I Learned</h2>
     <p>
       Developing Clash of Commands gave me hands-on experience in serious game design and gamification for education.
       I learned how to create targeted game mechanics to support students struggling with UNIX commands, ensuring the
@@ -43,25 +43,25 @@ permalink: "{{ page.fileSlug }}.html"
       learning challenges.
     </p>
     <button onclick="window.open('https://dadysherwin1.itch.io/clash-of-commands', '_blank')" class="small project-link-button">Play the
-      game on itch.io <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></button>
+      game on itch.io {% icon "arrow-up-right-from-square" %}</button>
   </div>
 
   <div class="right-column">
     <div class="carousel-container" id="carousel">
-      <img class="carousel-slide" src="Images/Project Screenshots/Clash of Commands/ClashOfCommands1.webp" alt="Image 1"
+      <img class="carousel-slide" src="Images/Project Screenshots/Clash of Commands/ClashOfCommands1.webp" alt="The Clash of Commands title screen, with ASCII-art lettering, a Start button and the high score"
         onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Clash of Commands/ClashOfCommands2.webp" alt="Image 2"
+      <img class="carousel-slide" src="Images/Project Screenshots/Clash of Commands/ClashOfCommands2.webp" alt="A medium round, where the player types ls, cd and rmdir commands to delete a folder before the timer runs out"
         onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Clash of Commands/ClashOfCommands3.webp" alt="Image 3"
+      <img class="carousel-slide" src="Images/Project Screenshots/Clash of Commands/ClashOfCommands3.webp" alt="A hard round with the command hint list open, and a task to remove all permissions from a file"
         onclick="FullView()">
       <div class="dot-container">
         <!-- Dots will be dynamically generated -->
       </div>
       <!-- Navigation buttons -->
       <div class="carousel-nav">
-        <button class="carousel-button" onclick="moveSlide(-1)" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-        <button class="carousel-button" onclick="moveSlide(1)" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
-        <button class="carousel-button" id="FullScreenButton" onclick="FullView()" aria-label="Open full screen"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+        <button class="carousel-button" onclick="moveSlide(-1)" aria-label="Previous slide">{% icon "chevron-left" %}</button>
+        <button class="carousel-button" onclick="moveSlide(1)" aria-label="Next slide">{% icon "chevron-right" %}</button>
+        <button class="carousel-button" id="FullScreenButton" onclick="FullView()" aria-label="Open full screen">{% icon "expand" %}</button>
       </div>
     </div>
   </div>
@@ -71,9 +71,9 @@ permalink: "{{ page.fileSlug }}.html"
     <img id="FullImage" onclick="CloseFullView()" />
     <!-- Navigation buttons -->
     <div class="fullscreen-controls">
-    <button class="overlay-button" onclick="moveSlide(-1)" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-    <button class="overlay-button close-button" onclick="CloseFullView()" aria-label="Close full screen"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-    <button class="overlay-button" onclick="moveSlide(1)" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    <button class="overlay-button" onclick="moveSlide(-1)" aria-label="Previous slide">{% icon "chevron-left" %}</button>
+    <button class="overlay-button close-button" onclick="CloseFullView()" aria-label="Close full screen">{% icon "xmark" %}</button>
+    <button class="overlay-button" onclick="moveSlide(1)" aria-label="Next slide">{% icon "chevron-right" %}</button>
   </div>
   </div>
 

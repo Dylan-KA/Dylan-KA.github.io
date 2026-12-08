@@ -14,7 +14,7 @@ permalink: "index.html"
         <img src="Images/Profile/profile-600.webp" srcset="Images/Profile/profile-400.webp 400w, Images/Profile/profile-600.webp 600w, Images/Profile/profile-800.webp 800w" sizes="(max-width: 420px) 70vw, 272px" class="profile-picture" alt="Dylan Archer">
         <canvas class="avatar-canvas" aria-hidden="true"></canvas>
         <button class="avatar-toggle" type="button" aria-pressed="false" aria-label="Show photo" hidden>
-          <i class="fa-solid fa-camera" aria-hidden="true"></i>
+          {% icon "camera" %}{% icon "cube" %}
           <span class="avatar-toggle-label">Photo</span>
         </button>
       </div>
@@ -90,7 +90,7 @@ permalink: "index.html"
             </div>
           </div>
         </div>
-        <button onclick="window.open('Resume.pdf', '_blank')" class="project-link-button">Resume <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></button>
+        <button onclick="window.open('Resume.pdf', '_blank')" class="project-link-button">Resume {% icon "arrow-up-right-from-square" %}</button>
       </div>
     </div>
   </div>
@@ -111,7 +111,7 @@ permalink: "index.html"
   </div>
 
   <section class="project-group" aria-labelledby="game-projects">
-    <h2 id="game-projects">Game Development</h2>
+    <h3 id="game-projects">Game Development</h3>
     <div class="project-container">
       {% for project in projects.games %}
       {{ projectCard(project) }}
@@ -120,7 +120,7 @@ permalink: "index.html"
   </section>
 
   <section class="project-group" aria-labelledby="web-projects">
-    <h2 id="web-projects">Web Development</h2>
+    <h3 id="web-projects">Web Development</h3>
     <div class="project-container">
       {% for project in projects.web %}
       {{ projectCard(project) }}
@@ -129,7 +129,7 @@ permalink: "index.html"
   </section>
 
   <section class="project-group" aria-labelledby="mobile-projects">
-    <h2 id="mobile-projects">Mobile Development</h2>
+    <h3 id="mobile-projects">Mobile Development</h3>
     <div class="project-container">
       {% for project in projects.mobile %}
       {{ projectCard(project) }}
@@ -138,7 +138,7 @@ permalink: "index.html"
   </section>
 
   <section class="project-group" aria-labelledby="3d-projects">
-    <h2 id="3d-projects">3D Modelling & Animation</h2>
+    <h3 id="3d-projects">3D Modelling & Animation</h3>
     <div class="project-container">
       {% for project in projects.modelling %}
       {{ projectCard(project) }}
@@ -147,7 +147,7 @@ permalink: "index.html"
   </section>
 
   <section class="project-group" aria-labelledby="other-projects">
-    <h2 id="other-projects">Other Projects</h2>
+    <h3 id="other-projects">Other Projects</h3>
     <div class="project-container">
       {% for project in projects.other %}
       {{ projectCard(project) }}

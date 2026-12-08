@@ -16,7 +16,7 @@ permalink: "{{ page.fileSlug }}.html"
 
 <div class="project-page-container">
   <div class="left-column">
-    <h2 style="margin-top: 0px;">About the project</h2>
+    <h2>About the project</h2>
     <p>
       OnTaskPro is an iOS app I developed as part of an individual assessment, where I was tasked with brainstorming,
       designing, and building an app to address a real-world problem for a specific target audience.
@@ -26,18 +26,18 @@ permalink: "{{ page.fileSlug }}.html"
       The app allows users to log their tasks, receive intelligent suggestions on what to work on, and stay focused
       through a simplified, goal-oriented interface.
     </p>
-    <h2 style="margin-top: 0px;">Technical Details</h2>
+    <h2>Technical Details</h2>
     <p>
       OnTaskPro was built using Swift and SwiftUI, and follows the Model-View-ViewModel (MVVM) architecture to ensure a
       clean and maintainable codebase.
     </p>
-    <h2 style="margin-top: 0px;">Brainstorm & Design</h2>
+    <h2>Brainstorm & Design</h2>
     <p>
       Attached are images showcasing my initial brainstorming and design process, which helped shape the app's features
       and user experience before development began.
     </p>
     <button onclick="window.open('https://github.com/Dylan-KA/OnTaskPro', '_blank')" class="small project-link-button">GitHub Repository
-      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></button>
+      {% icon "arrow-up-right-from-square" %}</button>
   </div>
 
   <div class="right-column">
@@ -46,22 +46,22 @@ permalink: "{{ page.fileSlug }}.html"
       Your browser does not support video.
     </video>
     <div class="carousel-container" id="carousel">
-      <img class="carousel-slide" src="Images/Project Screenshots/OnTaskPro/QuestionMindmap.webp" alt="Image 1"
+      <img class="carousel-slide" src="Images/Project Screenshots/OnTaskPro/QuestionMindmap.webp" alt="A challenge mind map that asks how to help users reach their productivity goals, branching into feature ideas"
         onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/OnTaskPro/Personae.webp" alt="Image 2"
+      <img class="carousel-slide" src="Images/Project Screenshots/OnTaskPro/Personae.webp" alt="A domain persona of a 17-year-old high school student, covering his goals, problems and scenarios"
         onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/OnTaskPro/SolutionMindmap.webp" alt="Image 3"
+      <img class="carousel-slide" src="Images/Project Screenshots/OnTaskPro/SolutionMindmap.webp" alt="A solution mind map for a task tracking app, split into functionality, backend, user interface and user experience"
         onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/OnTaskPro/Prototype.webp" alt="Image 4"
+      <img class="carousel-slide" src="Images/Project Screenshots/OnTaskPro/Prototype.webp" alt="The first prototype's home, task list and focus timer screens, plus a notification telling the user they're distracted"
         onclick="FullView()">
       <div class="dot-container">
         <!-- Dots will be dynamically generated -->
       </div>
       <!-- Navigation buttons -->
       <div class="carousel-nav">
-        <button class="carousel-button" onclick="moveSlide(-1)" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-        <button class="carousel-button" onclick="moveSlide(1)" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
-        <button class="carousel-button" id="FullScreenButton" onclick="FullView()" aria-label="Open full screen"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+        <button class="carousel-button" onclick="moveSlide(-1)" aria-label="Previous slide">{% icon "chevron-left" %}</button>
+        <button class="carousel-button" onclick="moveSlide(1)" aria-label="Next slide">{% icon "chevron-right" %}</button>
+        <button class="carousel-button" id="FullScreenButton" onclick="FullView()" aria-label="Open full screen">{% icon "expand" %}</button>
       </div>
     </div>
   </div>
@@ -72,9 +72,9 @@ permalink: "{{ page.fileSlug }}.html"
   <img id="FullImage" onclick="CloseFullView()" />
   <!-- Navigation buttons -->
   <div class="fullscreen-controls">
-    <button class="overlay-button" onclick="moveSlide(-1)" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-    <button class="overlay-button close-button" onclick="CloseFullView()" aria-label="Close full screen"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-    <button class="overlay-button" onclick="moveSlide(1)" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    <button class="overlay-button" onclick="moveSlide(-1)" aria-label="Previous slide">{% icon "chevron-left" %}</button>
+    <button class="overlay-button close-button" onclick="CloseFullView()" aria-label="Close full screen">{% icon "xmark" %}</button>
+    <button class="overlay-button" onclick="moveSlide(1)" aria-label="Next slide">{% icon "chevron-right" %}</button>
   </div>
 </div>
 

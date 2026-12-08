@@ -16,7 +16,7 @@ permalink: "{{ page.fileSlug }}.html"
 
 <div class="project-page-container">
   <div class="left-column">
-    <h2 style="margin-top: 0px;">About the project</h2>
+    <h2>About the project</h2>
     <p>
       Untitled Shooter Project is a single-player, retro-inspired first-person shooter that I am developing in Unity
       as a personal project.
@@ -26,7 +26,7 @@ permalink: "{{ page.fileSlug }}.html"
       The game is in early development, so everything shown here is a work-in-progress prototype rather than a
       finished product.
     </p>
-    <h2 style="margin-top: 0px;">Revisiting the idea</h2>
+    <h2>Revisiting the idea</h2>
     <p>
       Unlike my other projects, this one isn't a university assignment, which gives me the freedom to return to Dual
       Wield and fix what our playtesters told us didn't work.
@@ -36,7 +36,7 @@ permalink: "{{ page.fileSlug }}.html"
       There is no reloading: when a weapon runs dry, the answer is to swap it for another and change the pairing, and
       because enemies drop ammo when they die, you resupply by fighting rather than backtracking.
     </p>
-    <h2 style="margin-top: 0px;">Designing the pairings</h2>
+    <h2>Designing the pairings</h2>
     <p>
       Every pair of weapons, including two of the same, has its own hand-designed combo that changes how the two
       weapons behave together rather than just adding damage.
@@ -46,7 +46,7 @@ permalink: "{{ page.fileSlug }}.html"
       back, and armoured heavies shrug off shotgun pellets but crack under explosives.
       Movement is fast but grounded, so skill comes from what you shoot with rather than how fast you move.
     </p>
-    <h2 style="margin-top: 0px;">Progress so far</h2>
+    <h2>Progress so far</h2>
     <p>
       So far I have built a playable prototype mission with six combat arenas, six weapons, 21 weapon combinations
       and four enemy types.
@@ -72,9 +72,9 @@ permalink: "{{ page.fileSlug }}.html"
       </div>
       <!-- Navigation buttons -->
       <div class="carousel-nav">
-        <button class="carousel-button" onclick="moveSlide(-1)" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-        <button class="carousel-button" onclick="moveSlide(1)" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
-        <button class="carousel-button" id="FullScreenButton" onclick="FullView()" aria-label="Open full screen"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+        <button class="carousel-button" onclick="moveSlide(-1)" aria-label="Previous slide">{% icon "chevron-left" %}</button>
+        <button class="carousel-button" onclick="moveSlide(1)" aria-label="Next slide">{% icon "chevron-right" %}</button>
+        <button class="carousel-button" id="FullScreenButton" onclick="FullView()" aria-label="Open full screen">{% icon "expand" %}</button>
       </div>
     </div>
   </div>
@@ -85,9 +85,9 @@ permalink: "{{ page.fileSlug }}.html"
   <img id="FullImage" onclick="CloseFullView()" />
   <!-- Navigation buttons -->
   <div class="fullscreen-controls">
-    <button class="overlay-button" onclick="moveSlide(-1)" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-    <button class="overlay-button close-button" onclick="CloseFullView()" aria-label="Close full screen"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-    <button class="overlay-button" onclick="moveSlide(1)" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    <button class="overlay-button" onclick="moveSlide(-1)" aria-label="Previous slide">{% icon "chevron-left" %}</button>
+    <button class="overlay-button close-button" onclick="CloseFullView()" aria-label="Close full screen">{% icon "xmark" %}</button>
+    <button class="overlay-button" onclick="moveSlide(1)" aria-label="Next slide">{% icon "chevron-right" %}</button>
   </div>
 </div>
 

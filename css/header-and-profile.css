@@ -112,6 +112,12 @@
   transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
+/* The toggle holds both icons: the camera switches to the photo, the cube back to 3D. */
+.avatar-toggle[aria-pressed="true"] .icon-camera,
+.avatar-toggle:not([aria-pressed="true"]) .icon-cube {
+  display: none;
+}
+
 .avatar-toggle[hidden] {
   display: none;
 }

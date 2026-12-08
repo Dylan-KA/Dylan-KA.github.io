@@ -16,7 +16,7 @@ permalink: "{{ page.fileSlug }}.html"
 
 <div class="project-page-container">
   <div class="left-column">
-    <h2 style="margin-top: 0px;">About the project</h2>
+    <h2>About the project</h2>
     <p>
       I developed an interactive online car rental system as a solo project, using HTML, CSS, JavaScript, PHP, AJAX, and
       JSON.
@@ -31,27 +31,27 @@ permalink: "{{ page.fileSlug }}.html"
       applications with rich interactivity and robust backend integration.
     </p>
     <button onclick="window.open('https://github.com/Dylan-KA/Car-Rental-System', '_blank')" class="small project-link-button">GitHub
-      Repository <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></button>
+      Repository {% icon "arrow-up-right-from-square" %}</button>
   </div>
 
   <div class="right-column">
     <div class="carousel-container" id="carousel">
-      <img class="carousel-slide" src="Images/Project Screenshots/Car Rental System/HomePage.webp" alt="Image 1"
+      <img class="carousel-slide" src="Images/Project Screenshots/Car Rental System/HomePage.webp" alt="The car rental home page, listing available cars with their type, mileage, fuel, seats, daily price and a Rent button"
         onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Car Rental System/Filters.webp" alt="Image 2"
+      <img class="carousel-slide" src="Images/Project Screenshots/Car Rental System/Filters.webp" alt="The Browse by Category menu, filtering cars by vehicle type such as sedan, SUV and hatchback"
         onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Car Rental System/SearchResults.webp" alt="Image 3"
+      <img class="carousel-slide" src="Images/Project Screenshots/Car Rental System/SearchResults.webp" alt="Search results for Ford, showing the Explorer, Focus and F-150 with live search suggestions"
         onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Car Rental System/PlaceOrder.webp" alt="Image 4"
+      <img class="carousel-slide" src="Images/Project Screenshots/Car Rental System/PlaceOrder.webp" alt="The reservation form, with rental dates, the total cost and the customer's personal details"
         onclick="FullView()">
       <div class="dot-container">
         <!-- Dots will be dynamically generated -->
       </div>
       <!-- Navigation buttons -->
       <div class="carousel-nav">
-        <button class="carousel-button" onclick="moveSlide(-1)" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-        <button class="carousel-button" onclick="moveSlide(1)" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
-        <button class="carousel-button" id="FullScreenButton" onclick="FullView()" aria-label="Open full screen"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+        <button class="carousel-button" onclick="moveSlide(-1)" aria-label="Previous slide">{% icon "chevron-left" %}</button>
+        <button class="carousel-button" onclick="moveSlide(1)" aria-label="Next slide">{% icon "chevron-right" %}</button>
+        <button class="carousel-button" id="FullScreenButton" onclick="FullView()" aria-label="Open full screen">{% icon "expand" %}</button>
       </div>
     </div>
     <iframe id="youtube-player" src="https://www.youtube.com/embed/KFFUtDctUtk?si=i6qU7OBd-BKp--Rz"
@@ -67,9 +67,9 @@ permalink: "{{ page.fileSlug }}.html"
   <img id="FullImage" onclick="CloseFullView()" />
   <!-- Navigation buttons -->
   <div class="fullscreen-controls">
-    <button class="overlay-button" onclick="moveSlide(-1)" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-    <button class="overlay-button close-button" onclick="CloseFullView()" aria-label="Close full screen"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-    <button class="overlay-button" onclick="moveSlide(1)" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    <button class="overlay-button" onclick="moveSlide(-1)" aria-label="Previous slide">{% icon "chevron-left" %}</button>
+    <button class="overlay-button close-button" onclick="CloseFullView()" aria-label="Close full screen">{% icon "xmark" %}</button>
+    <button class="overlay-button" onclick="moveSlide(1)" aria-label="Next slide">{% icon "chevron-right" %}</button>
   </div>
 </div>
 

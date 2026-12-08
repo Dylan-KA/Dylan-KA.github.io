@@ -11,6 +11,26 @@ const CSS_BUNDLE_FILES = [
     "css/utilities.css"
 ];
 
+// Small stroke icons drawn for this site (24x24, currentColor), replacing Font Awesome.
+const ICONS = {
+    "chevron-left": '<path d="M15 5l-7 7 7 7"/>',
+    "chevron-right": '<path d="M9 5l7 7-7 7"/>',
+    "xmark": '<path d="M6 6l12 12M18 6L6 18"/>',
+    "expand": '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+    "arrow-up-right-from-square": '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    "arrow-right-long": '<path d="M3 12h17M14 6l6 6-6 6"/>',
+    "arrow-up": '<path d="M12 20V5M6 11l6-6 6 6"/>',
+    "camera": '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>',
+    "cube": '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>'
+};
+
+function icon(name) {
+    if (!ICONS[name]) {
+        throw new Error(`Unknown icon: ${name}`);
+    }
+    return `<svg class="icon icon-${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
+}
+
 function bundleCss() {
     const bundled = CSS_BUNDLE_FILES
         .map((file) => fs.readFileSync(path.join(__dirname, file), "utf8"))
@@ -33,6 +53,7 @@ module.exports = function (eleventyConfig) {
     eleventyConfig.on("eleventy.before", bundleCss);
 
     eleventyConfig.addFilter("encodeUri", (value) => encodeURI(value));
+    eleventyConfig.addShortcode("icon", icon);
 
     return {
         dir: {

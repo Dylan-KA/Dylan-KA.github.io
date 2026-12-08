@@ -236,7 +236,6 @@ function init() {
       const showPhoto = container.classList.toggle("is-3d") === false;
       toggle.setAttribute("aria-pressed", String(showPhoto));
       toggle.querySelector(".avatar-toggle-label").textContent = showPhoto ? "3D" : "Photo";
-      toggle.querySelector("i").className = showPhoto ? "fa-solid fa-cube" : "fa-solid fa-camera";
       toggle.setAttribute("aria-label", showPhoto ? "Show 3D wireframe model" : "Show photo");
       if (!showPhoto) {
         requestRender();

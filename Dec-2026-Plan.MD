@@ -264,7 +264,7 @@ The slider is used on 11 project pages (`Scripts/ImageCarousel.js`, styles in `c
 - [x] Use `srcset` for the hero image.
 
 ### 7.3 Generic alt text
-- [ ] About ten project pages use "Image 1", "Image 2" and so on. Write real descriptions, using the Untitled Shooter page as the model:
+- [x] About ten project pages use "Image 1", "Image 2" and so on. Write real descriptions, using the Untitled Shooter page as the model:
 
   | Page | Images |
   | --- | --- |
@@ -280,14 +280,14 @@ The slider is used on 11 project pages (`Scripts/ImageCarousel.js`, styles in `c
   | `html/Snaked-Together.html` | 2 |
 
 ### 7.4 Heading levels
-- [ ] On the home page, the category headings ("Game Development" and so on) are `<h2>`s inside the "Projects" `<h2>`. Make them `<h3>`, and make the card titles `<h4>`.
+- [x] On the home page, the category headings ("Game Development" and so on) are `<h2>`s inside the "Projects" `<h2>`. Make them `<h3>`, and make the card titles `<h4>`.
   - Files: `html/index.html`, `_includes/components/project-card.njk`, and the matching CSS.
 
 ### 7.5 Clean-up
-- [ ] Remove the repeated inline `style="margin-top: 0px;"` from project pages and move the spacing into CSS.
-- [ ] Delete `_includes/components/sidebar.njk` and `_includes/components/navigation.njk`. They look unused, and they link to a `Contact.html` that doesn't exist.
-- [ ] Replace the full Font Awesome stylesheet (loaded for about eight icons) with inline SVGs.
-- [ ] Remove `html/3DAnim.html`'s include of `Scripts/ImageCarousel.js`; that page has no carousel.
+- [x] Remove the repeated inline `style="margin-top: 0px;"` from project pages and move the spacing into CSS.
+- [x] Delete `_includes/components/sidebar.njk` and `_includes/components/navigation.njk`. They look unused, and they link to a `Contact.html` that doesn't exist.
+- [x] Replace the full Font Awesome stylesheet (loaded for about eight icons) with inline SVGs.
+- [x] Remove `html/3DAnim.html`'s include of `Scripts/ImageCarousel.js`; that page has no carousel.
 
 ---
 
@@ -387,7 +387,7 @@ A web project card and page that shows how the site's design has changed over ti
 - [x] Resize the profile photo and add the header avatar (7.2, 6.3)
 - [x] "Check out" typo, Sydney keywords and the new title and description (2.2, 8)
 - [x] Contact section and email (5): contact form via Web3Forms
-- [ ] Alt text (7.3), heading levels (7.4), clean-up (7.5)
+- [x] Alt text (7.3), heading levels (7.4), clean-up (7.5)
 - [ ] Search Console, Bing, and the GitHub/LinkedIn/itch.io links (9)
 
 **Phase 2: content (one to two weeks)**

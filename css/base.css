@@ -81,6 +81,15 @@
 
 * { box-sizing: border-box; }
 
+/* Inline SVG icons from the {% icon %} shortcode in .eleventy.js */
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
 html {
   background: var(--color-bg);
   scroll-behavior: smooth;

@@ -5,9 +5,9 @@
     </a>
     <div class="project-card-body">
         <div class="project-card-heading">
-            <h3 class="project-title">
+            <h4 class="project-title">
                 <a href="{{ project.link }}">{{ project.title }}</a>
-            </h3>
+            </h4>
             {% if project.logos %}
             <div class="project-card-logos" role="group" aria-label="Project technologies">
                 {% for logo in project.logos %}
@@ -24,7 +24,7 @@
             {% endfor %}
         </div>
         {% endif %}
-        <a href="{{ project.link }}" class="project-learn-more">View Project <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+        <a href="{{ project.link }}" class="project-learn-more">View Project {% icon "arrow-right-long" %}</a>
     </div>
 </article>
 {% endmacro %}
