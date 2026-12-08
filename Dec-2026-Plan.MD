@@ -173,11 +173,11 @@ Each item is a checkbox. File paths point to where the change goes.
 
 ### 6.3 Circular profile photo in the header
 Since the home page now shows the 3D model by default, my real face should be visible somewhere else.
-- [ ] Add a small circular photo (about 32–36px) next to "Dylan Archer" in the nav (`.site-mark` in `_includes/layout.njk`), on every page, linking home.
-- [ ] Give it `alt=""` because the name text sits right beside it, plus explicit `width` and `height` to avoid layout shift.
-- [ ] Use a small thumbnail (see 7.2), not the full-size photo.
-- [ ] Style it in `css/header-and-profile.css` with `border-radius: 50%` and a thin accent ring that matches the hero avatar.
-- [ ] Check it on mobile: the name and photo should stay on one line next to the theme toggle.
+- [x] Add a small circular photo (about 32–36px) next to "Dylan Archer" in the nav (`.site-mark` in `_includes/layout.njk`), on every page, linking home.
+- [x] Give it `alt=""` because the name text sits right beside it, plus explicit `width` and `height` to avoid layout shift.
+- [x] Use a small thumbnail (see 7.2), not the full-size photo.
+- [x] Style it in `css/header-and-profile.css` with `border-radius: 50%` and a thin accent ring that matches the hero avatar.
+- [x] Check it on mobile: the name and photo should stay on one line next to the theme toggle.
 
 ### 6.4 Palette and motifs taken from my own room
 Looking at photos of my desk and room over the years, a few things are consistent enough to count as genuine taste rather than a trend. That makes them a better source for the "signature colour" in 6.2 than anything picked from a palette generator.
@@ -256,11 +256,11 @@ The slider is used on 11 project pages (`Scripts/ImageCarousel.js`, styles in `c
   - Fix: add `filter: var(--icon-filter);` to `.social-links img`.
 
 ### 7.2 Profile photo is far too large
-- [ ] `Images/ProfilePicture.webp` is 3024×3024 and 425 KB. It loads on the home page and is the default `og:image`.
-- [ ] Export sized versions:
+- [x] `Images/ProfilePicture.webp` is 3024×3024 and 425 KB. It loads on the home page and is the default `og:image`.
+- [x] Export sized versions:
   - About 96px and 192px for the header avatar.
   - About 600–800px for the hero.
-- [ ] Use `srcset` for the hero image.
+- [x] Use `srcset` for the hero image.
 
 ### 7.3 Generic alt text
 - [ ] About ten project pages use "Image 1", "Image 2" and so on. Write real descriptions, using the Untitled Shooter page as the model:
@@ -383,7 +383,7 @@ A web project card and page that shows how the site's design has changed over ti
 
 **Phase 1: quick fixes (an evening or two)**
 - [x] Hero icon contrast (7.1)
-- [ ] Resize the profile photo and add the header avatar (7.2, 6.3)
+- [x] Resize the profile photo and add the header avatar (7.2, 6.3)
 - [ ] "Check out" typo, Sydney keywords and the new title and description (2.2, 8)
 - [ ] Contact section and email (5)
 - [ ] Alt text (7.3), heading levels (7.4), clean-up (7.5)

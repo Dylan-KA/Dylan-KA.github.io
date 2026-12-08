@@ -119,10 +119,23 @@ body {
 }
 
 .site-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   color: var(--color-text);
   font-weight: 800;
   letter-spacing: 0;
   text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-mark-avatar {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border: 2px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+  border-radius: 50%;
 }
 
 .site-nav-links {
