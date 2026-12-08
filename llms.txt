@@ -1,6 +1,6 @@
 # Dylan Archer
 
-> Full-stack software developer with a Bachelor of Science in Games Development (Distinction) from UTS. Builds games, web apps, and mobile apps, with one year of professional full-stack experience.
+> Game developer and full-stack web developer based in Sydney, NSW, Australia, with a Bachelor of Science in Games Development (Distinction) from UTS. Builds games in Unity and Unreal, plus web and mobile apps, with one year of professional full-stack experience.
 
 Dylan's background in games development gives him a strong foundation in problem-solving, performance, and user experience, which carries over into web, mobile, and software projects. This site is a portfolio: an About section, awards, and a catalogue of projects grouped by discipline (games, web, mobile, 3D modelling/animation, other).
 

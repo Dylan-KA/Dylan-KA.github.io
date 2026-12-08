@@ -81,6 +81,15 @@
 
 * { box-sizing: border-box; }
 
+/* Inline SVG icons from the {% icon %} shortcode in .eleventy.js */
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
 html {
   background: var(--color-bg);
   scroll-behavior: smooth;
@@ -119,10 +128,23 @@ body {
 }
 
 .site-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   color: var(--color-text);
   font-weight: 800;
   letter-spacing: 0;
   text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-mark-avatar {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border: 2px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+  border-radius: 50%;
 }
 
 .site-nav-links {
@@ -589,6 +611,12 @@ hr {
   transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
+/* The toggle holds both icons: the camera switches to the photo, the cube back to 3D. */
+.avatar-toggle[aria-pressed="true"] .icon-camera,
+.avatar-toggle:not([aria-pressed="true"]) .icon-cube {
+  display: none;
+}
+
 .avatar-toggle[hidden] {
   display: none;
 }
@@ -620,32 +648,48 @@ hr {
   font-weight: 700;
 }
 
+/* Keep each part whole so narrow screens break at the dots, not inside "Full-Stack". */
+.hero-role span {
+  white-space: nowrap;
+}
+
 .social-links {
   gap: 6px !important;
   display: flex;
   justify-content: center;
 }
 
-.social-links img {
+/* The chip is styled on the link so the icon filter only inverts the logo, not the chip. */
+.social-links a {
+  display: inline-flex;
   width: 45px;
   height: 45px;
   padding: 10px;
-  object-fit: contain;
   background: color-mix(in srgb, var(--color-text) 8%, transparent);
   border: 1px solid var(--color-border);
   border-radius: 999px;
-  cursor: pointer;
   transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
-.social-links a {
-  display: inline-flex;
+.social-links img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: var(--icon-filter);
+  /* The filter would also invert the blue selection tint to orange. */
+  user-select: none;
 }
 
-.social-links img:hover {
+.social-links a:hover,
+.social-links a:focus-visible {
   background: color-mix(in srgb, var(--color-accent) 16%, transparent);
   border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
   transform: translateY(-3px);
+}
+
+.social-links a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .about p { font-size: 1.08rem; }
@@ -748,7 +792,7 @@ button:hover {
   border-color: rgba(56, 189, 248, 0.45);
 }
 
-.back-to-top i {
+.back-to-top .icon {
   font-size: 1rem;
 }
 
@@ -829,8 +873,10 @@ button:hover {
   margin-top: 48px;
 }
 
-.project-group h2 {
-  margin-bottom: 22px;
+.project-group h3 {
+  margin: 0 0 22px;
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  font-weight: 800;
 }
 
 .project-container {
@@ -963,13 +1009,13 @@ button:hover {
   text-decoration: none;
 }
 
-.project-learn-more i {
+.project-learn-more .icon {
   margin-left: 6px;
   transition: transform 0.2s ease;
 }
 
-.project-learn-more:hover i,
-.project-learn-more:focus-visible i {
+.project-learn-more:hover .icon,
+.project-learn-more:focus-visible .icon {
   transform: translateX(2px);
 }
 
@@ -1045,6 +1091,118 @@ button:hover {
   margin: 10px 0;
 }
 
+/* Contact form (Scripts/ContactForm.js, sent through Web3Forms) */
+.contact-intro {
+  max-width: 640px;
+  margin: 0 0 28px;
+  color: var(--color-muted);
+  font-size: 1.08rem;
+}
+
+.contact-form {
+  display: grid;
+  gap: 18px;
+  max-width: 760px;
+  padding: 28px;
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.contact-field {
+  display: grid;
+  gap: 8px;
+}
+
+.contact-field label {
+  color: var(--color-text);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.contact-field input,
+.contact-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  color: var(--color-text);
+  font: inherit;
+  background: color-mix(in srgb, var(--color-text) 4%, var(--color-bg));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-field textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
+
+.contact-honeypot {
+  position: absolute;
+  left: -9999px;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.contact-submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+  transform: none;
+}
+
+.contact-status {
+  margin: 0;
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.contact-status[data-state="success"] {
+  color: var(--color-accent);
+}
+
+.contact-status[data-state="error"] {
+  color: #f87171;
+}
+
+:root[data-theme="light"] .contact-status[data-state="error"] {
+  color: #b91c1c;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .contact-status[data-state="error"] {
+    color: #b91c1c;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-form {
+    padding: 20px;
+  }
+
+  .contact-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 footer {
     margin-top: 60px;
     padding: 40px 0;
@@ -1092,6 +1250,7 @@ footer {
     height: auto;
     display: block;
     filter: var(--icon-filter);
+    user-select: none;
 }
 
 /* Utilities */
@@ -1178,8 +1337,8 @@ footer {
   background: rgba(56, 189, 248, 0.15);
 }
 
-.overlay-button i,
-.carousel-button i {
+.overlay-button .icon,
+.carousel-button .icon {
   font-size: 1rem;
 }
 

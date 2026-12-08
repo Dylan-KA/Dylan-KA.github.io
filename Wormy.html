@@ -31,7 +31,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="/stylesheet.css">
     <script>
       (function () {
@@ -50,7 +49,10 @@
 
   <body>
     <nav class="site-nav" aria-label="Primary navigation">
-      <a class="site-mark" href="/index.html">Dylan Archer</a>
+      <a class="site-mark" href="/index.html">
+        <img class="site-mark-avatar" src="/Images/Profile/avatar-96.webp" srcset="/Images/Profile/avatar-96.webp 96w, /Images/Profile/avatar-192.webp 192w" sizes="32px" width="32" height="32" alt="">
+        <span>Dylan Archer</span>
+      </a>
       <div class="site-nav-links">
         <a href="/index.html" aria-current="">About</a>
         <div class="nav-dropdown">
@@ -115,6 +117,7 @@
           </div>
         </div>
         <a href="/Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="/index.html#contact">Contact</a>
       </div>
       <button class="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false">
         <span class="theme-toggle-track" aria-hidden="true">
@@ -134,20 +137,20 @@
 
 <div class="project-page-container">
   <div class="left-column">
-    <h2 style="margin-top: 0px;">About the project</h2>
+    <h2>About the project</h2>
     <p>
       Wormy is a 2D puzzle game developed in Unity as part of a group assessment task.
       It was our first opportunity to design a game based entirely on our own ideas.
       The goal was to create a small digital game that met specific design constraints and thematic requirements.
       In Wormy, you play as a worm navigating a maze of underground tunnels to fertilize and grow a seed.
     </p>
-    <h2 style="margin-top: 0px;">What I contributed</h2>
+    <h2>What I contributed</h2>
     <p>
       While the game was designed collaboratively, each team member was responsible for creating their own level, with
       each level introducing a unique gameplay mechanic.
       I designed the first level following the tutorial, which introduced the portal mechanic.
     </p>
-    <h2 style="margin-top: 0px;">What I learned</h2>
+    <h2>What I learned</h2>
     <p>
       This project taught me how challenging it can be to maintain a cohesive game experience when multiple people
       contribute different design styles.
@@ -157,7 +160,7 @@
       platformer to something that better suited our game's concept.
     </p>
     <button onclick="window.open('https://showcase.gamesstudio.org/autumn-2023/', '_blank')" class="small project-link-button">Nominated for
-      UTS Student Games Showcase 2023 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></button>
+      UTS Student Games Showcase 2023 <svg class="icon icon-arrow-up-right-from-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button>
     <iframe frameborder="0"
       src="https://itch.io/embed/2021517?border_width=0&amp;bg_color=2e2e2e&amp;fg_color=eeeeee&amp;link_color=1e5c84&amp;border_color=000000"
       width="550" height="165" style="margin-top:30px">
@@ -173,20 +176,20 @@
       </iframe>
     </div>
     <div class="carousel-container" id="carousel">
-      <img class="carousel-slide" src="Images/Project Screenshots/Wormy/Wormy (1).webp" alt="Image 1"
+      <img class="carousel-slide" src="Images/Project Screenshots/Wormy/Wormy (1).webp" alt="A pink worm crawls along an underground tunnel towards a seed"
         onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Wormy/Wormy (2).webp" alt="Image 2"
+      <img class="carousel-slide" src="Images/Project Screenshots/Wormy/Wormy (2).webp" alt="The worm in a branching tunnel beside two green portals"
         onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Wormy/Wormy (3).webp" alt="Image 3"
+      <img class="carousel-slide" src="Images/Project Screenshots/Wormy/Wormy (3).webp" alt="The loading screen: a seed in a pot in a pixel-art autumn forest"
         onclick="FullView()">
       <div class="dot-container">
         <!-- Dots will be dynamically generated -->
       </div>
       <!-- Navigation buttons -->
       <div class="carousel-nav">
-        <button class="carousel-button" onclick="moveSlide(-1)" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-        <button class="carousel-button" onclick="moveSlide(1)" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
-        <button class="carousel-button" id="FullScreenButton" onclick="FullView()" aria-label="Open full screen"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+        <button class="carousel-button" onclick="moveSlide(-1)" aria-label="Previous slide"><svg class="icon icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="carousel-button" onclick="moveSlide(1)" aria-label="Next slide"><svg class="icon icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="carousel-button" id="FullScreenButton" onclick="FullView()" aria-label="Open full screen"><svg class="icon icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
       </div>
     </div>
   </div>
@@ -197,9 +200,9 @@
   <img id="FullImage" onclick="CloseFullView()" />
   <!-- Navigation buttons -->
   <div class="fullscreen-controls">
-    <button class="overlay-button" onclick="moveSlide(-1)" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-    <button class="overlay-button close-button" onclick="CloseFullView()" aria-label="Close full screen"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-    <button class="overlay-button" onclick="moveSlide(1)" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    <button class="overlay-button" onclick="moveSlide(-1)" aria-label="Previous slide"><svg class="icon icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="overlay-button close-button" onclick="CloseFullView()" aria-label="Close full screen"><svg class="icon icon-xmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="overlay-button" onclick="moveSlide(1)" aria-label="Next slide"><svg class="icon icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </div>
 
@@ -211,7 +214,7 @@
     <footer class="container">
     <div class="footer-content">
         <p>
-            &copy; 2026 Dylan Archer.
+            &copy; 2026 Dylan Archer. Based in Sydney, NSW.
         </p>
         <div class="footer-icons">
             <a href="https://github.com/dylan-ka" target="_blank" rel="noopener" class="social-icon-white" title="View my GitHub repositories">
@@ -228,7 +231,7 @@
 </footer>
 
     <button class="back-to-top" type="button" aria-label="Return to top">
-      <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+      <svg class="icon icon-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V5M6 11l6-6 6 6"/></svg>
     </button>
     <script>
       (function () {

@@ -31,7 +31,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="/stylesheet.css">
     <script>
       (function () {
@@ -50,7 +49,10 @@
 
   <body>
     <nav class="site-nav" aria-label="Primary navigation">
-      <a class="site-mark" href="/index.html">Dylan Archer</a>
+      <a class="site-mark" href="/index.html">
+        <img class="site-mark-avatar" src="/Images/Profile/avatar-96.webp" srcset="/Images/Profile/avatar-96.webp 96w, /Images/Profile/avatar-192.webp 192w" sizes="32px" width="32" height="32" alt="">
+        <span>Dylan Archer</span>
+      </a>
       <div class="site-nav-links">
         <a href="/index.html" aria-current="">About</a>
         <div class="nav-dropdown">
@@ -115,6 +117,7 @@
           </div>
         </div>
         <a href="/Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="/index.html#contact">Contact</a>
       </div>
       <button class="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false">
         <span class="theme-toggle-track" aria-hidden="true">
@@ -134,7 +137,7 @@
 
 <div class="project-page-container">
   <div class="left-column">
-    <h2 style="margin-top: 0px;">About the project</h2>
+    <h2>About the project</h2>
     <p>
       I developed an interactive online car rental system as a solo project, using HTML, CSS, JavaScript, PHP, AJAX, and
       JSON.
@@ -149,27 +152,27 @@
       applications with rich interactivity and robust backend integration.
     </p>
     <button onclick="window.open('https://github.com/Dylan-KA/Car-Rental-System', '_blank')" class="small project-link-button">GitHub
-      Repository <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></button>
+      Repository <svg class="icon icon-arrow-up-right-from-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button>
   </div>
 
   <div class="right-column">
     <div class="carousel-container" id="carousel">
-      <img class="carousel-slide" src="Images/Project Screenshots/Car Rental System/HomePage.webp" alt="Image 1"
+      <img class="carousel-slide" src="Images/Project Screenshots/Car Rental System/HomePage.webp" alt="The car rental home page, listing available cars with their type, mileage, fuel, seats, daily price and a Rent button"
         onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Car Rental System/Filters.webp" alt="Image 2"
+      <img class="carousel-slide" src="Images/Project Screenshots/Car Rental System/Filters.webp" alt="The Browse by Category menu, filtering cars by vehicle type such as sedan, SUV and hatchback"
         onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Car Rental System/SearchResults.webp" alt="Image 3"
+      <img class="carousel-slide" src="Images/Project Screenshots/Car Rental System/SearchResults.webp" alt="Search results for Ford, showing the Explorer, Focus and F-150 with live search suggestions"
         onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/Car Rental System/PlaceOrder.webp" alt="Image 4"
+      <img class="carousel-slide" src="Images/Project Screenshots/Car Rental System/PlaceOrder.webp" alt="The reservation form, with rental dates, the total cost and the customer's personal details"
         onclick="FullView()">
       <div class="dot-container">
         <!-- Dots will be dynamically generated -->
       </div>
       <!-- Navigation buttons -->
       <div class="carousel-nav">
-        <button class="carousel-button" onclick="moveSlide(-1)" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-        <button class="carousel-button" onclick="moveSlide(1)" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
-        <button class="carousel-button" id="FullScreenButton" onclick="FullView()" aria-label="Open full screen"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+        <button class="carousel-button" onclick="moveSlide(-1)" aria-label="Previous slide"><svg class="icon icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="carousel-button" onclick="moveSlide(1)" aria-label="Next slide"><svg class="icon icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="carousel-button" id="FullScreenButton" onclick="FullView()" aria-label="Open full screen"><svg class="icon icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
       </div>
     </div>
     <iframe id="youtube-player" src="https://www.youtube.com/embed/KFFUtDctUtk?si=i6qU7OBd-BKp--Rz"
@@ -185,9 +188,9 @@
   <img id="FullImage" onclick="CloseFullView()" />
   <!-- Navigation buttons -->
   <div class="fullscreen-controls">
-    <button class="overlay-button" onclick="moveSlide(-1)" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-    <button class="overlay-button close-button" onclick="CloseFullView()" aria-label="Close full screen"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-    <button class="overlay-button" onclick="moveSlide(1)" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    <button class="overlay-button" onclick="moveSlide(-1)" aria-label="Previous slide"><svg class="icon icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="overlay-button close-button" onclick="CloseFullView()" aria-label="Close full screen"><svg class="icon icon-xmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="overlay-button" onclick="moveSlide(1)" aria-label="Next slide"><svg class="icon icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </div>
 
@@ -199,7 +202,7 @@
     <footer class="container">
     <div class="footer-content">
         <p>
-            &copy; 2026 Dylan Archer.
+            &copy; 2026 Dylan Archer. Based in Sydney, NSW.
         </p>
         <div class="footer-icons">
             <a href="https://github.com/dylan-ka" target="_blank" rel="noopener" class="social-icon-white" title="View my GitHub repositories">
@@ -216,7 +219,7 @@
 </footer>
 
     <button class="back-to-top" type="button" aria-label="Return to top">
-      <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+      <svg class="icon icon-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V5M6 11l6-6 6 6"/></svg>
     </button>
     <script>
       (function () {

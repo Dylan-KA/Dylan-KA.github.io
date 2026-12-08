@@ -31,7 +31,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="/stylesheet.css">
     <script>
       (function () {
@@ -50,7 +49,10 @@
 
   <body>
     <nav class="site-nav" aria-label="Primary navigation">
-      <a class="site-mark" href="/index.html">Dylan Archer</a>
+      <a class="site-mark" href="/index.html">
+        <img class="site-mark-avatar" src="/Images/Profile/avatar-96.webp" srcset="/Images/Profile/avatar-96.webp 96w, /Images/Profile/avatar-192.webp 192w" sizes="32px" width="32" height="32" alt="">
+        <span>Dylan Archer</span>
+      </a>
       <div class="site-nav-links">
         <a href="/index.html" aria-current="">About</a>
         <div class="nav-dropdown">
@@ -115,6 +117,7 @@
           </div>
         </div>
         <a href="/Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="/index.html#contact">Contact</a>
       </div>
       <button class="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false">
         <span class="theme-toggle-track" aria-hidden="true">
@@ -134,7 +137,7 @@
 
 <div class="project-page-container">
   <div class="left-column">
-    <h2 style="margin-top: 0px;">About the project</h2>
+    <h2>About the project</h2>
     <p>
       OnTaskPro is an iOS app I developed as part of an individual assessment, where I was tasked with brainstorming,
       designing, and building an app to address a real-world problem for a specific target audience.
@@ -144,18 +147,18 @@
       The app allows users to log their tasks, receive intelligent suggestions on what to work on, and stay focused
       through a simplified, goal-oriented interface.
     </p>
-    <h2 style="margin-top: 0px;">Technical Details</h2>
+    <h2>Technical Details</h2>
     <p>
       OnTaskPro was built using Swift and SwiftUI, and follows the Model-View-ViewModel (MVVM) architecture to ensure a
       clean and maintainable codebase.
     </p>
-    <h2 style="margin-top: 0px;">Brainstorm & Design</h2>
+    <h2>Brainstorm & Design</h2>
     <p>
       Attached are images showcasing my initial brainstorming and design process, which helped shape the app's features
       and user experience before development began.
     </p>
     <button onclick="window.open('https://github.com/Dylan-KA/OnTaskPro', '_blank')" class="small project-link-button">GitHub Repository
-      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></button>
+      <svg class="icon icon-arrow-up-right-from-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button>
   </div>
 
   <div class="right-column">
@@ -164,22 +167,22 @@
       Your browser does not support video.
     </video>
     <div class="carousel-container" id="carousel">
-      <img class="carousel-slide" src="Images/Project Screenshots/OnTaskPro/QuestionMindmap.webp" alt="Image 1"
+      <img class="carousel-slide" src="Images/Project Screenshots/OnTaskPro/QuestionMindmap.webp" alt="A challenge mind map that asks how to help users reach their productivity goals, branching into feature ideas"
         onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/OnTaskPro/Personae.webp" alt="Image 2"
+      <img class="carousel-slide" src="Images/Project Screenshots/OnTaskPro/Personae.webp" alt="A domain persona of a 17-year-old high school student, covering his goals, problems and scenarios"
         onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/OnTaskPro/SolutionMindmap.webp" alt="Image 3"
+      <img class="carousel-slide" src="Images/Project Screenshots/OnTaskPro/SolutionMindmap.webp" alt="A solution mind map for a task tracking app, split into functionality, backend, user interface and user experience"
         onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/OnTaskPro/Prototype.webp" alt="Image 4"
+      <img class="carousel-slide" src="Images/Project Screenshots/OnTaskPro/Prototype.webp" alt="The first prototype's home, task list and focus timer screens, plus a notification telling the user they're distracted"
         onclick="FullView()">
       <div class="dot-container">
         <!-- Dots will be dynamically generated -->
       </div>
       <!-- Navigation buttons -->
       <div class="carousel-nav">
-        <button class="carousel-button" onclick="moveSlide(-1)" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-        <button class="carousel-button" onclick="moveSlide(1)" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
-        <button class="carousel-button" id="FullScreenButton" onclick="FullView()" aria-label="Open full screen"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+        <button class="carousel-button" onclick="moveSlide(-1)" aria-label="Previous slide"><svg class="icon icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="carousel-button" onclick="moveSlide(1)" aria-label="Next slide"><svg class="icon icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="carousel-button" id="FullScreenButton" onclick="FullView()" aria-label="Open full screen"><svg class="icon icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
       </div>
     </div>
   </div>
@@ -190,9 +193,9 @@
   <img id="FullImage" onclick="CloseFullView()" />
   <!-- Navigation buttons -->
   <div class="fullscreen-controls">
-    <button class="overlay-button" onclick="moveSlide(-1)" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-    <button class="overlay-button close-button" onclick="CloseFullView()" aria-label="Close full screen"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-    <button class="overlay-button" onclick="moveSlide(1)" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    <button class="overlay-button" onclick="moveSlide(-1)" aria-label="Previous slide"><svg class="icon icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="overlay-button close-button" onclick="CloseFullView()" aria-label="Close full screen"><svg class="icon icon-xmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="overlay-button" onclick="moveSlide(1)" aria-label="Next slide"><svg class="icon icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </div>
 
@@ -203,7 +206,7 @@
     <footer class="container">
     <div class="footer-content">
         <p>
-            &copy; 2026 Dylan Archer.
+            &copy; 2026 Dylan Archer. Based in Sydney, NSW.
         </p>
         <div class="footer-icons">
             <a href="https://github.com/dylan-ka" target="_blank" rel="noopener" class="social-icon-white" title="View my GitHub repositories">
@@ -220,7 +223,7 @@
 </footer>
 
     <button class="back-to-top" type="button" aria-label="Return to top">
-      <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+      <svg class="icon icon-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V5M6 11l6-6 6 6"/></svg>
     </button>
     <script>
       (function () {

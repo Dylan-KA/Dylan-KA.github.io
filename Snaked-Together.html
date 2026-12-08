@@ -31,7 +31,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="/stylesheet.css">
     <script>
       (function () {
@@ -50,7 +49,10 @@
 
   <body>
     <nav class="site-nav" aria-label="Primary navigation">
-      <a class="site-mark" href="/index.html">Dylan Archer</a>
+      <a class="site-mark" href="/index.html">
+        <img class="site-mark-avatar" src="/Images/Profile/avatar-96.webp" srcset="/Images/Profile/avatar-96.webp 96w, /Images/Profile/avatar-192.webp 192w" sizes="32px" width="32" height="32" alt="">
+        <span>Dylan Archer</span>
+      </a>
       <div class="site-nav-links">
         <a href="/index.html" aria-current="">About</a>
         <div class="nav-dropdown">
@@ -115,6 +117,7 @@
           </div>
         </div>
         <a href="/Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="/index.html#contact">Contact</a>
       </div>
       <button class="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false">
         <span class="theme-toggle-track" aria-hidden="true">
@@ -134,14 +137,14 @@
 
 <div class="project-page-container">
   <div class="left-column">
-    <h2 style="margin-top: 0px;">About the project</h2>
+    <h2>About the project</h2>
     <p>
       Snaked Together is a 2D cooperative climbing game created by a small, focused team over the course of roughly two weeks. 
       The game was developed for a <a href="https://itch.io/jam/snakejam" target="_blank">game jam hosted by SXSW Sydney</a>, challenging us to rapidly prototype, refine, and polish a unique gameplay concept within a tight timeframe.
       The result is a light-hearted yet mechanically engaging experience centered around teamwork, coordination, and movement-based problem-solving.
       Players control opposite ends of a two-headed snake, navigating hazards, color-based obstacles, and increasingly tricky platforming sections that demand precise communication and timing.
     </p>
-    <h2 style="margin-top: 0px;">What I contributed</h2>
+    <h2>What I contributed</h2>
     <p>
       I played a key role in shaping the core direction of the game, collaborating closely with the team to brainstorm and refine its central mechanics.
       I designed the level layout and progression, ensuring that each section supported cooperative play, introduced new challenges, and encouraged players to strategize together.
@@ -155,18 +158,18 @@
 
   <div class="right-column">
     <div class="carousel-container" id="carousel">
-        <img class="carousel-slide" src="Images/Project Screenshots/Snaked/Snaked-Together-1.webp" alt="Image 1"
+        <img class="carousel-slide" src="Images/Project Screenshots/Snaked/Snaked-Together-1.webp" alt="A green-headed and a blue-headed snake share one body as they climb through a cave past coloured surfaces and warning signs"
         onclick="FullView()">
-        <img class="carousel-slide" src="Images/Project Screenshots/Snaked/Snaked-Together-2.webp" alt="Image 2"
+        <img class="carousel-slide" src="Images/Project Screenshots/Snaked/Snaked-Together-2.webp" alt="The two-headed snake swings between floating rocks above a red cavern"
         onclick="FullView()">
       <div class="dot-container">
         <!-- Dots will be dynamically generated -->
       </div>
       <!-- Navigation buttons -->
       <div class="carousel-nav">
-        <button class="carousel-button" onclick="moveSlide(-1)" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-        <button class="carousel-button" onclick="moveSlide(1)" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
-        <button class="carousel-button" id="FullScreenButton" onclick="FullView()" aria-label="Open full screen"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+        <button class="carousel-button" onclick="moveSlide(-1)" aria-label="Previous slide"><svg class="icon icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="carousel-button" onclick="moveSlide(1)" aria-label="Next slide"><svg class="icon icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="carousel-button" id="FullScreenButton" onclick="FullView()" aria-label="Open full screen"><svg class="icon icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
       </div>
     </div>
   </div>
@@ -177,9 +180,9 @@
   <img id="FullImage" onclick="CloseFullView()" />
   <!-- Navigation buttons -->
   <div class="fullscreen-controls">
-    <button class="overlay-button" onclick="moveSlide(-1)" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-    <button class="overlay-button close-button" onclick="CloseFullView()" aria-label="Close full screen"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-    <button class="overlay-button" onclick="moveSlide(1)" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    <button class="overlay-button" onclick="moveSlide(-1)" aria-label="Previous slide"><svg class="icon icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="overlay-button close-button" onclick="CloseFullView()" aria-label="Close full screen"><svg class="icon icon-xmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="overlay-button" onclick="moveSlide(1)" aria-label="Next slide"><svg class="icon icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </div>
 
@@ -191,7 +194,7 @@
     <footer class="container">
     <div class="footer-content">
         <p>
-            &copy; 2026 Dylan Archer.
+            &copy; 2026 Dylan Archer. Based in Sydney, NSW.
         </p>
         <div class="footer-icons">
             <a href="https://github.com/dylan-ka" target="_blank" rel="noopener" class="social-icon-white" title="View my GitHub repositories">
@@ -208,7 +211,7 @@
 </footer>
 
     <button class="back-to-top" type="button" aria-label="Return to top">
-      <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+      <svg class="icon icon-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V5M6 11l6-6 6 6"/></svg>
     </button>
     <script>
       (function () {
