@@ -1,36 +1,29 @@
 {% macro projectCard(project) %}
+{%- set logoNames = {"unity": "Unity", "csharp": "C#", "unrealengine": "Unreal Engine", "cplusplus": "C++", "html5": "HTML", "css": "CSS", "swift": "Swift", "ios": "iOS", "blender": "Blender"} -%}
 <article class="project-card">
-    <a class="project-card-media" href="{{ project.link }}" aria-label="View {{ project.title }}">
-        <img src="{{ project.img }}" alt="{{ project.title }} project screenshot" loading="lazy">
-    </a>
+    <div class="project-card-media">
+        <img src="{{ project.img }}" alt="" loading="lazy">
+    </div>
     <div class="project-card-body">
         <div class="project-card-heading">
             <h4 class="project-title">
-                <a href="{{ project.link }}">{{ project.title }}</a>
+                <a class="project-card-link" href="{{ project.link }}">{{ project.title }}</a>
             </h4>
             {% if project.logos %}
             <div class="project-card-logos" role="group" aria-label="Project technologies">
                 {% for logo in project.logos %}
-                <img src="{{ logo }}" alt="" loading="lazy">
+                {%- set key = logo | replace("Images/Logos/Tech/", "") | replace(".svg", "") -%}
+                <span class="project-card-logo"><img src="{{ logo }}" alt="{{ logoNames[key] }}" loading="lazy"></span>
                 {% endfor %}
             </div>
             {% endif %}
         </div>
-        {% if project.role or project.date %}
-        <div class="project-meta">
-            {% if project.role %}<p class="project-role"><span>Role:</span> {{ project.role }}</p>{% endif %}
-            {% if project.date %}<p class="project-date">{{ project.date }}</p>{% endif %}
-        </div>
-        {% endif %}
+        {% if project.role %}<p class="project-role">{{ project.role }}</p>{% endif %}
         <p class="project-summary">{{ project.summary | default(project.description) }}</p>
-        {% if project.tags %}
-        <div class="project-tags" role="group" aria-label="Project metadata">
-            {% for tag in project.tags %}
-            <span>{{ tag }}</span>
-            {% endfor %}
+        <div class="project-card-footer">
+            <span class="project-learn-more" aria-hidden="true">View Project {% icon "arrow-right-long" %}</span>
+            {% if project.date %}<span class="project-date">{{ project.date }}</span>{% endif %}
         </div>
-        {% endif %}
-        <a href="{{ project.link }}" class="project-learn-more">View Project {% icon "arrow-right-long" %}</a>
     </div>
 </article>
 {% endmacro %}

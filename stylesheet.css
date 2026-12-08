@@ -886,6 +886,8 @@ button:hover {
 }
 
 .project-card {
+  position: relative;
+  cursor: pointer;
   display: flex;
   flex-direction: column;
   min-height: 100%;
@@ -950,7 +952,24 @@ button:hover {
   transition: color 0.2s ease;
 }
 
-.project-title a:hover,
+/* The title link stretches over the whole card, so the card is one link */
+.project-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.project-card-link:focus-visible {
+  outline: none;
+}
+
+.project-card:has(.project-card-link:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.project-card:hover .project-title a,
 .project-title a:focus-visible {
   color: var(--color-accent);
 }
@@ -961,14 +980,22 @@ button:hover {
   gap: 6px;
 }
 
-.project-card-logos img {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
-  padding: 4px;
-  background: rgba(237, 242, 247, 0.08);
+.project-card-logo {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  background: var(--logo-bg, rgba(237, 242, 247, 0.08));
   border: 1px solid var(--color-border);
   border-radius: 7px;
+}
+
+.project-card-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: var(--icon-filter);
+  user-select: none;
 }
 
 .project-summary {
@@ -981,25 +1008,7 @@ button:hover {
   -webkit-box-orient: vertical;
 }
 
-.project-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: auto;
-}
 
-.project-tags span {
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  padding: 5px 10px;
-  color: var(--color-chip-text);
-  font-size: 0.78rem;
-  font-weight: 800;
-  background: var(--color-chip-bg);
-  border: 1px solid var(--color-chip-border);
-  border-radius: 999px;
-}
 
 .project-learn-more {
   align-self: flex-start;
@@ -1014,8 +1023,8 @@ button:hover {
   transition: transform 0.2s ease;
 }
 
-.project-learn-more:hover .icon,
-.project-learn-more:focus-visible .icon {
+.project-card:hover .project-learn-more .icon,
+.project-card:focus-within .project-learn-more .icon {
   transform: translateX(2px);
 }
 
@@ -1165,29 +1174,29 @@ button:hover {
   color: var(--color-accent);
 }
 
-/* Role line on project cards */
+/* Role line and footer on project cards */
 .project-role {
-  margin: 0;
-  color: var(--color-text);
-  font-size: 0.85rem;
+  margin: -4px 0 0;
+  color: var(--color-accent);
+  font-size: 0.9rem;
   font-weight: 700;
 }
 
-.project-role span {
-  color: var(--color-accent);
-}
-
-.project-meta {
+.project-card-footer {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
 }
 
 .project-date {
-  margin: 0;
   color: var(--color-muted);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 /* Contact form (Scripts/ContactForm.js, sent through Web3Forms) */
