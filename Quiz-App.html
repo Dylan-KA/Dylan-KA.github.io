@@ -54,67 +54,38 @@
         <img class="site-mark-avatar" src="/Images/Profile/avatar-96.webp" srcset="/Images/Profile/avatar-96.webp 96w, /Images/Profile/avatar-192.webp 192w" sizes="32px" width="32" height="32" alt="">
         <span>Dylan Archer</span>
       </a>
-      <div class="site-nav-links">
+      <div class="site-nav-links" id="site-nav-links">
         <a href="/index.html" aria-current="">About</a>
         <div class="nav-dropdown">
-          <a href="/index.html#projects" class="nav-dropdown-trigger">Projects</a>
+          <a href="/index.html#game-projects" class="nav-dropdown-trigger">Games<svg class="icon icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></a>
           <div class="nav-dropdown-menu">
-            <div class="dropdown-sub">
-              <a href="/index.html#game-projects">Game Development</a>
-              <div class="dropdown-sub-content">
-                
-                <a href="/UntitledShooter.html">Untitled Shooter Project</a>
-                
-                <a href="/DualWield.html">Dual Wield</a>
-                
-                <a href="/Caved-In.html">Caved In</a>
-                
-                <a href="/Snaked-Together.html">Snaked Together</a>
-                
-                <a href="/Wormy.html">Wormy</a>
-                
-                <a href="/PacStudent.html">PacStudent</a>
-                
-              </div>
-            </div>
-            <div class="dropdown-sub">
-              <a href="/index.html#web-projects">Web Development</a>
-              <div class="dropdown-sub-content">
-                
-                <a href="/GroceryStore.html">Online Grocery Store</a>
-                
-                <a href="/CarRentalSystem.html">Online Car Rental</a>
-                
-              </div>
-            </div>
-            <div class="dropdown-sub">
-              <a href="/index.html#mobile-projects">Mobile Development</a>
-              <div class="dropdown-sub-content">
-                
-                <a href="/Quiz-App.html">Quiz App</a>
-                
-                <a href="/OnTaskPro.html">Task Tracker App</a>
-                
-              </div>
-            </div>
-            <div class="dropdown-sub">
-              <a href="/index.html#3d-projects">Modelling & Animation</a>
-              <div class="dropdown-sub-content">
-                
-                <a href="/Blender.html">3D Modelling Project</a>
-                
-                <a href="/3DAnim.html">Unity 3D Animation</a>
-                
-              </div>
-            </div>
-            <div class="dropdown-sub">
-              <a href="/index.html#other-projects">Other Projects</a>
-              <div class="dropdown-sub-content">
-                
-                <a href="/ClashOfCommands.html">Clash of Commands</a>
-                
-              </div>
-            </div>
+            <a href="/UntitledShooter.html">Untitled Shooter Project</a>
+            <a href="/DualWield.html">Dual Wield</a>
+            <a href="/Caved-In.html">Caved In</a>
+            <a href="/Snaked-Together.html">Snaked Together</a>
+            <a href="/Wormy.html">Wormy</a>
+            <a href="/PacStudent.html">PacStudent</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="/index.html#web-projects" class="nav-dropdown-trigger">Web<svg class="icon icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></a>
+          <div class="nav-dropdown-menu">
+            <a href="/GroceryStore.html">Online Grocery Store</a>
+            <a href="/CarRentalSystem.html">Online Car Rental</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="/index.html#mobile-projects" class="nav-dropdown-trigger is-current">Mobile<svg class="icon icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></a>
+          <div class="nav-dropdown-menu">
+            <a href="/Quiz-App.html" aria-current="page">Quiz App</a>
+            <a href="/OnTaskPro.html">Task Tracker App</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="/index.html#3d-projects" class="nav-dropdown-trigger">3D<svg class="icon icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></a>
+          <div class="nav-dropdown-menu">
+            <a href="/Blender.html">3D Modelling Project</a>
+            <a href="/3DAnim.html">Unity 3D Animation</a>
           </div>
         </div>
         <a href="/Resume.pdf" target="_blank" rel="noopener">Resume</a>
@@ -125,6 +96,10 @@
           <span class="theme-toggle-thumb"></span>
         </span>
         <span class="theme-toggle-label">Theme</span>
+      </button>
+      <button class="nav-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links" aria-label="Menu">
+        <span class="nav-menu-open"><svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+        <span class="nav-menu-close"><svg class="icon icon-xmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
       </button>
     </nav>
     <main class="site-shell">
@@ -183,9 +158,6 @@
   </div>
 </div>
 
-
-<script src="Scripts/ImageCarousel.js"></script>
-
     </main>
     <footer class="container">
     <div class="footer-content">
@@ -206,6 +178,7 @@
     </div>
 </footer>
 
+    <script src="/Scripts/NavMenu.js" defer></script>
     <button class="back-to-top" type="button" aria-label="Return to top">
       <svg class="icon icon-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V5M6 11l6-6 6 6"/></svg>
     </button>

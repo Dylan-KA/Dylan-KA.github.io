@@ -77,67 +77,38 @@
         <img class="site-mark-avatar" src="/Images/Profile/avatar-96.webp" srcset="/Images/Profile/avatar-96.webp 96w, /Images/Profile/avatar-192.webp 192w" sizes="32px" width="32" height="32" alt="">
         <span>Dylan Archer</span>
       </a>
-      <div class="site-nav-links">
+      <div class="site-nav-links" id="site-nav-links">
         <a href="/index.html" aria-current="">About</a>
         <div class="nav-dropdown">
-          <a href="/index.html#projects" class="nav-dropdown-trigger">Projects</a>
+          <a href="/index.html#game-projects" class="nav-dropdown-trigger is-current">Games<svg class="icon icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></a>
           <div class="nav-dropdown-menu">
-            <div class="dropdown-sub">
-              <a href="/index.html#game-projects">Game Development</a>
-              <div class="dropdown-sub-content">
-                
-                <a href="/UntitledShooter.html">Untitled Shooter Project</a>
-                
-                <a href="/DualWield.html">Dual Wield</a>
-                
-                <a href="/Caved-In.html">Caved In</a>
-                
-                <a href="/Snaked-Together.html">Snaked Together</a>
-                
-                <a href="/Wormy.html">Wormy</a>
-                
-                <a href="/PacStudent.html">PacStudent</a>
-                
-              </div>
-            </div>
-            <div class="dropdown-sub">
-              <a href="/index.html#web-projects">Web Development</a>
-              <div class="dropdown-sub-content">
-                
-                <a href="/GroceryStore.html">Online Grocery Store</a>
-                
-                <a href="/CarRentalSystem.html">Online Car Rental</a>
-                
-              </div>
-            </div>
-            <div class="dropdown-sub">
-              <a href="/index.html#mobile-projects">Mobile Development</a>
-              <div class="dropdown-sub-content">
-                
-                <a href="/Quiz-App.html">Quiz App</a>
-                
-                <a href="/OnTaskPro.html">Task Tracker App</a>
-                
-              </div>
-            </div>
-            <div class="dropdown-sub">
-              <a href="/index.html#3d-projects">Modelling & Animation</a>
-              <div class="dropdown-sub-content">
-                
-                <a href="/Blender.html">3D Modelling Project</a>
-                
-                <a href="/3DAnim.html">Unity 3D Animation</a>
-                
-              </div>
-            </div>
-            <div class="dropdown-sub">
-              <a href="/index.html#other-projects">Other Projects</a>
-              <div class="dropdown-sub-content">
-                
-                <a href="/ClashOfCommands.html">Clash of Commands</a>
-                
-              </div>
-            </div>
+            <a href="/UntitledShooter.html">Untitled Shooter Project</a>
+            <a href="/DualWield.html">Dual Wield</a>
+            <a href="/Caved-In.html">Caved In</a>
+            <a href="/Snaked-Together.html">Snaked Together</a>
+            <a href="/Wormy.html">Wormy</a>
+            <a href="/PacStudent.html" aria-current="page">PacStudent</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="/index.html#web-projects" class="nav-dropdown-trigger">Web<svg class="icon icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></a>
+          <div class="nav-dropdown-menu">
+            <a href="/GroceryStore.html">Online Grocery Store</a>
+            <a href="/CarRentalSystem.html">Online Car Rental</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="/index.html#mobile-projects" class="nav-dropdown-trigger">Mobile<svg class="icon icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></a>
+          <div class="nav-dropdown-menu">
+            <a href="/Quiz-App.html">Quiz App</a>
+            <a href="/OnTaskPro.html">Task Tracker App</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="/index.html#3d-projects" class="nav-dropdown-trigger">3D<svg class="icon icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></a>
+          <div class="nav-dropdown-menu">
+            <a href="/Blender.html">3D Modelling Project</a>
+            <a href="/3DAnim.html">Unity 3D Animation</a>
           </div>
         </div>
         <a href="/Resume.pdf" target="_blank" rel="noopener">Resume</a>
@@ -148,6 +119,10 @@
           <span class="theme-toggle-thumb"></span>
         </span>
         <span class="theme-toggle-label">Theme</span>
+      </button>
+      <button class="nav-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links" aria-label="Menu">
+        <span class="nav-menu-open"><svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+        <span class="nav-menu-close"><svg class="icon icon-xmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
       </button>
     </nav>
     <main class="site-shell">
@@ -190,37 +165,54 @@
   </div>
 
   <div class="right-column">
-    <div class="carousel-container" id="carousel">
-      <img class="carousel-slide" src="Images/Project Screenshots/PacStudent/PacStudent2.webp" alt="PacStudent in play: the maze with pellets, four numbered ghosts, the score, the timer and three lives"
-        onclick="FullView()">
-      <img class="carousel-slide" src="Images/Project Screenshots/PacStudent/PacStudent1.webp" alt="The PacStudent start screen, with the high score, the title, a Play button and the four ghost characters"
-        onclick="FullView()">
-      <div class="dot-container">
-        <!-- Dots will be dynamically generated -->
-      </div>
-      <!-- Navigation buttons -->
-      <div class="carousel-nav">
-        <button class="carousel-button" onclick="moveSlide(-1)" aria-label="Previous slide"><svg class="icon icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button class="carousel-button" onclick="moveSlide(1)" aria-label="Next slide"><svg class="icon icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
-        <button class="carousel-button" id="FullScreenButton" onclick="FullView()" aria-label="Open full screen"><svg class="icon icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    <div class="gallery" data-gallery aria-roledescription="carousel" aria-label="PacStudent screenshots">
+  <div class="gallery-frame">
+    <div class="gallery-track" tabindex="0" aria-label="Screenshots. Use the arrow keys or swipe to browse.">
+      <figure class="gallery-slide" aria-roledescription="slide" aria-label="1 of 2">
+        <img src="Images/Project Screenshots/PacStudent/sized/PacStudent2-1280.webp" data-full="Images/Project Screenshots/PacStudent/PacStudent2.webp" alt="PacStudent in play: the maze with pellets, four numbered ghosts, the score, the timer and three lives" width="1280" height="720" decoding="async">
+      </figure>
+      <figure class="gallery-slide" aria-roledescription="slide" aria-label="2 of 2">
+        <img src="Images/Project Screenshots/PacStudent/sized/PacStudent1-1280.webp" data-full="Images/Project Screenshots/PacStudent/PacStudent1.webp" alt="The PacStudent start screen, with the high score, the title, a Play button and the four ghost characters" width="1280" height="720" decoding="async" loading="lazy">
+      </figure>
+    </div>
+    <button class="gallery-arrow gallery-prev" type="button" aria-label="Previous screenshot"><span><svg class="icon icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></span></button>
+    <button class="gallery-arrow gallery-next" type="button" aria-label="Next screenshot"><span><svg class="icon icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></button>
+    <span class="gallery-chip gallery-counter" aria-hidden="true"><span data-current>1</span> / 2</span>
+    <button class="gallery-chip gallery-expand" type="button" aria-label="View screenshot full screen" aria-haspopup="dialog"><svg class="icon icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+  </div>
+  <div class="gallery-thumbs" role="group" aria-label="Choose a screenshot">
+    <button class="gallery-thumb" type="button" aria-label="Show screenshot 1 of 2" aria-current="true">
+      <img src="Images/Project Screenshots/PacStudent/sized/PacStudent2-320.webp" alt="" width="320" height="180" loading="lazy" decoding="async">
+    </button>
+    <button class="gallery-thumb" type="button" aria-label="Show screenshot 2 of 2">
+      <img src="Images/Project Screenshots/PacStudent/sized/PacStudent1-320.webp" alt="" width="320" height="180" loading="lazy" decoding="async">
+    </button>
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-status></p>
+
+  <dialog class="lightbox" aria-label="PacStudent screenshots, full screen">
+    <div class="lightbox-stage">
+      <img class="lightbox-image" alt="">
+    </div>
+    <button class="lightbox-button lightbox-close" type="button" aria-label="Close full screen"><svg class="icon icon-xmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="lightbox-bar">
+      <p class="lightbox-caption"></p>
+      <div class="lightbox-controls">
+        <button class="lightbox-button lightbox-prev" type="button" aria-label="Previous screenshot"><svg class="icon icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span class="lightbox-counter"><span data-current>1</span> / 2</span>
+        <button class="lightbox-button lightbox-next" type="button" aria-label="Next screenshot"><svg class="icon icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div>
-  </div>
+    <p class="visually-hidden" aria-live="polite" data-status></p>
+  </dialog>
 </div>
 
-<!-- Full Screen Image-->
-<div id="FullImageView">
-  <img id="FullImage" onclick="CloseFullView()" />
-  <!-- Navigation buttons -->
-  <div class="fullscreen-controls">
-    <button class="overlay-button" onclick="moveSlide(-1)" aria-label="Previous slide"><svg class="icon icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="overlay-button close-button" onclick="CloseFullView()" aria-label="Close full screen"><svg class="icon icon-xmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <button class="overlay-button" onclick="moveSlide(1)" aria-label="Next slide"><svg class="icon icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </div>
 
 
-<script src="Scripts/ImageCarousel.js"></script>
+
+<script src="Scripts/Gallery.js"></script>
 
     </main>
     <footer class="container">
@@ -242,6 +234,7 @@
     </div>
 </footer>
 
+    <script src="/Scripts/NavMenu.js" defer></script>
     <button class="back-to-top" type="button" aria-label="Return to top">
       <svg class="icon icon-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V5M6 11l6-6 6 6"/></svg>
     </button>
