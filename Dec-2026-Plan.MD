@@ -143,8 +143,9 @@ Each item is a checkbox. File paths point to where the change goes.
 
 - [ ] **Featured projects.** A large "Featured" section with the best three (suggested: Untitled Shooter, Caved In, Snaked Together), then a compact "More projects" list for the rest.
 - [ ] **PacStudent.** Consider dropping it or demoting it to the compact list. A remake of a famous game from an intro course is the weakest piece, and the trademark-adjacent name doesn't help.
-- [ ] **Work experience section.** Company type, role, dates, stack, and two or three results with numbers. It's currently only in the resume PDF, and it's my strongest credential.
-- [ ] **Skills block, grouped:**
+- [x] **Work experience section.** Company type, role, dates, stack, and two or three results with numbers. It's currently only in the resume PDF, and it's my strongest credential.
+  - **Done 8 Dec 2026:** Experience section on the home page (after Projects) with the COG Marketing role, its stack chips, and the Youngster.co role. McDonald's left on the résumé only. Still to add: results with numbers (sites built, stores launched) when I have them.
+- [x] **Skills block, grouped** (done 8 Dec 2026, also adds Java, Python, HTML, CSS and domains/hosting from the résumé):
   - Engines: Unity, Unreal
   - Languages: C#, C++, JavaScript, PHP, SQL, Swift
   - Web: WordPress, Shopify
@@ -400,7 +401,7 @@ A web project card and page that shows how the site's design has changed over ti
 **Phase 2: content (one to two weeks)**
 - [x] ~~Decide the positioning (2.1)~~ (done: games-first) and rewrite all the copy in my own voice (2.2) (done 8 Dec 2026)
 - [x] Role field, facts box and numbers (2.3, 2.4) (done 8 Dec 2026; playtester counts and itch.io stats still to add when I have them)
-- [ ] Work experience and skills sections (5)
+- [x] Work experience and skills sections (5) (done 8 Dec 2026; numbers for the work results still to add)
 - [ ] Featured section and curation (5)
 - [ ] JSON-LD (8)
 - [ ] itch.io builds and embeds for every game (3.2)
