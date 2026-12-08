@@ -179,6 +179,64 @@
   }
 }
 
+/* Featured cards: full width, image beside the text */
+.project-container--featured {
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.project-card--featured {
+  flex-direction: row;
+}
+
+.project-card--featured {
+  align-items: center;
+}
+
+.project-card--featured .project-card-media {
+  flex: 0 0 58%;
+  align-self: flex-start;
+  aspect-ratio: 16 / 9;
+}
+
+.project-card--featured .project-card-body {
+  align-self: stretch;
+}
+
+.project-card--featured .project-card-body {
+  gap: 18px;
+  padding: 32px;
+}
+
+.project-card--featured .project-title {
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+}
+
+.project-card--featured .project-summary {
+  min-height: 0;
+  display: block;
+}
+
+.project-card--featured:hover,
+.project-card--featured:focus-within {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 1100px) {
+  .project-card--featured {
+    flex-direction: column;
+  }
+
+  .project-card--featured .project-card-media {
+    flex: none;
+    width: 100%;
+  }
+
+  .project-card--featured .project-card-body {
+    padding: 24px;
+  }
+}
+
 /* Project Page */
 .project-page-container {
   display: flex;

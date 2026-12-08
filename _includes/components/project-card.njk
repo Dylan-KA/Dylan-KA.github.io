@@ -1,6 +1,6 @@
-{% macro projectCard(project) %}
+{% macro projectCard(project, variant) %}
 {%- set logoNames = {"unity": "Unity", "csharp": "C#", "unrealengine": "Unreal Engine", "cplusplus": "C++", "html5": "HTML", "css": "CSS", "swift": "Swift", "ios": "iOS", "blender": "Blender"} -%}
-<article class="project-card">
+<article class="project-card{% if variant %} project-card--{{ variant }}{% endif %}">
     <div class="project-card-media">
         <img src="{{ project.img }}" alt="" loading="lazy">
     </div>
@@ -19,7 +19,9 @@
             {% endif %}
         </div>
         {% if project.role %}<p class="project-role">{{ project.role }}</p>{% endif %}
-        <p class="project-summary">{{ project.summary | default(project.description) }}</p>
+        {% if variant == "featured" %}
+           <p class="project-summary">{{ project.description }}</p>
+           {% else %}<p class="project-summary">{{ project.summary | default(project.description) }}</p>{% endif %}
         <div class="project-card-footer">
             <span class="project-learn-more" aria-hidden="true">View Project {% icon "arrow-right-long" %}</span>
             {% if project.date %}<span class="project-date">{{ project.date }}</span>{% endif %}

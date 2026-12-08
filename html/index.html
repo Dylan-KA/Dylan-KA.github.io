@@ -110,48 +110,57 @@ permalink: "index.html"
     <h2 id="projects-heading">Projects</h2>
   </div>
 
+  <section class="project-group" aria-labelledby="featured-projects">
+    <h3 id="featured-projects">Featured</h3>
+    <div class="project-container project-container--featured">
+      {% for cat, list in projects %}{% for project in list %}{% if project.featured %}
+      {{ projectCard(project, "featured") }}
+      {% endif %}{% endfor %}{% endfor %}
+    </div>
+  </section>
+
   <section class="project-group" aria-labelledby="game-projects">
     <h3 id="game-projects">Game Development</h3>
     <div class="project-container">
-      {% for project in projects.games %}
+      {% for project in projects.games %}{% if not project.featured %}
       {{ projectCard(project) }}
-      {% endfor %}
+      {% endif %}{% endfor %}
     </div>
   </section>
 
   <section class="project-group" aria-labelledby="web-projects">
     <h3 id="web-projects">Web Development</h3>
     <div class="project-container">
-      {% for project in projects.web %}
+      {% for project in projects.web %}{% if not project.featured %}
       {{ projectCard(project) }}
-      {% endfor %}
+      {% endif %}{% endfor %}
     </div>
   </section>
 
   <section class="project-group" aria-labelledby="mobile-projects">
     <h3 id="mobile-projects">Mobile Development</h3>
     <div class="project-container">
-      {% for project in projects.mobile %}
+      {% for project in projects.mobile %}{% if not project.featured %}
       {{ projectCard(project) }}
-      {% endfor %}
+      {% endif %}{% endfor %}
     </div>
   </section>
 
   <section class="project-group" aria-labelledby="3d-projects">
     <h3 id="3d-projects">3D Modelling & Animation</h3>
     <div class="project-container">
-      {% for project in projects.modelling %}
+      {% for project in projects.modelling %}{% if not project.featured %}
       {{ projectCard(project) }}
-      {% endfor %}
+      {% endif %}{% endfor %}
     </div>
   </section>
 
   <section class="project-group" aria-labelledby="other-projects">
     <h3 id="other-projects">Other Projects</h3>
     <div class="project-container">
-      {% for project in projects.other %}
+      {% for project in projects.other %}{% if not project.featured %}
       {{ projectCard(project) }}
-      {% endfor %}
+      {% endif %}{% endfor %}
     </div>
   </section>
 </section>
