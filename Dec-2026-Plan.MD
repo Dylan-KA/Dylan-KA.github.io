@@ -313,13 +313,13 @@ The slider is used on 11 project pages (`Scripts/ImageCarousel.js`, styles in `c
 
 AI search answers and normal search results both favour people who are mentioned on other sites: award lists, university showcases, directories and jam pages. The page code matters less. A web search for "dylan-archer-dev.com" in quotes found no page that mentions the domain.
 
-- [ ] **Check indexing.**
+- [x] **Check indexing.** Done 8 Dec 2026: Google by Dylan; Bing imported from Search Console and sitemap submitted.
   - Search `site:dylan-archer-dev.com` in Google.
   - Verify the domain in Google Search Console and submit `sitemap.xml`.
   - Do the same in Bing Webmaster Tools. Bing's index feeds ChatGPT search and Copilot.
-- [ ] **itch.io.** Link the site from my profile and from every game page I'm credited on, including teammates' pages. Caved In is hosted on a teammate's itch page, so ask them to add my site link in the credits.
-- [ ] **GitHub.** Fill in the website field and add a profile README that links to the site and the featured games.
-- [ ] **LinkedIn.** Fill in the website field and add the site as a "Featured" link.
+- [x] **itch.io.** Profile links the site (checked 8 Dec 2026). Still worth doing: link the site from every game page I'm credited on, including teammates' pages. Caved In is hosted on a teammate's itch page, so ask them to add my site link in the credits.
+- [x] **GitHub.** Website field filled in (checked 8 Dec 2026). Still worth doing: add a profile README that links to the site and the featured games.
+- [x] **LinkedIn.** Website field filled in (checked 8 Dec 2026). Still worth doing: add the site as a "Featured" link.
 - [ ] **UTS.** If the UTS Tech Fest showcase publishes nominee or project pages, ask for a link to the project or the site.
 - [ ] **Communities.** Join and share progress in the Game Developers of Australia Discord and Sydney game dev meetups.
 - [ ] **Directories.** Check before spending time:
@@ -388,7 +388,7 @@ A web project card and page that shows how the site's design has changed over ti
 - [x] "Check out" typo, Sydney keywords and the new title and description (2.2, 8)
 - [x] Contact section and email (5): contact form via Web3Forms
 - [x] Alt text (7.3), heading levels (7.4), clean-up (7.5)
-- [ ] Search Console, Bing, and the GitHub/LinkedIn/itch.io links (9)
+- [x] Search Console, Bing, and the GitHub/LinkedIn/itch.io links (9)
 
 **Phase 2: content (one to two weeks)**
 - [ ] ~~Decide the positioning (2.1)~~ (done: games-first) and rewrite all the copy in my own voice (2.2)
