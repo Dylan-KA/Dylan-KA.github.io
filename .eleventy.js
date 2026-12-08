@@ -17,6 +17,8 @@ const CSS_BUNDLE_FILES = [
 const ICONS = {
     "chevron-left": '<path d="M15 5l-7 7 7 7"/>',
     "chevron-right": '<path d="M9 5l7 7-7 7"/>',
+    "chevron-down": '<path d="M6 9l6 6 6-6"/>',
+    "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
     "xmark": '<path d="M6 6l12 12M18 6L6 18"/>',
     "expand": '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
     "arrow-up-right-from-square": '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
@@ -56,6 +58,9 @@ module.exports = function (eleventyConfig) {
     eleventyConfig.on("eleventy.before", bundleCss);
 
     eleventyConfig.addFilter("encodeUri", (value) => encodeURI(value));
+    // Which projects.json category (games, web...) the page at this URL belongs to, if any.
+    eleventyConfig.addFilter("categoryOf", (projects, url) =>
+        Object.keys(projects).find((key) => projects[key].some((project) => "/" + project.link === url)) || "");
     // Path of a gallery image's smaller copy, made by tools/make-gallery-sizes.sh.
     eleventyConfig.addFilter("gallerySize", (src, width) => src.replace(/\/([^/]+)\.webp$/, `/sized/$1-${width}.webp`));
     eleventyConfig.addShortcode("icon", icon);
