@@ -22,6 +22,56 @@
     <meta name="twitter:title" content="Dylan Archer — Game Developer in Sydney">
     <meta name="twitter:description" content="Sydney game developer and full-stack developer. UTS Games Development graduate (Distinction). Play my Unity and Unreal games and see my web and mobile projects.">
     <meta name="twitter:image" content="https://dylan-archer-dev.com/Images/ProfilePicture.webp">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://dylan-archer-dev.com/#person",
+      "name": "Dylan Archer",
+      "url": "https://dylan-archer-dev.com/",
+      "image": "https://dylan-archer-dev.com/Images/Profile/profile-800.webp",
+      "jobTitle": "Game Developer",
+      "description": "Sydney game developer and full-stack developer. UTS Games Development graduate (Distinction). Play my Unity and Unreal games and see my web and mobile projects.",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Technology Sydney",
+        "url": "https://www.uts.edu.au/"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Sydney",
+        "addressRegion": "NSW",
+        "addressCountry": "AU"
+      },
+      "knowsAbout": [
+        "Game development",
+        "Unity",
+        "Unreal Engine",
+        "C#",
+        "C++",
+        "Full-stack web development"
+      ],
+      "sameAs": [
+        "https://github.com/Dylan-KA",
+        "https://www.linkedin.com/in/dylan-archer-44a783338/",
+        "https://dylanka.itch.io/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://dylan-archer-dev.com/#website",
+      "url": "https://dylan-archer-dev.com/",
+      "name": "Dylan Archer",
+      "inLanguage": "en-AU",
+      "author": {
+        "@id": "https://dylan-archer-dev.com/#person"
+      }
+    }
+  ]
+}
+</script>
 
     <link rel="icon" href="/Images/Favicon/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/Images/Favicon/favicon-32x32.png">
@@ -68,11 +118,11 @@
                 
                 <a href="/Caved-In.html">Caved In</a>
                 
-                <a href="/PacStudent.html">PacStudent</a>
+                <a href="/Snaked-Together.html">Snaked Together</a>
                 
                 <a href="/Wormy.html">Wormy</a>
                 
-                <a href="/Snaked-Together.html">Snaked Together</a>
+                <a href="/PacStudent.html">PacStudent</a>
                 
               </div>
             </div>
@@ -180,11 +230,11 @@
                 
                 <a href="/Caved-In.html">Caved In</a>
                 
-                <a href="/PacStudent.html">PacStudent</a>
+                <a href="/Snaked-Together.html">Snaked Together</a>
                 
                 <a href="/Wormy.html">Wormy</a>
                 
-                <a href="/Snaked-Together.html">Snaked Together</a>
+                <a href="/PacStudent.html">PacStudent</a>
                 
               </div>
             </div>
@@ -248,11 +298,11 @@
     <h2 id="projects-heading">Projects</h2>
   </div>
 
-  <section class="project-group" aria-labelledby="game-projects">
-    <h3 id="game-projects">Game Development</h3>
-    <div class="project-container">
+  <section class="project-group" aria-labelledby="featured-projects">
+    <h3 id="featured-projects">Featured</h3>
+    <div class="project-container project-container--featured">
       
-      <article class="project-card">
+      <article class="project-card project-card--featured">
     <div class="project-card-media">
         <img src="Images/Project Screenshots/Untitled Shooter/Untitled Shooter Ice Bomb.webp" alt="" loading="lazy">
     </div>
@@ -270,7 +320,9 @@
             
         </div>
         <p class="project-role">Solo developer</p>
-        <p class="project-summary">A work-in-progress solo FPS in Unity, revisiting the dual-wield design of Dual Wield.</p>
+        
+           <p class="project-summary">Untitled Shooter Project is a work-in-progress, single-player FPS I am developing in Unity as a personal project. It is my attempt to better execute the dual-wield idea behind Dual Wield, where the pairing of the weapons in your two hands matters more than either gun on its own.</p>
+           
         <div class="project-card-footer">
             <span class="project-learn-more" aria-hidden="true">View Project <svg class="icon icon-arrow-right-long" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17M14 6l6 6-6 6"/></svg></span>
             <span class="project-date">Started August 2026</span>
@@ -278,6 +330,13 @@
     </div>
 </article>
 
+      
+    </div>
+  </section>
+
+  <section class="project-group" aria-labelledby="game-projects">
+    <h3 id="game-projects">Game Development</h3>
+    <div class="project-container">
       
       <article class="project-card">
     <div class="project-card-media">
@@ -335,12 +394,12 @@
       
       <article class="project-card">
     <div class="project-card-media">
-        <img src="Images/Project Screenshots/PacStudent/PacStudent1.webp" alt="" loading="lazy">
+        <img src="Images/Project Screenshots/Snaked/Snaked-Together-16x9.webp" alt="" loading="lazy">
     </div>
     <div class="project-card-body">
         <div class="project-card-heading">
             <h4 class="project-title">
-                <a class="project-card-link" href="PacStudent.html">PacStudent</a>
+                <a class="project-card-link" href="Snaked-Together.html">Snaked Together</a>
             </h4>
             
             <div class="project-card-logos" role="group" aria-label="Project technologies">
@@ -350,11 +409,11 @@
             </div>
             
         </div>
-        <p class="project-role">Solo developer</p>
-        <p class="project-summary">A recreation of Pac-Man, built while learning Unity for the first time.</p>
+        <p class="project-role">Level designer and programmer</p>
+        <p class="project-summary">Level design for a two-player co-op climbing game made for an SXSW Sydney game jam.</p>
         <div class="project-card-footer">
             <span class="project-learn-more" aria-hidden="true">View Project <svg class="icon icon-arrow-right-long" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17M14 6l6 6-6 6"/></svg></span>
-            <span class="project-date">October 2022</span>
+            <span class="project-date">September 2025</span>
         </div>
     </div>
 </article>
@@ -389,12 +448,12 @@
       
       <article class="project-card">
     <div class="project-card-media">
-        <img src="Images/Project Screenshots/Snaked/Snaked-Together-16x9.webp" alt="" loading="lazy">
+        <img src="Images/Project Screenshots/PacStudent/PacStudent1.webp" alt="" loading="lazy">
     </div>
     <div class="project-card-body">
         <div class="project-card-heading">
             <h4 class="project-title">
-                <a class="project-card-link" href="Snaked-Together.html">Snaked Together</a>
+                <a class="project-card-link" href="PacStudent.html">PacStudent</a>
             </h4>
             
             <div class="project-card-logos" role="group" aria-label="Project technologies">
@@ -404,11 +463,11 @@
             </div>
             
         </div>
-        <p class="project-role">Level designer and programmer</p>
-        <p class="project-summary">Level design for a two-player co-op climbing game made for an SXSW Sydney game jam.</p>
+        <p class="project-role">Solo developer</p>
+        <p class="project-summary">A recreation of Pac-Man, built while learning Unity for the first time.</p>
         <div class="project-card-footer">
             <span class="project-learn-more" aria-hidden="true">View Project <svg class="icon icon-arrow-right-long" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17M14 6l6 6-6 6"/></svg></span>
-            <span class="project-date">September 2025</span>
+            <span class="project-date">October 2022</span>
         </div>
     </div>
 </article>
@@ -630,6 +689,64 @@
       
     </div>
   </section>
+</section>
+
+<section class="content-section experience-section" id="experience" aria-labelledby="experience-heading">
+  <div class="section-heading">
+    <h2 id="experience-heading">Experience</h2>
+  </div>
+  <ol class="experience-list">
+    <li class="experience-item">
+      <div class="experience-head">
+        <h3>Junior Full-Stack Developer</h3>
+        <p class="experience-dates">Aug 2025 – present</p>
+      </div>
+      <p class="experience-org">COG Marketing, a Sydney marketing agency</p>
+      <ul>
+        <li>Build new WordPress websites and maintain existing client sites, working with the design and SEO teams.</li>
+        <li>Build and update Shopify stores for e-commerce clients.</li>
+        <li>Structure each build so clients and their staff can update content through the CMS themselves, instead of needing a developer for every change.</li>
+        <li>Provide managed IT support for clients, covering email, domains and hosting.</li>
+      </ul>
+      <ul class="skill-chips" aria-label="Stack">
+        <li>WordPress</li><li>Shopify</li><li>PHP</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>MySQL</li>
+      </ul>
+    </li>
+    <li class="experience-item">
+      <div class="experience-head">
+        <h3>Community Tech Support Assistant</h3>
+        <p class="experience-dates">Mar 2025 – Aug 2025</p>
+      </div>
+      <p class="experience-org">Youngster.co</p>
+      <ul>
+        <li>Gave one-on-one technology help to seniors, teaching them to use their smartphones, tablets and computers.</li>
+      </ul>
+    </li>
+  </ol>
+</section>
+
+<section class="content-section skills-section" id="skills" aria-labelledby="skills-heading">
+  <div class="section-heading">
+    <h2 id="skills-heading">Skills</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <h3>Engines</h3>
+      <ul class="skill-chips"><li>Unity</li><li>Unreal Engine</li></ul>
+    </div>
+    <div class="skill-group">
+      <h3>Languages</h3>
+      <ul class="skill-chips"><li>C#</li><li>C++</li><li>JavaScript</li><li>PHP</li><li>SQL</li><li>Swift</li><li>Java</li><li>Python</li><li>HTML</li><li>CSS</li></ul>
+    </div>
+    <div class="skill-group">
+      <h3>Web and CMS</h3>
+      <ul class="skill-chips"><li>WordPress</li><li>Shopify</li><li>Domains and hosting</li></ul>
+    </div>
+    <div class="skill-group">
+      <h3>Tools</h3>
+      <ul class="skill-chips"><li>Git/GitHub</li><li>Blender</li></ul>
+    </div>
+  </div>
 </section>
 
 <section class="content-section contact-section" id="contact" aria-labelledby="contact-heading">
