@@ -4,7 +4,7 @@
 {%- if fp %}
 <section class="project-facts" aria-label="Project facts">
   <dl>
-    {%- set rows = [["Role", fp.role], ["Team", fp.team], ["Duration", fp.duration], ["Built with", fp.built], ["Platform", fp.platform], ["Players", fp.players], ["Status", fp.status], ["Scope", fp.scope]] %}
+    {%- set rows = [["Role", fp.role], ["Date", fp.date], ["Team", fp.team], ["Duration", fp.duration], ["Built with", fp.built], ["Platform", fp.platform], ["Players", fp.players], ["Status", fp.status], ["Scope", fp.scope]] %}
     {%- for row in rows %}{% if row[1] %}
     <div><dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd></div>
     {%- endif %}{% endfor %}

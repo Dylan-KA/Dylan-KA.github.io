@@ -1177,6 +1177,19 @@ button:hover {
   color: var(--color-accent);
 }
 
+.project-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.project-date {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
 /* Contact form (Scripts/ContactForm.js, sent through Web3Forms) */
 .contact-intro {
   max-width: 640px;
