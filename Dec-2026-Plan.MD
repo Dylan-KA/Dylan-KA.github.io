@@ -309,13 +309,14 @@ The slider is used on 11 project pages (`Scripts/ImageCarousel.js`, styles in `c
   - The footer (for example "Based in Sydney, NSW").
   - `llms.txt`.
 - [x] **Use the target keywords.** Put "game developer" or "gameplay programmer" (whichever matches section 2.1) in the home title and description, alongside "Sydney".
-- [ ] **Add JSON-LD `Person` to the home page** with:
+- [x] **Add JSON-LD `Person` to the home page** with (done 8 Dec 2026, together with a `WebSite` entry):
   - Name and job title.
   - `alumniOf` (University of Technology Sydney).
   - `address` (Sydney, NSW, AU).
   - `sameAs` links to GitHub, LinkedIn and itch.io.
   - `url`.
-- [ ] **Add JSON-LD `VideoGame` (or `CreativeWork`) to each game page** with engine, genre, platform, and links to itch.io or Steam. A small Nunjucks include driven by front matter would keep it consistent.
+- [x] **Add JSON-LD `VideoGame` (or `CreativeWork`) to each game page** with engine, genre, platform, and links to itch.io or Steam. A small Nunjucks include driven by front matter would keep it consistent.
+  - **Done 8 Dec 2026:** built from `_data/projects.json` (not front matter) by `_includes/lib/structured-data.js`, on the seven game pages including Clash of Commands. A new `genre` field per game feeds it. Schema.org has no engine property, so the engine and language go in `keywords`. Check the pages with Google's Rich Results Test after deploying.
 
 ---
 
@@ -405,7 +406,8 @@ A web project card and page that shows how the site's design has changed over ti
 - [x] Role field, facts box and numbers (2.3, 2.4) (done 8 Dec 2026; playtester counts and itch.io stats still to add when I have them)
 - [x] Work experience and skills sections (5) (done 8 Dec 2026; numbers for the work results still to add)
 - [x] Featured section and curation (5) (done 8 Dec 2026)
-- [ ] JSON-LD (8)
+- [x] JSON-LD (8) (done 8 Dec 2026)
+  - [ ] Once live, test the home page and a game page (for example Caved In) in Google's Rich Results Test (search.google.com/test/rich-results) and the Schema Markup Validator (validator.schema.org), and fix any errors or warnings.
 - [ ] itch.io builds and embeds for every game (3.2)
 
 **Phase 3: design refresh**

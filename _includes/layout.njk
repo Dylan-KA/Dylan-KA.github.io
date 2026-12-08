@@ -22,6 +22,7 @@
     <meta name="twitter:title" content="{{ pageTitle }}">
     <meta name="twitter:description" content="{{ pageDescription }}">
     <meta name="twitter:image" content="{{ site.url }}/{{ pageImage | encodeUri }}">
+    {% structuredData page, projects, site, pageDescription %}
 
     <link rel="icon" href="/Images/Favicon/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/Images/Favicon/favicon-32x32.png">

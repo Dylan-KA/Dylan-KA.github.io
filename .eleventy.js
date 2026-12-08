@@ -56,6 +56,7 @@ module.exports = function (eleventyConfig) {
 
     eleventyConfig.addFilter("encodeUri", (value) => encodeURI(value));
     eleventyConfig.addShortcode("icon", icon);
+    eleventyConfig.addShortcode("structuredData", require("./_includes/lib/structured-data.js"));
 
     return {
         dir: {
