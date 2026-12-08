@@ -271,8 +271,8 @@
         ['a[href*="linkedin"]', ["Let's connect on LinkedIn!", "Add me on LinkedIn, I don't bite.", "LinkedIn has the professional version of me."]],
         ['a[href*="github"]', ["All my code lives on GitHub.", "Want to read my code? It's all on GitHub.", "GitHub: where my commits live."]],
         ['a[href*="itch.io"]', ["My games are on itch.io. Go play one!", "itch.io is where you can play my games.", "Fancy a game? They're on itch.io."]],
-        ['.about .dropbtn', ["Good choice. My projects are below.", "Ooh, the good stuff.", "Yes! Go see my projects."]],
-        ['.about .project-link-button', ["Here's my resume, all on one page.", "My resume, short and sweet.", "Everything I've done, on one page."]]
+        ['.hero-projects-button', ["Good choice. My projects are below.", "Ooh, the good stuff.", "Yes! Go see my projects."]],
+        ['.hero-resume-button', ["Here's my resume, all on one page.", "My resume, short and sweet.", "Everything I've done, on one page."]]
     ];
     const hero = container.closest(".home-hero") || document;
     for (const [selector, text] of hoverLines) {

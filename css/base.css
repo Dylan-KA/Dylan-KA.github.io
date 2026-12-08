@@ -158,8 +158,8 @@ body::before {
   -webkit-user-drag: none;
   user-select: none;
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   object-fit: cover;
   border: 2px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
   border-radius: 50%;

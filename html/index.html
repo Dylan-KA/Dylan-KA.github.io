@@ -46,44 +46,8 @@ permalink: "index.html"
         which I now apply across <b>game, web, mobile and software development.</b>
       </p>
       <div>
-        <div class="dropdown">
-          <button onclick="window.location.href='index.html#projects'" class="dropbtn">Projects</button>
-          <div class="dropdown-content">
-            <div class="dropdown-sub">
-              <a href="index.html#game-projects">Game Development</a>
-              <div class="dropdown-sub-content">
-                {% for project in projects.games %}
-                <a href="/{{ project.link }}">{{ project.title }}</a>
-                {% endfor %}
-              </div>
-            </div>
-            <div class="dropdown-sub">
-              <a href="index.html#web-projects">Web Development</a>
-              <div class="dropdown-sub-content">
-                {% for project in projects.web %}
-                <a href="/{{ project.link }}">{{ project.title }}</a>
-                {% endfor %}
-              </div>
-            </div>
-            <div class="dropdown-sub">
-              <a href="index.html#mobile-projects">Mobile Development</a>
-              <div class="dropdown-sub-content">
-                {% for project in projects.mobile %}
-                <a href="/{{ project.link }}">{{ project.title }}</a>
-                {% endfor %}
-              </div>
-            </div>
-            <div class="dropdown-sub">
-              <a href="index.html#3d-projects">Modelling & Animation</a>
-              <div class="dropdown-sub-content">
-                {% for project in projects.modelling %}
-                <a href="/{{ project.link }}">{{ project.title }}</a>
-                {% endfor %}
-              </div>
-            </div>
-          </div>
-        </div>
-        <button onclick="window.open('Resume.pdf', '_blank')" class="project-link-button">Resume {% icon "arrow-up-right-from-square" %}</button>
+        <button onclick="window.location.href='#projects'" class="project-link-button hero-projects-button">Projects</button>
+        <button onclick="window.open('Resume.pdf', '_blank')" class="project-link-button hero-resume-button">Resume {% icon "arrow-up-right-from-square" %}</button>
       </div>
     </div>
   </div>
