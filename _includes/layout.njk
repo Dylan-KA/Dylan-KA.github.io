@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    {% set pageTitle = seo_title | default(title) | default(site.name + " — Software Developer") %}
-    {% set pageDescription = seo_description | default("Portfolio of Dylan Archer, a software developer specialising in games, web and mobile development.") %}
+    {% set pageTitle = seo_title | default(title) | default(site.name + " — Game Developer") %}
+    {% set pageDescription = seo_description | default("Portfolio of Dylan Archer, a Sydney game developer and full-stack web developer.") %}
     {% set pageImage = image | default(site.defaultImage) %}
     {% set canonicalUrl = site.url + page.url %}
     <title>{{ pageTitle }}</title>

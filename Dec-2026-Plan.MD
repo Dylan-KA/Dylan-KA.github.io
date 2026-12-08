@@ -39,10 +39,10 @@ Each item is a checkbox. File paths point to where the change goes.
 ## 2. Positioning and copy
 
 ### 2.1 Choose one headline identity
-- [ ] Decide which job the site is mainly for, and lead with it:
+- [x] Decide which job the site is mainly for, and lead with it: **decided games-first (8 Dec 2026).**
   - Games-first: "Gameplay programmer (Unity and Unreal) who also builds full-stack web apps."
   - Web-first: "Full-stack developer with a games background", with games framed as proof of performance and UX skill.
-- [ ] Update the hero role line (`html/index.html:22`), the About text, the home `seo_title` and `seo_description` (`html/index.html:4-5`), the default description in `_includes/layout.njk`, and `llms.txt` to match.
+- [ ] Update the hero role line (`html/index.html:22`) ✓, the About text (still web-first; rewrite in Phase 2), the home `seo_title` and `seo_description` (`html/index.html:4-5`), the default description in `_includes/layout.njk`, and `llms.txt` to match.
 - [ ] Don't use the word "solo" for the brand. Most of my games are group projects; only Untitled Shooter and PacStudent are solo. "Game developer" or "gameplay programmer" are accurate and just as searchable.
 
 ### 2.2 Make the copy sound like me, not like AI or a corporate brochure
@@ -292,12 +292,12 @@ The slider is used on 11 project pages (`Scripts/ImageCarousel.js`, styles in `c
 
 ## 8. On-site SEO
 
-- [ ] **Add "Sydney".** It appears nowhere on the site except one link on the Snaked Together page. Add it to:
+- [x] **Add "Sydney".** It appears nowhere on the site except one link on the Snaked Together page. Add it to:
   - The home `seo_title` and `seo_description`.
   - One sentence of the About copy.
   - The footer (for example "Based in Sydney, NSW").
   - `llms.txt`.
-- [ ] **Use the target keywords.** Put "game developer" or "gameplay programmer" (whichever matches section 2.1) in the home title and description, alongside "Sydney".
+- [x] **Use the target keywords.** Put "game developer" or "gameplay programmer" (whichever matches section 2.1) in the home title and description, alongside "Sydney".
 - [ ] **Add JSON-LD `Person` to the home page** with:
   - Name and job title.
   - `alumniOf` (University of Technology Sydney).
@@ -384,13 +384,13 @@ A web project card and page that shows how the site's design has changed over ti
 **Phase 1: quick fixes (an evening or two)**
 - [x] Hero icon contrast (7.1)
 - [x] Resize the profile photo and add the header avatar (7.2, 6.3)
-- [ ] "Check out" typo, Sydney keywords and the new title and description (2.2, 8)
+- [x] "Check out" typo, Sydney keywords and the new title and description (2.2, 8)
 - [ ] Contact section and email (5)
 - [ ] Alt text (7.3), heading levels (7.4), clean-up (7.5)
 - [ ] Search Console, Bing, and the GitHub/LinkedIn/itch.io links (9)
 
 **Phase 2: content (one to two weeks)**
-- [ ] Decide the positioning (2.1) and rewrite all the copy in my own voice (2.2)
+- [ ] ~~Decide the positioning (2.1)~~ (done: games-first) and rewrite all the copy in my own voice (2.2)
 - [ ] Role field, facts box and numbers (2.3, 2.4)
 - [ ] Work experience and skills sections (5)
 - [ ] Featured section and curation (5)

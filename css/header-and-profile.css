@@ -143,6 +143,11 @@
   font-weight: 700;
 }
 
+/* Keep each part whole so narrow screens break at the dots, not inside "Full-Stack". */
+.hero-role span {
+  white-space: nowrap;
+}
+
 .social-links {
   gap: 6px !important;
   display: flex;
