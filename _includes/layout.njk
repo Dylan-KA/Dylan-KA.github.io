@@ -22,7 +22,7 @@
     <meta name="twitter:title" content="{{ pageTitle }}">
     <meta name="twitter:description" content="{{ pageDescription }}">
     <meta name="twitter:image" content="{{ site.url }}/{{ pageImage | encodeUri }}">
-    {% structuredData page, projects, site, pageDescription %}
+    {% structuredData page, projects, site, pageDescription, categories, title %}
 
     <link rel="icon" href="/Images/Favicon/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/Images/Favicon/favicon-32x32.png">
@@ -56,14 +56,8 @@
       </a>
       <div class="site-nav-links" id="site-nav-links">
         <a href="/index.html" aria-current="{% if page.url == '/index.html' or page.url == '/' %}page{% endif %}">About</a>
-        {%- set navCategories = [
-          { key: "games", label: "Games", anchor: "game-projects" },
-          { key: "web", label: "Web", anchor: "web-projects" },
-          { key: "mobile", label: "Mobile", anchor: "mobile-projects" },
-          { key: "modelling", label: "3D", anchor: "3d-projects" }
-        ] %}
         {%- set currentCategory = projects | categoryOf(page.url) %}
-        {%- for cat in navCategories %}
+        {%- for cat in categories %}
         <div class="nav-dropdown">
           <a href="/index.html#{{ cat.anchor }}" class="nav-dropdown-trigger{% if currentCategory == cat.key %} is-current{% endif %}">{{ cat.label }}{% icon "chevron-down" %}</a>
           <div class="nav-dropdown-menu">

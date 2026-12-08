@@ -1,0 +1,6 @@
+[
+  { "key": "games", "label": "Games", "anchor": "game-projects" },
+  { "key": "web", "label": "Web", "anchor": "web-projects" },
+  { "key": "mobile", "label": "Mobile", "anchor": "mobile-projects" },
+  { "key": "modelling", "label": "3D", "anchor": "3d-projects" }
+]

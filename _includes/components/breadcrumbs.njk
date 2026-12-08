@@ -1,0 +1,11 @@
+{#- Home › Category › Project. Projects outside the nav categories (Clash of Commands) skip the middle step. -#}
+{%- set crumbKey = projects | categoryOf(page.url) %}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    {%- for cat in categories %}{% if cat.key == crumbKey %}
+    <li><a href="/index.html#{{ cat.anchor }}">{{ cat.label }}</a></li>
+    {%- endif %}{% endfor %}
+    <li><span aria-current="page">{{ title }}</span></li>
+  </ol>
+</nav>

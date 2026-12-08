@@ -109,17 +109,36 @@ function gameData(site, project, url, description) {
     };
 }
 
-module.exports = function structuredData(page, projects, site, description) {
-    let data;
-    if (page.url === "/") {
-        data = homeGraph(site, description);
-    } else {
-        const link = `${page.fileSlug}.html`;
-        const games = [...(projects.games || []), ...(projects.other || [])];
-        const project = games.find((p) => p.link === link && p.genre);
-        if (project) data = gameData(site, project, site.url + page.url, description);
-    }
-    if (!data) return "";
+// Home > Category > Project, matching the visible breadcrumbs.
+function breadcrumbData(site, categories, categoryKey, title, url) {
+    const category = categories.find((c) => c.key === categoryKey);
+    const trail = [
+        { name: "Home", item: `${site.url}/` },
+        category && { name: category.label, item: `${site.url}/index.html#${category.anchor}` },
+        { name: title, item: url }
+    ].filter(Boolean);
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: trail.map((step, i) => ({ "@type": "ListItem", position: i + 1, ...step }))
+    };
+}
+
+function script(data) {
     const json = JSON.stringify(clean(data), null, 2).replace(/</g, "\\u003c");
     return `<script type="application/ld+json">\n${json}\n</script>`;
+}
+
+module.exports = function structuredData(page, projects, site, description, categories, title) {
+    if (page.url === "/") return script(homeGraph(site, description));
+
+    const link = `${page.fileSlug}.html`;
+    const url = site.url + page.url;
+    const categoryKey = Object.keys(projects).find((key) => projects[key].some((p) => p.link === link));
+    if (!categoryKey) return "";
+
+    const blocks = [breadcrumbData(site, categories || [], categoryKey, title, url)];
+    const project = projects[categoryKey].find((p) => p.link === link);
+    if (project.genre) blocks.push(gameData(site, project, url, description));
+    return blocks.map(script).join("\n");
 };
