@@ -1,0 +1,7 @@
+Technology icons for the project cards. They are solid black so the site's --icon-filter can invert them in dark mode.
+
+From Simple Icons v16.40.0 (https://simpleicons.org, CC0 1.0): unity.svg, swift.svg, blender.svg, ios.svg (the Apple logo),
+and the "U" shape in unrealengine.svg, set inside a solid circle to match the original badge.
+Drawn for this site as simplified versions that stay readable at small sizes: csharp.svg, cplusplus.svg,
+html5.svg (code brackets) and css.svg (curly braces).
+The logos remain trademarks of their owners.

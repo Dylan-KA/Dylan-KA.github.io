@@ -886,6 +886,8 @@ button:hover {
 }
 
 .project-card {
+  position: relative;
+  cursor: pointer;
   display: flex;
   flex-direction: column;
   min-height: 100%;
@@ -950,7 +952,24 @@ button:hover {
   transition: color 0.2s ease;
 }
 
-.project-title a:hover,
+/* The title link stretches over the whole card, so the card is one link */
+.project-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.project-card-link:focus-visible {
+  outline: none;
+}
+
+.project-card:has(.project-card-link:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.project-card:hover .project-title a,
 .project-title a:focus-visible {
   color: var(--color-accent);
 }
@@ -961,14 +980,22 @@ button:hover {
   gap: 6px;
 }
 
-.project-card-logos img {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
-  padding: 4px;
-  background: rgba(237, 242, 247, 0.08);
+.project-card-logo {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  background: var(--logo-bg, rgba(237, 242, 247, 0.08));
   border: 1px solid var(--color-border);
   border-radius: 7px;
+}
+
+.project-card-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: var(--icon-filter);
+  user-select: none;
 }
 
 .project-summary {
@@ -981,25 +1008,7 @@ button:hover {
   -webkit-box-orient: vertical;
 }
 
-.project-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: auto;
-}
 
-.project-tags span {
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  padding: 5px 10px;
-  color: var(--color-chip-text);
-  font-size: 0.78rem;
-  font-weight: 800;
-  background: var(--color-chip-bg);
-  border: 1px solid var(--color-chip-border);
-  border-radius: 999px;
-}
 
 .project-learn-more {
   align-self: flex-start;
@@ -1014,8 +1023,8 @@ button:hover {
   transition: transform 0.2s ease;
 }
 
-.project-learn-more:hover .icon,
-.project-learn-more:focus-visible .icon {
+.project-card:hover .project-learn-more .icon,
+.project-card:focus-within .project-learn-more .icon {
   transform: translateX(2px);
 }
 
@@ -1089,6 +1098,105 @@ button:hover {
   border: 0px;
   border-radius: var(--radius);
   margin: 10px 0;
+}
+
+/* Project facts box */
+.project-facts {
+  margin-top: 30px;
+  padding: 20px 24px;
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.project-facts dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 20px;
+  margin: 0;
+}
+
+.project-facts dt {
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-facts dd {
+  margin: 2px 0 0;
+  color: var(--color-text);
+  line-height: 1.45;
+}
+
+.project-facts-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.project-facts-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 9px 16px;
+  color: var(--color-text);
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.project-facts-link.primary {
+  color: var(--color-chip-text);
+  background: var(--color-chip-bg);
+  border-color: var(--color-chip-border);
+}
+
+.project-facts-link:hover,
+.project-facts-link:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+@media (max-width: 760px) {
+  .project-facts dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.project-facts-link.award .icon:first-child {
+  color: var(--color-accent);
+}
+
+/* Role line and footer on project cards */
+.project-role {
+  margin: -4px 0 0;
+  color: var(--color-accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.project-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+}
+
+.project-date {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 /* Contact form (Scripts/ContactForm.js, sent through Web3Forms) */
