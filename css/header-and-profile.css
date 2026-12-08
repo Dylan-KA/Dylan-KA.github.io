@@ -45,6 +45,8 @@
 .profile { text-align: center; }
 
 .profile-picture {
+  -webkit-user-drag: none;
+  user-select: none;
   width: min(210px, 62%);
   aspect-ratio: 1;
   object-fit: cover;

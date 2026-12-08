@@ -139,6 +139,8 @@ body {
 }
 
 .site-mark-avatar {
+  -webkit-user-drag: none;
+  user-select: none;
   flex-shrink: 0;
   width: 32px;
   height: 32px;
@@ -620,6 +622,8 @@ hr {
 .profile { text-align: center; }
 
 .profile-picture {
+  -webkit-user-drag: none;
+  user-select: none;
   width: min(210px, 62%);
   aspect-ratio: 1;
   object-fit: cover;
