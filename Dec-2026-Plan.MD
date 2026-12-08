@@ -133,7 +133,7 @@ Each item is a checkbox. File paths point to where the change goes.
 
 - [ ] **A 60–90 second gameplay reel.** Lead with Untitled Shooter's combos (ice bomb, shard storm, airburst), then Caved In, Snaked Together and Dual Wield. Put it in or just under the hero.
 - [ ] **Short, muted, looping clips on the project cards** that play on hover (or when the card scrolls into view on mobile), in place of static screenshots.
-- [ ] **A 1200×630 social share image** for the home page. The fallback is currently the square profile photo, which crops badly in link previews.
+- [x] **A 1200×630 social share image** for the home page. The fallback is currently the square profile photo, which crops badly in link previews. (done 8 Dec 2026: `Images/share-image.jpg`, built from `tools/share-image.html` with `npm run share-image`)
 
 ---
 
@@ -413,7 +413,7 @@ A web project card and page that shows how the site's design has changed over ti
 **Phase 3: design refresh**
 - [ ] Moodboard, then colour, type, hero and layout changes (6.2)
 - [ ] Gameplay reel and hover clips (4)
-- [ ] Social share image (4)
+- [x] Social share image (4) (done 8 Dec 2026)
 - [x] Slider and full-screen viewer redesign (6.5); fix its bugs earlier if they annoy me (done 8 Dec 2026; still to do: test on a real phone and with VoiceOver)
 - [ ] "This website" design history project, as the last step (11)
 

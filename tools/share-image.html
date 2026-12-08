@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- Source for Images/share-image.jpg, the 1200x630 link preview image. Rebuild with: npm run share-image -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background: #0f141b;
+    color: #edf2f7;
+    font-family: "Inter", Arial, sans-serif;
+  }
+  .shots {
+    position: absolute;
+    top: -40px; right: -90px;
+    width: 700px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    transform: rotate(-6deg);
+  }
+  .shots img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 2px solid #1d2633;
+  }
+  .shots img:nth-child(even) { transform: translateY(70px); }
+  .fade {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, #0f141b 38%, rgba(15, 20, 27, .82) 58%, rgba(15, 20, 27, .2) 100%);
+  }
+  .content {
+    position: absolute;
+    left: 80px; top: 0; bottom: 0;
+    width: 640px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .avatar {
+    width: 128px; height: 128px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #38bdf8;
+    margin-bottom: 34px;
+  }
+  h1 { font-size: 84px; font-weight: 800; letter-spacing: -2px; line-height: 1; }
+  .role { margin-top: 22px; font-size: 31px; font-weight: 600; color: #38bdf8; }
+  .url { position: absolute; left: 80px; bottom: 54px; font-size: 24px; font-weight: 500; color: #94a3b8; }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: #38bdf8; }
+</style>
+</head>
+<body>
+  <div class="shots">
+    <img src="../Images/Project Screenshots/Untitled Shooter/Untitled Shooter Shard Storm.webp" alt="">
+    <img src="../Images/Project Screenshots/Caved In/Caved In Heat Vision.webp" alt="">
+    <img src="../Images/Project Screenshots/Dual Wield/Dual Wield Flame Rocket.webp" alt="">
+    <img src="../Images/Project Screenshots/Snaked/Snaked-Together-16x9.webp" alt="">
+    <img src="../Images/Project Screenshots/Untitled Shooter/Untitled Shooter Ice Bomb.webp" alt="">
+    <img src="../Images/Project Screenshots/Caved In/Caved In Mining.webp" alt="">
+  </div>
+  <div class="fade"></div>
+  <div class="content">
+    <img class="avatar" src="../Images/Profile/avatar-192.webp" alt="">
+    <h1>Dylan Archer</h1>
+    <p class="role">Game Developer · Full-Stack Web · Sydney</p>
+  </div>
+  <p class="url">dylan-archer-dev.com</p>
+  <div class="bar"></div>
+</body>
+</html>

@@ -674,8 +674,8 @@ hr {
    with its tail pointing back at the mouth. */
 .avatar-bubble {
   position: absolute;
-  left: 71%;
-  bottom: 66%;
+  left: 69%;
+  bottom: 57%;
   z-index: 2;
   width: max-content;
   max-width: 200px;
@@ -764,9 +764,9 @@ hr {
 
 @media (max-width: 459px) {
   .avatar-bubble {
-    left: 64%;
-    bottom: 77%;
-    max-width: min(150px, 42vw);
+    left: 67%;
+    bottom: 52%;
+    max-width: min(132px, 34vw);
     padding: 7px 10px;
     font-size: 0.78rem;
   }
