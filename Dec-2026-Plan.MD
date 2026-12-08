@@ -210,6 +210,42 @@ Suggested direction (pick from this, don't use all of it):
 - [ ] **Optional: a desk photo or a short "setup" note** (MacBook Air at school, then laptop and monitor, then a PC I built myself). A built-it-myself PC is a nice human detail for a games developer. If I use a photo, crop it to the desk, check nothing private is visible, and strip EXIF location data before committing. Don't commit the originals to this public repo.
 - [ ] **Keep it restrained:** colour swap first, then at most the contour texture. Live with that for a week before adding anything else.
 
+### 6.5 Image slider and full-screen viewer
+The slider is used on 11 project pages (`Scripts/ImageCarousel.js`, styles in `css/utilities.css`, markup copied into each page). It works, but it looks like a stock widget and has some real problems.
+
+**Bugs to fix first**
+- [ ] **Autoplay stacks up.** Pressing Escape when full screen isn't open calls `CloseFullView()`, which starts a new 7-second timer without clearing the old one. Each press adds another timer, so the slides start changing faster and faster.
+- [ ] **Autoplay keeps running behind full screen.** Using the arrows inside full screen calls `moveSlide()`, which restarts the timer, so the full-screen image then changes on its own.
+- [ ] **Arrow keys are hijacked on the whole page.** The keydown listener is on `document`, so Left/Right change slides even when the slider isn't focused or on screen.
+- [ ] **Dots aren't usable by keyboard or screen reader.** They're `<span>`s with no labels, so the existing `:focus-visible` style can never apply.
+- [ ] **Alt text is "Image 1", "Image 2"** (also listed in 7.3).
+- [ ] **Full screen isn't a real dialog.** Focus isn't moved into it or returned afterwards, the page behind still scrolls, and screen readers aren't told it opened.
+- [ ] **Tapping the image closes full screen,** which is what people do on mobile when they're trying to zoom.
+- [ ] **No swipe on mobile,** only small buttons below the image.
+- [ ] Mobile height uses `82vh`, which jumps around as the browser bars show and hide; the bottom controls can overlap the image on short screens.
+
+**Redesign**
+- [ ] **One shared component.** Move the markup into a Nunjucks macro (like `project-card.njk`), with each page passing a list of `{ src, alt, caption }`. Then fixes and restyling happen in one place, and the design history page (11.4) gets it for free.
+- [ ] **Drop autoplay,** or at least pause it on hover and focus and turn it off for `prefers-reduced-motion`. Anything that moves on its own for more than 5 seconds needs a pause control (WCAG 2.2.2). On a portfolio, people would rather look at a screenshot for as long as they like.
+- [ ] **Use CSS scroll-snap for the slide track** instead of switching `display: none/block`. That gives native swipe and momentum on phones, smooth movement on desktop, and much less JavaScript. Set a fixed aspect ratio (16:9) on the frame, so different-sized screenshots don't make the page jump.
+- [ ] **Controls on the image, not under it:** prev/next as large tap areas on the left and right edges on desktop (fading in on hover), a "2 / 5" counter, and the expand button in a corner. On mobile, rely on swipe plus the counter.
+- [ ] **Thumbnails instead of dots** for game screenshots: a small strip of thumbnails is more useful and more "game gallery" than dots. Make them real `<button>`s with `aria-label="Show screenshot 3 of 5"` and `aria-current` on the active one.
+- [ ] **Optional captions** under each image (what the screenshot shows, what I built in it). This is a good place for the human-voice copy from 2.2.
+- [ ] **Keyboard:** arrow keys only when focus is inside the slider or full screen is open.
+- [ ] **Style it to match the new palette (6.4).** Today the hover colours hard-code the old sky-blue (`rgba(56, 189, 248, ...)`); switch them to CSS variables. Lose the bordered, shadowed panel around the slider (part of the SaaS look), and the near-invisible `scale(1.002)` hover.
+
+**Full-screen viewer**
+- [ ] **Use the native `<dialog>` element** with `showModal()`. It gives Escape to close, makes the rest of the page inert, and handles focus. Return focus to the button that opened it when it closes.
+- [ ] **Close button top-right,** same style as the other buttons. The current bright red pill is the most jarring element on those pages.
+- [ ] **Close by tapping the dark backdrop, not the image.**
+- [ ] **Mobile:** fill the screen using `100dvh`; swipe left/right to change image; allow pinch-zoom (don't block it), and ideally swipe down to close; controls sit at the bottom inside the safe area (`env(safe-area-inset-bottom)`) so they don't overlap the image or the phone's home bar.
+- [ ] **Load a bigger image in full screen than in the slider** (use `srcset`, or a separate larger file), and preload the next image so swiping doesn't flash.
+- [ ] Alternative if building pinch-zoom and swipe-to-close gets fiddly: use a small, well-maintained lightbox library (for example PhotoSwipe) for full screen only, and keep the simple scroll-snap slider for the page itself.
+- [ ] **Support video slides later,** so the gameplay clips from section 4 can sit in the same gallery.
+
+**Testing**
+- [ ] Test on a real phone (iOS Safari and Android Chrome), with keyboard only, and with a screen reader (VoiceOver), in both themes.
+
 ---
 
 ## 7. Bugs and technical fixes
@@ -334,7 +370,7 @@ A web project card and page that shows how the site's design has changed over ti
 
 ### 11.4 The page and the slideshow
 - [ ] Add a card to the `web` group in `_data/projects.json` ("This website", role "Design and development", tags such as Eleventy, Nunjucks, CSS, JavaScript, Solo) and a project page in `html/`.
-- [ ] Reuse the existing carousel (`Scripts/ImageCarousel.js`, as used on the Blender page), so there's no new slideshow code.
+- [ ] Use the redesigned slider and full-screen viewer from 6.5 (the shared macro), so there's no new slideshow code.
 - [ ] Put the "Month Year" label over each image as **HTML text, not baked into the screenshot**: a small badge in a corner (for example `<span class="slide-date">May 2025</span>` positioned absolutely inside the slide, with a semi-opaque background so it's readable over any screenshot). That keeps it readable to screen readers and search engines, and easy to edit.
 - [ ] Alt text per slide, e.g. "Home page in May 2025, after moving to Eleventy: dark theme, three-column project grid."
 - [ ] Below the slideshow, a short timeline: one line per version with the date and what changed. Written in my own voice (2.2), including what I'd do differently.
@@ -365,6 +401,7 @@ A web project card and page that shows how the site's design has changed over ti
 - [ ] Moodboard, then colour, type, hero and layout changes (6.2)
 - [ ] Gameplay reel and hover clips (4)
 - [ ] Social share image (4)
+- [ ] Slider and full-screen viewer redesign (6.5); fix its bugs earlier if they annoy me
 - [ ] "This website" design history project, as the last step (11)
 
 **Phase 4: ongoing**
