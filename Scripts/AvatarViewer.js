@@ -82,7 +82,7 @@ function init() {
 
   function readAccent() {
     const accent = getComputedStyle(document.documentElement).getPropertyValue("--color-accent").trim();
-    uniforms.color.value.set(accent || "#38bdf8");
+    uniforms.color.value.set(accent || "#71a5dd");
     requestRender();
   }
 
