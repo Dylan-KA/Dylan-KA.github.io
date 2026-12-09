@@ -365,29 +365,29 @@ A web project card and page that shows how the site's design has changed over ti
 - The December 2026 redesign from this plan (section 6) becomes the final slide, which gives the page a natural ending.
 
 ### 11.2 Picking the iterations
-- [ ] Walk the CSS and layout commits and shortlist 5–8 commits where the site looks clearly different. Small tweaks don't count; skip anything where only one colour or spacing changed.
-- [ ] For each, note the date (Month Year) and one sentence on what changed and why ("moved to Eleventy so project cards come from one data file", "added dark mode", "3D avatar replaced the photo in the hero").
+- [x] Walk the CSS and layout commits and shortlist 5–8 commits where the site looks clearly different. Small tweaks don't count; skip anything where only one colour or spacing changed.
+- [x] For each, note the date (Month Year) and one sentence on what changed and why ("moved to Eleventy so project cards come from one data file", "added dark mode", "3D avatar replaced the photo in the hero").
 
 ### 11.3 Rendering old commits and capturing screenshots
-- [ ] Write a script (keep it in a `tools/` folder and add that folder to `.eleventyignore`) that, for each chosen commit:
+- [x] Write a script (keep it in a `tools/` folder and add that folder to `.eleventyignore`) that, for each chosen commit:
   1. Checks it out into a temporary worktree: `git worktree add /tmp/site-<hash> <hash>`. This leaves my working copy alone.
   2. Builds it if needed. Before May 2025: no build, serve the folder as is. From May 2025: `npm ci && npx @11ty/eleventy`, then serve `_site`. Old lockfiles may need an older Node version; try the current one first.
   3. Serves it locally (for example `npx http-server -p 8080`).
   4. Opens the home page with Playwright at a fixed viewport (1440x900 desktop; optionally 390x844 mobile), waits for fonts, images and the 3D avatar to load, and saves a screenshot.
   5. Removes the worktree: `git worktree remove /tmp/site-<hash>`.
-- [ ] Use the same viewport, theme and scroll position for every capture so the slides compare fairly. Pick one theme (dark, probably) and stick to it; force it via the theme toggle's localStorage key if the old version had one.
-- [ ] Watch for things that have broken since: CDN links (Font Awesome, three.js) that have changed versions, and images that were later deleted. If a capture looks broken for that reason, fix it in the temporary worktree only, and say so in the caption if the difference is visible.
-- [ ] Before publishing, check each old screenshot for anything I've since removed on purpose (an old phone number, email, address or outdated personal info).
-- [ ] Save as WebP around 1600px wide in `Images/Project Screenshots/This Website/`, named by date (`2024-11.webp`, `2025-05.webp`, ...) so they sort in order.
+- [x] Use the same viewport, theme and scroll position for every capture so the slides compare fairly. Pick one theme (dark, probably) and stick to it; force it via the theme toggle's localStorage key if the old version had one.
+- [x] Watch for things that have broken since: CDN links (Font Awesome, three.js) that have changed versions, and images that were later deleted. If a capture looks broken for that reason, fix it in the temporary worktree only, and say so in the caption if the difference is visible.
+- [x] Before publishing, check each old screenshot for anything I've since removed on purpose (an old phone number, email, address or outdated personal info).
+- [x] Save as WebP around 1600px wide in `Images/Project Screenshots/This Website/`, named by date (`2024-11.webp`, `2025-05.webp`, ...) so they sort in order.
 
 ### 11.4 The page and the slideshow
-- [ ] Add a card to the `web` group in `_data/projects.json` ("This website", role "Design and development", tags such as Eleventy, Nunjucks, CSS, JavaScript, Solo) and a project page in `html/`.
-- [ ] Use the redesigned slider and full-screen viewer from 6.5 (the shared macro), so there's no new slideshow code.
-- [ ] Put the "Month Year" label over each image as **HTML text, not baked into the screenshot**: a small badge in a corner (for example `<span class="slide-date">May 2025</span>` positioned absolutely inside the slide, with a semi-opaque background so it's readable over any screenshot). That keeps it readable to screen readers and search engines, and easy to edit.
-- [ ] Alt text per slide, e.g. "Home page in May 2025, after moving to Eleventy: dark theme, three-column project grid."
-- [ ] Below the slideshow, a short timeline: one line per version with the date and what changed. Written in my own voice (2.2), including what I'd do differently.
-- [ ] Optional extra: a side-by-side "first vs now" pair above the slideshow for people who won't click through.
-- [ ] Make this the last step of the design refresh, so the newest slide shows the finished redesign.
+- [x] Add a card to the `web` group in `_data/projects.json` ("This website", role "Design and development", tags such as Eleventy, Nunjucks, CSS, JavaScript, Solo) and a project page in `html/`.
+- [x] Use the redesigned slider and full-screen viewer from 6.5 (the shared macro), so there's no new slideshow code.
+- [x] Put the "Month Year" label over each image as **HTML text, not baked into the screenshot**: a small badge in a corner (for example `<span class="slide-date">May 2025</span>` positioned absolutely inside the slide, with a semi-opaque background so it's readable over any screenshot). That keeps it readable to screen readers and search engines, and easy to edit.
+- [x] Alt text per slide, e.g. "Home page in May 2025, after moving to Eleventy: dark theme, three-column project grid."
+- [x] Below the slideshow, a short timeline: one line per version with the date and what changed. Written in my own voice (2.2), including what I'd do differently.
+- [x] Optional extra: a side-by-side "first vs now" pair above the slideshow for people who won't click through.
+- [ ] Make this the last step of the design refresh, so the newest slide shows the finished redesign. (The page exists now with December 2026 as the last slide; after the refresh, rerun `node tools/capture-design-history.js <commit>:<YYYY-MM>` for the new version and add a slide.)
 
 ---
 

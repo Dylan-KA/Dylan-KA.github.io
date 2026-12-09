@@ -56,7 +56,7 @@
             const image = images[index];
             bigImage.src = image.dataset.full;
             bigImage.alt = image.alt;
-            bigCaption.textContent = image.dataset.caption || "";
+            bigCaption.textContent = [image.dataset.date, image.dataset.caption].filter(Boolean).join(": ");
             bigCaption.hidden = !bigCaption.textContent;
             // Load the neighbours now, so moving to them doesn't flash.
             [index + 1, index - 1].forEach((i) => {

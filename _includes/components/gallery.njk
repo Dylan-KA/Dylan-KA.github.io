@@ -4,6 +4,7 @@
         - src: "Images/Project Screenshots/Game/Shot.webp"
           alt: "What the screenshot shows"
           caption: "Optional line shown under the image"
+          date: "Optional label shown as a badge on the slide, e.g. May 2025"
     The slider loads the 1280px copy from sized/, the thumbnails the 320px copy,
     and full screen the original file. To add a screenshot, make the two copies with `npm run gallery`. -#}
 {%- set shots = gallery -%}
@@ -15,7 +16,10 @@
       {%- for shot in shots %}
       <figure class="gallery-slide" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ count }}">
         <img src="{{ shot.src | gallerySize(1280) }}" data-full="{{ shot.src }}" alt="{{ shot.alt }}"
-          {%- if shot.caption %} data-caption="{{ shot.caption }}"{% endif %} width="1280" height="720" decoding="async"{% if not loop.first %} loading="lazy"{% endif %}>
+          {%- if shot.caption %} data-caption="{{ shot.caption }}"{% endif %}{% if shot.date %} data-date="{{ shot.date }}"{% endif %} width="1280" height="720" decoding="async"{% if not loop.first %} loading="lazy"{% endif %}>
+        {%- if shot.date %}
+        <span class="gallery-chip slide-date">{{ shot.date }}</span>
+        {%- endif %}
       </figure>
       {%- endfor %}
     </div>
