@@ -19,7 +19,7 @@ Dylan's background in games development gives him a strong foundation in problem
 
 ## Web Development Projects
 
-- [This website](https://dylan-archer-dev.com/ThisWebsite.html): Design history of this portfolio from October 2024 to now, as screenshots of seven versions. Eleventy, Nunjucks, CSS, JavaScript, three.js.
+- [Portfolio Website](https://dylan-archer-dev.com/PortfolioWebsite.html): Design and tech stack history of this portfolio from October 2024 to now, as screenshots of six versions. Eleventy, Nunjucks, CSS, JavaScript, three.js.
 - [Online Grocery Store](https://dylan-archer-dev.com/GroceryStore.html): Full-stack grocery storefront with browsing, cart, and checkout. HTML/CSS, PHP, SQL.
 - [Online Car Rental](https://dylan-archer-dev.com/CarRentalSystem.html): Car rental platform with filtering, availability checks, and bookings. HTML/CSS, PHP, AJAX.
 

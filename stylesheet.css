@@ -1435,46 +1435,32 @@ button:hover {
   white-space: nowrap;
 }
 
-/* "This website" page: first-vs-now pair and design timeline */
-.design-compare {
+/* "Portfolio Website" page: intro, a slideshow of every version (design) and a timeline of the stack */
+.design-about {
+  margin-top: 30px;
+  max-width: 72ch;
+}
+
+.design-history {
   margin-top: 30px;
 }
 
-.design-compare-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(14px, 2vw, 24px);
-}
-
-.design-compare h2,
+.design-history h2,
 .design-timeline h2 {
   margin-bottom: 18px;
 }
 
-.design-compare figure {
-  margin: 0;
-}
-
-.design-compare img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius);
-  border: 1px solid var(--color-border);
-}
-
-.design-compare figcaption {
-  margin-top: 8px;
+.design-timeline-intro {
+  margin: -6px 0 22px;
   color: var(--color-muted);
-  font-size: 0.95rem;
-  font-weight: 600;
 }
 
-@media (max-width: 600px) {
-  .design-compare-pair {
-    grid-template-columns: 1fr;
-  }
+.design-timeline li .skill-chips {
+  margin: 0 0 8px;
+}
+
+.design-timeline li p {
+  margin: 0;
 }
 
 .design-timeline {
@@ -1488,7 +1474,7 @@ button:hover {
   border-left: 2px solid var(--color-chip-border);
 }
 
-.design-timeline li {
+.design-timeline ol > li {
   position: relative;
   display: grid;
   grid-template-columns: 9.5em minmax(0, 1fr);
@@ -1496,7 +1482,7 @@ button:hover {
   padding: 0 0 18px 22px;
 }
 
-.design-timeline li::before {
+.design-timeline ol > li::before {
   content: "";
   position: absolute;
   left: -7px;
@@ -1512,8 +1498,41 @@ button:hover {
   font-weight: 600;
 }
 
+/* Each date shows that version in the slideshow above. */
+.design-timeline .timeline-jump {
+  justify-self: start;
+  align-self: start;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  min-width: 0;
+  font: inherit;
+  text-align: left;
+  transform: none;
+  cursor: pointer;
+}
+
+.design-timeline .timeline-jump time {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.design-timeline .timeline-jump:hover time,
+.design-timeline .timeline-jump:focus-visible time {
+  text-decoration-color: currentColor;
+}
+
+.design-timeline .timeline-jump:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 @media (max-width: 600px) {
-  .design-timeline li {
+  .design-timeline ol > li {
     grid-template-columns: 1fr;
   }
 }
@@ -2027,6 +2046,67 @@ footer {
   object-fit: cover;
   border-radius: 0;
   aspect-ratio: auto;
+}
+
+.gallery-thumb-date {
+  display: none;
+}
+
+/* Rail layout (galleryRail: true): on wide screens the thumbnails become a column of dated
+   thumbnails beside the slide. The slide is as wide as the page allows, but short enough to
+   fit on screen under the nav bar with its caption. */
+@media (min-width: 900px) {
+  .gallery--rail {
+    display: grid;
+    grid-template-columns: minmax(0, max(400px, calc((100svh - 230px) * 16 / 9))) 224px;
+    grid-template-rows: auto 1fr;
+    column-gap: 16px;
+    justify-content: center;
+  }
+
+  .gallery--rail .gallery-frame { grid-column: 1; grid-row: 1; }
+  .gallery--rail .gallery-caption { grid-column: 1; grid-row: 2; }
+
+  .gallery--rail .gallery-thumbs {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: stretch;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 0;
+    overflow: visible;
+  }
+
+  .gallery--rail .gallery-thumb {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    aspect-ratio: auto;
+    padding: 4px;
+    border-radius: 8px;
+    text-align: left;
+  }
+
+  .gallery--rail .gallery-thumb img {
+    flex: 0 0 auto;
+    width: 80px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 4px;
+  }
+
+  .gallery--rail .gallery-thumb-date {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .gallery--rail .gallery-thumb[aria-current="true"] .gallery-thumb-date {
+    color: var(--color-accent);
+  }
 }
 
 /* Full-screen viewer */

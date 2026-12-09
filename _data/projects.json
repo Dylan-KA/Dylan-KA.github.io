@@ -143,9 +143,9 @@
     ],
     "web": [
         {
-            "link": "ThisWebsite.html",
-            "img": "Images/Project Screenshots/This Website/2026-12.webp",
-            "title": "This website",
+            "link": "PortfolioWebsite.html",
+            "img": "Images/Project Screenshots/Portfolio Website Card.webp",
+            "title": "Portfolio Website",
             "role": "Design and development",
             "team": "Solo",
             "date": "October 2024 – now",
@@ -158,8 +158,8 @@
                 "Images/Logos/Tech/html5.svg",
                 "Images/Logos/Tech/css.svg"
             ],
-            "description": "I've been designing and building this portfolio since October 2024, and it has been through seven clearly different versions. It started as a W3.CSS template full of placeholder text and is now an Eleventy site with a dark theme and a 3D wireframe avatar.",
-            "summary": "Seven versions of this portfolio since October 2024."
+            "description": "I've been designing and building this portfolio since October 2024, and it has been through six clearly different versions. It started as a W3.CSS template full of placeholder text and is now an Eleventy site with a dark theme and a 3D wireframe avatar.",
+            "summary": "Six versions of this portfolio since October 2024."
         },
         {
             "link": "GroceryStore.html",
