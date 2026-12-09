@@ -5,17 +5,20 @@
           alt: "What the screenshot shows"
           caption: "Optional line shown under the image"
           date: "Optional label shown as a badge on the slide, e.g. May 2025"
-    The slider loads the 1280px copy from sized/, the thumbnails the 320px copy,
+    Set galleryRail: true in a page's front matter to show the thumbnails as a column of dated
+    thumbnails beside the slide on wide screens (used by the Portfolio Website page).
+    The slider loads the 1280px copy from sized/ (and the 2560px copy on high-DPI screens, if there is one), the thumbnails the 320px copy,
     and full screen the original file. To add a screenshot, make the two copies with `npm run gallery`. -#}
 {%- set shots = gallery -%}
 {%- set count = shots | length -%}
 {%- set hasCaptions = shots | selectattr("caption") | length -%}
-<div class="gallery" data-gallery aria-roledescription="carousel" aria-label="{{ title }} screenshots">
+<div class="gallery{% if galleryRail %} gallery--rail{% endif %}" data-gallery aria-roledescription="carousel" aria-label="{{ title }} screenshots">
   <div class="gallery-frame">
     <div class="gallery-track" tabindex="0" aria-label="Screenshots. Use the arrow keys or swipe to browse.">
       {%- for shot in shots %}
       <figure class="gallery-slide" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ count }}">
-        <img src="{{ shot.src | gallerySize(1280) }}" data-full="{{ shot.src }}" alt="{{ shot.alt }}"
+        {%- set hiDpi = shot.src | galleryHiDpi %}
+        <img src="{{ shot.src | gallerySize(1280) }}"{% if hiDpi %} srcset="{{ shot.src | gallerySize(1280) | encodeUri }} 1x, {{ hiDpi | encodeUri }} 2x"{% endif %} data-full="{{ shot.src }}" alt="{{ shot.alt }}"
           {%- if shot.caption %} data-caption="{{ shot.caption }}"{% endif %}{% if shot.date %} data-date="{{ shot.date }}"{% endif %} width="1280" height="720" decoding="async"{% if not loop.first %} loading="lazy"{% endif %}>
         {%- if shot.date %}
         <span class="gallery-chip slide-date">{{ shot.date }}</span>
@@ -36,8 +39,11 @@
   {%- if count > 1 %}
   <div class="gallery-thumbs" role="group" aria-label="Choose a screenshot">
     {%- for shot in shots %}
-    <button class="gallery-thumb" type="button" aria-label="Show screenshot {{ loop.index }} of {{ count }}"{% if loop.first %} aria-current="true"{% endif %}>
+    <button class="gallery-thumb" type="button" aria-label="Show screenshot {{ loop.index }} of {{ count }}{% if shot.date %}, {{ shot.date }}{% endif %}"{% if loop.first %} aria-current="true"{% endif %}>
       <img src="{{ shot.src | gallerySize(320) }}" alt="" width="320" height="180" loading="lazy" decoding="async">
+      {%- if galleryRail and shot.date %}
+      <span class="gallery-thumb-date" aria-hidden="true">{{ shot.date }}</span>
+      {%- endif %}
     </button>
     {%- endfor %}
   </div>

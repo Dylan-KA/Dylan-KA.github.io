@@ -220,6 +220,67 @@
   aspect-ratio: auto;
 }
 
+.gallery-thumb-date {
+  display: none;
+}
+
+/* Rail layout (galleryRail: true): on wide screens the thumbnails become a column of dated
+   thumbnails beside the slide. The slide is as wide as the page allows, but short enough to
+   fit on screen under the nav bar with its caption. */
+@media (min-width: 900px) {
+  .gallery--rail {
+    display: grid;
+    grid-template-columns: minmax(0, max(400px, calc((100svh - 230px) * 16 / 9))) 224px;
+    grid-template-rows: auto 1fr;
+    column-gap: 16px;
+    justify-content: center;
+  }
+
+  .gallery--rail .gallery-frame { grid-column: 1; grid-row: 1; }
+  .gallery--rail .gallery-caption { grid-column: 1; grid-row: 2; }
+
+  .gallery--rail .gallery-thumbs {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: stretch;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 0;
+    overflow: visible;
+  }
+
+  .gallery--rail .gallery-thumb {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    aspect-ratio: auto;
+    padding: 4px;
+    border-radius: 8px;
+    text-align: left;
+  }
+
+  .gallery--rail .gallery-thumb img {
+    flex: 0 0 auto;
+    width: 80px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 4px;
+  }
+
+  .gallery--rail .gallery-thumb-date {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .gallery--rail .gallery-thumb[aria-current="true"] .gallery-thumb-date {
+    color: var(--color-accent);
+  }
+}
+
 /* Full-screen viewer */
 html:has(.lightbox[open]) {
   overflow: hidden;
