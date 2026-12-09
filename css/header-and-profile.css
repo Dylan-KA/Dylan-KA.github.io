@@ -13,10 +13,7 @@
   margin: 0 auto;
   padding: clamp(8px, 1.4vw, 18px);
   align-items: flex-start;
-  background: linear-gradient(135deg, var(--color-hero-start), var(--color-hero-end));
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-soft);
+  /* No panel: the avatar and name sit straight on the page and its terrain (plan 6.2). */
   overflow: visible;
 }
 

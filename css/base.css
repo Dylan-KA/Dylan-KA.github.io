@@ -1,26 +1,32 @@
 /* HTML5 Elements & Base styles */
 :root {
   color-scheme: dark;
-  --color-bg: #0f141b;
-  --color-surface: #161d27;
-  --color-surface-elevated: #1d2633;
-  --color-border: rgba(148, 163, 184, 0.22);
-  --color-text: #edf2f7;
-  --color-muted: #a8b3c2;
-  --color-accent: #38bdf8;
-  --color-accent-strong: #0ea5e9;
-  --color-button-text: #07111c;
-  --color-nav-bg: rgba(15, 20, 27, 0.9);
-  --color-hero-start: rgba(29, 38, 51, 0.94);
-  --color-hero-end: rgba(22, 29, 39, 0.84);
-  --color-award-bg: rgba(22, 29, 39, 0.72);
-  --color-card-bg: rgba(22, 29, 39, 0.92);
-  --color-chip-text: #c7eaff;
-  --color-chip-bg: rgba(56, 189, 248, 0.1);
-  --color-chip-border: rgba(56, 189, 248, 0.28);
+  /* "Denim": slate-navy background, denim-blue accent, cyan secondary. */
+  --color-bg: #141b29;
+  --color-surface: #1a2333;
+  --color-surface-elevated: #212c3f;
+  --color-border: rgba(173, 180, 191, 0.22);
+  --color-text: #ebedf0;
+  --color-muted: #adb4bf;
+  --color-accent: #71a5dd;
+  --color-accent-strong: #a0c3ea;
+  --color-accent-hover: #a0c3ea;
+  --color-accent-tint: rgba(113, 165, 221, 0.12);
+  --color-accent-ring: rgba(113, 165, 221, 0.5);
+  --color-secondary: #6ccfd6;
+  --color-button-text: #141b29;
+  --color-nav-bg: rgba(20, 27, 41, 0.9);
+  --color-hero-start: rgba(33, 44, 63, 0.94);
+  --color-hero-end: rgba(26, 35, 51, 0.84);
+  --color-award-bg: rgba(26, 35, 51, 0.72);
+  --color-card-bg: rgba(26, 35, 51, 0.92);
+  --color-chip-text: #c6d6ea;
+  --color-chip-bg: rgba(113, 165, 221, 0.12);
+  --color-chip-border: rgba(113, 165, 221, 0.32);
+  --shadow-glow: 0 12px 28px rgba(113, 165, 221, 0.1);
   --icon-filter: invert(1);
-  --shadow-soft: 0 14px 34px rgba(0, 0, 0, 0.2);
-  --shadow-glow: 0 12px 28px rgba(56, 189, 248, 0.08);
+  --shadow-soft: 0 14px 34px rgba(0, 0, 0, 0.22);
+  --font-display: "Barlow Condensed", "Inter", Arial, sans-serif;
   --radius: 8px;
   --container: 1180px;
 }
@@ -28,51 +34,61 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
     color-scheme: light;
-    --color-bg: #f7f9fc;
-    --color-surface: #ffffff;
-    --color-surface-elevated: #ffffff;
-    --color-border: rgba(15, 23, 42, 0.14);
-    --color-text: #111827;
-    --color-muted: #4b5563;
-    --color-accent: #0284c7;
-    --color-accent-strong: #0369a1;
+    /* "Denim on paper": warm off-white background, navy accent, teal-cyan secondary. */
+    --color-bg: #f3f1ea;
+    --color-surface: #f9f8f3;
+    --color-surface-elevated: #fdfcf9;
+    --color-border: rgba(79, 84, 97, 0.3);
+    --color-text: #1a2232;
+    --color-muted: #4f5461;
+    --color-accent: #1f3c6e;
+    --color-accent-strong: #162e56;
+    --color-accent-hover: #162e56;
+    --color-accent-tint: rgba(31, 60, 110, 0.1);
+    --color-accent-ring: rgba(31, 60, 110, 0.45);
+    --color-secondary: #0e6874;
     --color-button-text: #ffffff;
-    --color-nav-bg: rgba(247, 249, 252, 0.92);
-    --color-hero-start: rgba(255, 255, 255, 0.98);
-    --color-hero-end: rgba(232, 240, 248, 0.92);
-    --color-award-bg: rgba(255, 255, 255, 0.82);
-    --color-card-bg: rgba(255, 255, 255, 0.94);
-    --color-chip-text: #075985;
-    --color-chip-bg: rgba(2, 132, 199, 0.12);
-    --color-chip-border: rgba(2, 132, 199, 0.36);
+    --color-nav-bg: rgba(243, 241, 234, 0.92);
+    --color-hero-start: rgba(253, 252, 249, 0.94);
+    --color-hero-end: rgba(249, 248, 243, 0.84);
+    --color-award-bg: rgba(249, 248, 243, 0.82);
+    --color-card-bg: rgba(249, 248, 243, 0.94);
+    --color-chip-text: #1f3c6e;
+    --color-chip-bg: rgba(31, 60, 110, 0.08);
+    --color-chip-border: rgba(31, 60, 110, 0.3);
+    --shadow-glow: 0 12px 28px rgba(31, 60, 110, 0.1);
     --icon-filter: none;
-    --shadow-soft: 0 14px 34px rgba(15, 23, 42, 0.1);
-    --shadow-glow: 0 12px 28px rgba(2, 132, 199, 0.08);
+    --shadow-soft: 0 14px 34px rgba(26, 34, 50, 0.09);
   }
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --color-bg: #f7f9fc;
-  --color-surface: #ffffff;
-  --color-surface-elevated: #ffffff;
-  --color-border: rgba(15, 23, 42, 0.14);
-  --color-text: #111827;
-  --color-muted: #4b5563;
-  --color-accent: #0284c7;
-  --color-accent-strong: #0369a1;
+  /* "Denim on paper": warm off-white background, navy accent, teal-cyan secondary. */
+  --color-bg: #f3f1ea;
+  --color-surface: #f9f8f3;
+  --color-surface-elevated: #fdfcf9;
+  --color-border: rgba(79, 84, 97, 0.3);
+  --color-text: #1a2232;
+  --color-muted: #4f5461;
+  --color-accent: #1f3c6e;
+  --color-accent-strong: #162e56;
+  --color-accent-hover: #162e56;
+  --color-accent-tint: rgba(31, 60, 110, 0.1);
+  --color-accent-ring: rgba(31, 60, 110, 0.45);
+  --color-secondary: #0e6874;
   --color-button-text: #ffffff;
-  --color-nav-bg: rgba(247, 249, 252, 0.92);
-  --color-hero-start: rgba(255, 255, 255, 0.98);
-  --color-hero-end: rgba(232, 240, 248, 0.92);
-  --color-award-bg: rgba(255, 255, 255, 0.82);
-  --color-card-bg: rgba(255, 255, 255, 0.94);
-  --color-chip-text: #075985;
-  --color-chip-bg: rgba(2, 132, 199, 0.12);
-  --color-chip-border: rgba(2, 132, 199, 0.36);
+  --color-nav-bg: rgba(243, 241, 234, 0.92);
+  --color-hero-start: rgba(253, 252, 249, 0.94);
+  --color-hero-end: rgba(249, 248, 243, 0.84);
+  --color-award-bg: rgba(249, 248, 243, 0.82);
+  --color-card-bg: rgba(249, 248, 243, 0.94);
+  --color-chip-text: #1f3c6e;
+  --color-chip-bg: rgba(31, 60, 110, 0.08);
+  --color-chip-border: rgba(31, 60, 110, 0.3);
+  --shadow-glow: 0 12px 28px rgba(31, 60, 110, 0.1);
   --icon-filter: none;
-  --shadow-soft: 0 14px 34px rgba(15, 23, 42, 0.1);
-  --shadow-glow: 0 12px 28px rgba(2, 132, 199, 0.08);
+  --shadow-soft: 0 14px 34px rgba(26, 34, 50, 0.09);
 }
 
 :root[data-theme="dark"] {
@@ -268,7 +284,7 @@ body::before {
 .nav-dropdown-menu a:focus-visible,
 .nav-dropdown-menu a[aria-current="page"] {
   color: var(--color-text);
-  background: rgba(56, 189, 248, 0.12);
+  background: var(--color-accent-tint);
 }
 
 .nav-menu-toggle {
@@ -400,8 +416,10 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: 0;
 }
 
-h1 { font-size: clamp(2.4rem, 5vw, 4.25rem); font-weight: 800; }
-h2 { font-size: clamp(1.45rem, 2.4vw, 2rem); font-weight: 800; margin: 0; }
+/* Condensed display face for the big headings only, a quiet nod to FPS menus; Inter stays for body text. */
+h1, h2 { font-family: var(--font-display); letter-spacing: 0.005em; }
+h1 { font-size: clamp(2.7rem, 5.6vw, 4.75rem); font-weight: 700; }
+h2 { font-size: clamp(1.7rem, 2.8vw, 2.3rem); font-weight: 700; margin: 0; }
 h3 { font-size: 1.15rem; font-weight: 700; }
 
 p {
@@ -419,7 +437,7 @@ a:hover { color: var(--color-text); }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid rgba(56, 189, 248, 0.45);
+  outline: 3px solid var(--color-accent-ring);
   outline-offset: 3px;
 }
 
@@ -432,8 +450,8 @@ button:focus-visible {
 }
 
 .section-heading h2 {
-  font-size: clamp(2.4rem, 5vw, 4.25rem);
-  font-weight: 800;
+  font-size: clamp(2.7rem, 5.6vw, 4.75rem);
+  font-weight: 700;
   margin: 0;
 }
 
