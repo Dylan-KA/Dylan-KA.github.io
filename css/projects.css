@@ -439,3 +439,105 @@
   font-weight: 600;
   white-space: nowrap;
 }
+
+/* "Portfolio Website" page: intro, a slideshow of every version (design) and a timeline of the stack */
+.design-about {
+  margin-top: 30px;
+  max-width: 72ch;
+}
+
+.design-history {
+  margin-top: 30px;
+}
+
+.design-history h2,
+.design-timeline h2 {
+  margin-bottom: 18px;
+}
+
+.design-timeline-intro {
+  margin: -6px 0 22px;
+  color: var(--color-muted);
+}
+
+.design-timeline li .skill-chips {
+  margin: 0 0 8px;
+}
+
+.design-timeline li p {
+  margin: 0;
+}
+
+.design-timeline {
+  margin-top: 40px;
+}
+
+.design-timeline ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid var(--color-chip-border);
+}
+
+.design-timeline ol > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 9.5em minmax(0, 1fr);
+  gap: 4px 20px;
+  padding: 0 0 18px 22px;
+}
+
+.design-timeline ol > li::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 0.45em;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.design-timeline time {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* Each date shows that version in the slideshow above. */
+.design-timeline .timeline-jump {
+  justify-self: start;
+  align-self: start;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  min-width: 0;
+  font: inherit;
+  text-align: left;
+  transform: none;
+  cursor: pointer;
+}
+
+.design-timeline .timeline-jump time {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.design-timeline .timeline-jump:hover time,
+.design-timeline .timeline-jump:focus-visible time {
+  text-decoration-color: currentColor;
+}
+
+.design-timeline .timeline-jump:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (max-width: 600px) {
+  .design-timeline ol > li {
+    grid-template-columns: 1fr;
+  }
+}

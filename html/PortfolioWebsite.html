@@ -1,0 +1,117 @@
+---
+layout: layout.njk
+title: Portfolio Website
+seo_title: "Portfolio Website — Design and Tech Stack History, 2024 to Now"
+seo_description: "How Dylan Archer's portfolio grew from a hand-edited W3.CSS template in October 2024 to an Eleventy site with Nunjucks templates, a dark theme and a three.js avatar: screenshots of six versions and the stack behind each one."
+image: "Images/Project Screenshots/Portfolio Website/2026-12.webp"
+permalink: "{{ page.fileSlug }}.html"
+galleryRail: true
+gallery:
+  - src: "Images/Project Screenshots/Portfolio Website/2024-10.webp"
+    date: "October 2024"
+    alt: "Home page in October 2024: a light W3.CSS template with my photo in a white sidebar, one real Dual Wield card, two cards still holding placeholder text, and a Lorem ipsum About Me"
+    caption: "The W3.CSS template: a photo sidebar and a grid of cards. Its stock photos no longer load, so they show as grey boxes."
+  - src: "Images/Project Screenshots/Portfolio Website/2024-11.webp"
+    date: "November 2024"
+    alt: "Home page in November 2024: the same sidebar layout, now listing every project page, with my own About Me and bulleted lists of languages, engines and tools"
+    caption: "The sidebar now links every project page, and skills are bulleted lists."
+  - src: "Images/Project Screenshots/Portfolio Website/2025-05.webp"
+    date: "May 2025"
+    alt: "Home page in May 2025: the sidebar groups projects by type, skills sit in three columns, and a row of game project cards with cover art starts below"
+    caption: "Project cards with cover art, and the sidebar grouped by project type."
+  - src: "Images/Project Screenshots/Portfolio Website/2025-07.webp"
+    date: "July 2025"
+    alt: "Home page in July 2025: the sidebar is gone, replaced by a large light grey card with a new photo, my name and title on the left and About Me with Projects and Resume buttons on the right"
+    caption: "First full redesign: no template or sidebar, just a hero card with About Me beside it."
+  - src: "Images/Project Screenshots/Portfolio Website/2026-07.webp"
+    date: "July 2026"
+    alt: "Home page in July 2026: a dark theme with a sticky top bar and theme toggle, a round profile photo and large name in the hero card, and blue Projects and Resume buttons"
+    caption: "Dark theme with a light/dark toggle, a sticky nav bar and nested project dropdowns."
+  - src: "Images/Project Screenshots/Portfolio Website/2026-12.webp"
+    date: "December 2026"
+    alt: "Home page in December 2026: the wireframe avatar with a speech bubble saying hello, a small avatar in a nav bar with a dropdown per project type, and a faint wireframe terrain behind the page"
+    caption: "A wireframe 3D avatar with a speech bubble replaces the photo, with a dropdown per project type and a wireframe terrain background."
+---
+
+<!-- Header -->
+<header>
+  <div>
+    {% include "components/breadcrumbs.njk" %}
+    <h1>Portfolio Website</h1>
+  </div>
+</header>
+
+{% include "components/project-facts.njk" %}
+
+<section class="design-about" aria-labelledby="about-project">
+  <h2 id="about-project">About the project</h2>
+  <p>
+    I've been designing and building this portfolio since October 2024, and it's the clearest record I have
+    of how my web development has grown. Every version is still in the git history, so I wrote a script that
+    checks out old commits, builds them and screenshots the home page at the same window size.
+  </p>
+  <p>
+    The slideshow shows how the design changed across the six versions that look clearly different. The
+    stack section below shows what each one was built with: from a W3.CSS template edited by hand to an
+    Eleventy site built from Nunjucks templates and one data file, deployed by GitHub Actions.
+  </p>
+</section>
+
+<section class="design-history" id="design-history" aria-labelledby="design-changes">
+  <h2 id="design-changes">How the design changed</h2>
+  {% include "components/gallery.njk" %}
+</section>
+
+<section class="design-timeline" aria-labelledby="stack-changes">
+  <h2 id="stack-changes">How the stack changed</h2>
+  <p class="design-timeline-intro">What each version added. Select a date to see it in the slideshow.</p>
+  <ol>
+    <li>
+      <button class="timeline-jump" type="button" data-show-slide="0" aria-controls="design-history" aria-label="October 2024: show this version in the slideshow"><time datetime="2024-10">October 2024</time></button>
+      <div>
+        <ul class="skill-chips" aria-label="Added"><li>W3.CSS</li><li>GitHub Pages</li></ul>
+        <p>A template from a W3.CSS, edited by hand and served by GitHub Pages with no build step.</p>
+      </div>
+    </li>
+    <li>
+      <button class="timeline-jump" type="button" data-show-slide="1" aria-controls="design-history" aria-label="November 2024: show this version in the slideshow"><time datetime="2024-11">November 2024</time></button>
+      <div>
+        <ul class="skill-chips" aria-label="Added"><li>JavaScript</li></ul>
+        <p>A hand-copied HTML file per project, plus a JavaScript image carousel.</p>
+      </div>
+    </li>
+    <li>
+      <button class="timeline-jump" type="button" data-show-slide="2" aria-controls="design-history" aria-label="May 2025: show this version in the slideshow"><time datetime="2025-05">May 2025</time></button>
+      <div>
+        <ul class="skill-chips" aria-label="Added"><li>Eleventy</li><li>GitHub Actions</li></ul>
+        <p>Eleventy builds the site and GitHub Actions deploys it on every push.</p>
+      </div>
+    </li>
+    <li>
+      <button class="timeline-jump" type="button" data-show-slide="3" aria-controls="design-history" aria-label="July 2025: show this version in the slideshow"><time datetime="2025-07">July 2025</time></button>
+      <div>
+        <ul class="skill-chips" aria-label="Added"><li>Custom CSS</li></ul>
+        <p>Dropped W3.CSS and Font Awesome for a stylesheet written from scratch.</p>
+      </div>
+    </li>
+    <li>
+      <button class="timeline-jump" type="button" data-show-slide="4" aria-controls="design-history" aria-label="July 2026: show this version in the slideshow"><time datetime="2026-07">July 2026</time></button>
+      <div>
+        <ul class="skill-chips" aria-label="Added"><li>Nunjucks</li><li>WebP</li></ul>
+        <p>Projects moved into one JSON file rendered by Nunjucks templates</p>
+      </div>
+    </li>
+    <li>
+      <button class="timeline-jump" type="button" data-show-slide="5" aria-controls="design-history" aria-label="December 2026: show this version in the slideshow"><time datetime="2026-12">December 2026</time></button>
+      <div>
+        <ul class="skill-chips" aria-label="Added"><li>three.js</li><li>SVG icons</li></ul>
+        <p>three.js renders a wireframe avatar that follows the cursor and chats with visitors in a speech bubble. SVG icons replace Font Awesome.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+
+{% block scripts %}
+<script src="Scripts/Gallery.js"></script>
+{% endblock %}

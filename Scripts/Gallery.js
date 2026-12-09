@@ -56,7 +56,7 @@
             const image = images[index];
             bigImage.src = image.dataset.full;
             bigImage.alt = image.alt;
-            bigCaption.textContent = image.dataset.caption || "";
+            bigCaption.textContent = [image.dataset.date, image.dataset.caption].filter(Boolean).join(": ");
             bigCaption.hidden = !bigCaption.textContent;
             // Load the neighbours now, so moving to them doesn't flash.
             [index + 1, index - 1].forEach((i) => {
@@ -88,6 +88,16 @@
         dialog.querySelector(".lightbox-prev")?.addEventListener("click", () => goTo(index - 1));
         dialog.querySelector(".lightbox-next")?.addEventListener("click", () => goTo(index + 1));
         thumbs.forEach((thumb, i) => thumb.addEventListener("click", () => goTo(i)));
+        // Buttons elsewhere on the page (e.g. timeline dates) that show a slide here:
+        // data-show-slide="<index>" and aria-controls naming this gallery or an element around it.
+        document.querySelectorAll("[data-show-slide][aria-controls]").forEach((button) => {
+            const target = document.getElementById(button.getAttribute("aria-controls"));
+            if (!target || !target.contains(root)) return;
+            button.addEventListener("click", () => {
+                goTo(Number(button.dataset.showSlide));
+                root.scrollIntoView({ block: "center", behavior: reduceMotion.matches ? "auto" : "smooth" });
+            });
+        });
         root.querySelector(".gallery-expand").addEventListener("click", open);
         images.forEach((image) => image.addEventListener("click", open));
 

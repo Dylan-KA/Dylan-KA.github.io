@@ -63,6 +63,11 @@ module.exports = function (eleventyConfig) {
         Object.keys(projects).find((key) => projects[key].some((project) => "/" + project.link === url)) || "");
     // Path of a gallery image's smaller copy, made by tools/make-gallery-sizes.sh.
     eleventyConfig.addFilter("gallerySize", (src, width) => src.replace(/\/([^/]+)\.webp$/, `/sized/$1-${width}.webp`));
+    // The 2560px copy for high-DPI screens, or "" if that image has none (originals under 2560px wide).
+    eleventyConfig.addFilter("galleryHiDpi", (src) => {
+        const big = src.replace(/\/([^/]+)\.webp$/, "/sized/$1-2560.webp");
+        return fs.existsSync(path.join(__dirname, big)) ? big : "";
+    });
     eleventyConfig.addShortcode("icon", icon);
     eleventyConfig.addShortcode("structuredData", require("./_includes/lib/structured-data.js"));
 

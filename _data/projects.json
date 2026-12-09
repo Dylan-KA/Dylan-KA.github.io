@@ -143,6 +143,25 @@
     ],
     "web": [
         {
+            "link": "PortfolioWebsite.html",
+            "img": "Images/Project Screenshots/Portfolio Website Card.webp",
+            "title": "Portfolio Website",
+            "role": "Design and development",
+            "team": "Solo",
+            "date": "October 2024 – now",
+            "built": "Eleventy, Nunjucks, HTML, CSS, JavaScript, three.js",
+            "platform": "Web, hosted on GitHub Pages",
+            "links": {
+                "source": "https://github.com/Dylan-KA/Dylan-KA.github.io"
+            },
+            "logos": [
+                "Images/Logos/Tech/html5.svg",
+                "Images/Logos/Tech/css.svg"
+            ],
+            "description": "I've been designing and building this portfolio since October 2024, and it has been through six clearly different versions. It started as a W3.CSS template full of placeholder text and is now an Eleventy site with a dark theme and a 3D wireframe avatar.",
+            "summary": "Six versions of this portfolio since October 2024."
+        },
+        {
             "link": "GroceryStore.html",
             "img": "Images/Project Screenshots/Grocery Store/Grocery Store (1).webp",
             "title": "Online Grocery Store",
