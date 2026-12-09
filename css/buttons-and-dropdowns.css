@@ -4,19 +4,19 @@ button {
   color: var(--color-button-text);
   font-size: 1rem;
   font-weight: 700;
-  border: 1px solid rgba(56, 189, 248, 0.45);
+  border: 1px solid var(--color-accent-ring);
   border-radius: var(--radius);
   padding: 13px 28px;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-  box-shadow: 0 8px 18px rgba(56, 189, 248, 0.08);
+  box-shadow: var(--shadow-glow);
   white-space: normal;
   word-break: break-word;
   min-width: 0;
 }
 
 button:hover {
-  background-color: #7dd3fc;
+  background-color: var(--color-accent-hover);
   transform: translateY(-2px);
   box-shadow: var(--shadow-glow);
 }
@@ -91,7 +91,7 @@ button:hover {
 .back-to-top:focus-visible {
   background: var(--color-accent);
   color: var(--color-button-text);
-  border-color: rgba(56, 189, 248, 0.45);
+  border-color: var(--color-accent-ring);
 }
 
 .back-to-top .icon {
