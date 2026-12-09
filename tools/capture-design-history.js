@@ -1,13 +1,16 @@
 #!/usr/bin/env node
-// Screenshots the home page as it looked at past commits, for the "This website" project page.
+// Screenshots the home page as it looked at past commits, for the "Portfolio Website" project page.
 //
-//   node tools/capture-design-history.js <commit>:<YYYY-MM> [<commit>:<YYYY-MM> ...] [--out <dir>]
+//   node tools/capture-design-history.js <commit>:<YYYY-MM> [<commit>:<YYYY-MM> ...] [--out <dir>] [--scale <n>] [--theme light]
 //
 // For each commit it checks the site out into a temporary git worktree (the working copy is left
 // alone), builds it with Eleventy if that commit has an .eleventy.js (May 2025 onwards; before that
 // the repo root is served as is), serves it on a local port, and saves a 1600x900 screenshot of the
-// top of the home page in the dark theme as <YYYY-MM>.png. Convert to WebP afterwards with
-// `magick <file>.png -quality 82 <file>.webp`.
+// top of the home page in the dark theme as <YYYY-MM>.png. The Portfolio Website slides are captured
+// with --scale 2 and converted with
+// `magick <file>.png -strip -quality 95 -define webp:use-sharp-yuv=true <file>.webp`, then
+// `npm run gallery -- --force --quality 95 "Images/Project Screenshots/Portfolio Website"` makes the
+// slider copies. Lower qualities show banding in the dark gradients and the sunset photo.
 //
 // Builds reuse this checkout's node_modules (every Eleventy commit uses @11ty/eleventy ^3.1), so run
 // `npm ci` first. Needs Playwright with Chromium.
@@ -83,7 +86,7 @@ function serve(dir) {
     return new Promise((resolve) => server.listen(0, "127.0.0.1", () => resolve(server)));
 }
 
-async function capture(browser, commit, label, outDir) {
+async function capture(browser, commit, label, outDir, scale, theme) {
     const tree = fs.mkdtempSync(path.join(os.tmpdir(), `site-${commit}-`));
     fs.rmdirSync(tree);
     git("worktree", "add", "--detach", tree, commit);
@@ -95,10 +98,10 @@ async function capture(browser, commit, label, outDir) {
             siteDir = path.join(tree, "_site");
         }
         const server = await serve(siteDir);
-        const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1, colorScheme: "dark" });
+        const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: scale, colorScheme: theme });
         await routeMirrors(context);
-        // Later versions remember the theme toggle here; force dark so every slide matches.
-        await context.addInitScript(() => { try { localStorage.setItem("theme", "dark"); } catch (e) { } });
+        // Later versions remember the theme toggle here; force one theme so every slide matches.
+        await context.addInitScript((t) => { try { localStorage.setItem("theme", t); } catch (e) { } }, theme);
         const page = await context.newPage();
         page.on("pageerror", (err) => console.warn(`  [${label}] page error: ${err.message}`));
         page.on("requestfailed", (req) => console.warn(`  [${label}] failed: ${req.url()}`));
@@ -120,12 +123,19 @@ async function capture(browser, commit, label, outDir) {
     const args = process.argv.slice(2);
     const outAt = args.indexOf("--out");
     const outDir = path.resolve(outAt >= 0 ? args.splice(outAt, 2)[1] : "design-history");
+    // --scale 2 renders at twice the pixel density (3200x1800 files of the same 1600x900 layout),
+    // so the slides stay sharp on high-DPI screens. Default 1.
+    const scaleAt = args.indexOf("--scale");
+    const scale = scaleAt >= 0 ? Number(args.splice(scaleAt, 2)[1]) : 1;
+    // --theme light captures versions that have a theme toggle in light mode. Default dark.
+    const themeAt = args.indexOf("--theme");
+    const theme = themeAt >= 0 ? args.splice(themeAt, 2)[1] : "dark";
     fs.mkdirSync(outDir, { recursive: true });
     const browser = await chromium.launch();
     try {
         for (const arg of args) {
             const [commit, label] = arg.split(":");
-            await capture(browser, commit, label || commit, outDir);
+            await capture(browser, commit, label || commit, outDir, scale, theme);
         }
     } finally {
         await browser.close();
