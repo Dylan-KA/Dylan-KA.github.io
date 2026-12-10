@@ -1421,8 +1421,52 @@ button:hover {
   }
 }
 
-.project-facts-link.award .icon:first-child {
+/* Award line: a credential, so it sits above the buttons as text */
+.project-facts-award {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 18px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.project-facts-award > .icon {
+  flex: none;
+  margin-top: 0.2em;
   color: var(--color-accent);
+}
+
+.project-facts-award a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.project-facts-award a .icon {
+  vertical-align: -0.1em;
+  opacity: 0.6;
+}
+
+.project-facts-award a:hover,
+.project-facts-award a:focus-visible {
+  color: var(--color-accent);
+}
+
+.project-facts-award + .project-facts-links {
+  margin-top: 14px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Phones: stack the buttons at full width so they line up */
+@media (max-width: 600px) {
+  .project-facts-link {
+    flex: 1 1 100%;
+    justify-content: center;
+    padding: 11px 16px;
+  }
 }
 
 /* Role line and footer on project cards */
