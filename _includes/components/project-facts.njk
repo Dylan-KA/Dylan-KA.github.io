@@ -10,21 +10,21 @@
     {%- endif %}{% endfor %}
   </dl>
   {%- if fp.links %}
+  {%- if fp.links.award %}
+  <p class="project-facts-award">{% icon "trophy" %} <a href="{{ fp.links.award }}" target="_blank" rel="noopener">{{ fp.links.awardLabel }}&nbsp;{% icon "arrow-up-right-from-square" %}</a></p>
+  {%- endif %}
   <div class="project-facts-links">
     {%- if fp.links.playWeb %}
-    <a class="project-facts-link primary" href="{{ fp.links.playWeb }}" target="_blank" rel="noopener">Play in your browser on itch.io {% icon "arrow-up-right-from-square" %}</a>
+    <a class="project-facts-link primary" href="{{ fp.links.playWeb }}" target="_blank" rel="noopener">Play in browser {% icon "arrow-up-right-from-square" %}</a>
     {%- endif %}
     {%- if fp.links.play %}
-    <a class="project-facts-link{% if not fp.links.playWeb %} primary{% endif %}" href="{{ fp.links.play }}" target="_blank" rel="noopener">{% if fp.links.playWeb %}Download for Windows on itch.io{% else %}Play it on itch.io{% endif %} {% icon "arrow-up-right-from-square" %}</a>
+    <a class="project-facts-link{% if not fp.links.playWeb %} primary{% endif %}" href="{{ fp.links.play }}" target="_blank" rel="noopener">{% if fp.links.playWeb %}Download for Windows{% else %}Play on itch.io{% endif %} {% icon "arrow-up-right-from-square" %}</a>
     {%- endif %}
     {%- if fp.links.source %}
-    <a class="project-facts-link" href="{{ fp.links.source }}" target="_blank" rel="noopener">See the code on GitHub {% icon "arrow-up-right-from-square" %}</a>
+    <a class="project-facts-link" href="{{ fp.links.source }}" target="_blank" rel="noopener">View on GitHub {% icon "arrow-up-right-from-square" %}</a>
     {%- endif %}
     {%- if fp.links.video %}
-    <a class="project-facts-link" href="{{ fp.links.video }}" target="_blank" rel="noopener">Watch the video on YouTube {% icon "arrow-up-right-from-square" %}</a>
-    {%- endif %}
-    {%- if fp.links.award %}
-    <a class="project-facts-link award" href="{{ fp.links.award }}" target="_blank" rel="noopener">{% icon "trophy" %} {{ fp.links.awardLabel }} {% icon "arrow-up-right-from-square" %}</a>
+    <a class="project-facts-link" href="{{ fp.links.video }}" target="_blank" rel="noopener">Watch on YouTube {% icon "arrow-up-right-from-square" %}</a>
     {%- endif %}
   </div>
   {%- endif %}
