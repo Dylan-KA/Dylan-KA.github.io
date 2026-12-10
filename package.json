@@ -6,7 +6,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "resume": "./resume/build-pdf.sh",
     "gallery": "./tools/make-gallery-sizes.sh",
-    "share-image": "./tools/make-share-image.sh"
+    "share-image": "./tools/make-share-image.sh",
+    "portfolio-card": "node tools/make-portfolio-card.js"
   },
   "author": "",
   "license": "ISC",
