@@ -11,7 +11,8 @@ The project has been refactored to use Nunjucks templating for better maintainab
   - `site.js`: Global site data (e.g., current year).
 - **`_includes/`**: Contains Nunjucks templates.
   - `layout.njk`: The main base layout for all pages.
-  - `components/`: Reusable components (Navigation, Footer, ProjectCard, etc.).
+  - `components/`: Reusable components (Footer, ProjectCard, etc.).
+    - `contact.njk`: The contact form. `layout.njk` adds it to the end of every page.
 - **`html/`**: Contains the individual page templates.
   - `index.html`: The home page, which loops through `projects.json` to display projects.
   - `[ProjectName].html`: Individual project pages.

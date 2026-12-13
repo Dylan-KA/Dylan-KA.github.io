@@ -88,12 +88,14 @@
   transform: scale(0.9);
 }
 
-/* Speech bubble: Scripts/AvatarChat.js fills it in. It sits to the right of the head,
-   with its tail pointing back at the mouth. */
+/* Speech bubble: Scripts/AvatarChat.js fills it in. It sits to the right of the head, with its
+   tail pointing back at the mouth. Scripts/AvatarViewer.js sets --face-edge as the head turns,
+   so the bubble stays just clear of the face. */
 .avatar-bubble {
   position: absolute;
-  left: 69%;
+  left: 0;
   bottom: 57%;
+  translate: calc(var(--face-edge, 75%) + 16px) 0;
   z-index: 2;
   width: max-content;
   max-width: 200px;
@@ -180,13 +182,49 @@
   30% { opacity: 1; transform: translateY(-3px); }
 }
 
-@media (max-width: 459px) {
+/* No room beside the head: the bubble sits still above it instead, with its tail pointing down */
+@media (max-width: 1040px) {
   .avatar-bubble {
-    left: 67%;
-    bottom: 52%;
-    max-width: min(132px, 34vw);
+    left: 36%;
+    bottom: 94%;
+    translate: none;
+    max-width: min(250px, calc(64% + 70px));
+    border-radius: 14px;
+  }
+
+  .avatar-bubble::before,
+  .avatar-bubble::after {
+    width: 14px;
+    height: 10px;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+  }
+
+  .avatar-bubble::before {
+    left: 20px;
+    bottom: -10px;
+  }
+
+  .avatar-bubble::after {
+    left: 21px;
+    bottom: -8px;
+  }
+}
+
+/* Headroom, and smaller text, so a long line stays clear of the nav bar */
+@media (max-width: 760px) {
+  .profile-visual {
+    margin-top: 16px;
+  }
+
+  .avatar-bubble {
     padding: 7px 10px;
     font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 459px) {
+  .avatar-bubble {
+    max-width: calc(64% + 34px);
   }
 }
 
