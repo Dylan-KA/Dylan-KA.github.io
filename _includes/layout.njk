@@ -60,7 +60,8 @@
         <span>Dylan Archer</span>
       </a>
       <div class="site-nav-links" id="site-nav-links">
-        <a href="/index.html" aria-current="{% if page.url == '/index.html' or page.url == '/' %}page{% endif %}">About</a>
+        {%- set isHome = page.url == '/index.html' or page.url == '/' %}
+        <a href="{% if not isHome %}/index.html{% endif %}#about" aria-current="{% if isHome %}page{% endif %}">About</a>
         {%- set currentCategory = projects | categoryOf(page.url) %}
         {%- for cat in categories %}
         <div class="nav-dropdown">

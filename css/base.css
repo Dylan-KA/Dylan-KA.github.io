@@ -15,6 +15,7 @@
   --color-accent-ring: rgba(113, 165, 221, 0.5);
   --color-secondary: #6ccfd6;
   --color-button-text: #141b29;
+  --color-selection: #2a4d80;
   --color-nav-bg: rgba(20, 27, 41, 0.9);
   --color-hero-start: rgba(33, 44, 63, 0.94);
   --color-hero-end: rgba(26, 35, 51, 0.84);
@@ -48,6 +49,7 @@
     --color-accent-ring: rgba(31, 60, 110, 0.45);
     --color-secondary: #0e6874;
     --color-button-text: #ffffff;
+    --color-selection: #162e56;
     --color-nav-bg: rgba(243, 241, 234, 0.92);
     --color-hero-start: rgba(253, 252, 249, 0.94);
     --color-hero-end: rgba(249, 248, 243, 0.84);
@@ -78,6 +80,7 @@
   --color-accent-ring: rgba(31, 60, 110, 0.45);
   --color-secondary: #0e6874;
   --color-button-text: #ffffff;
+  --color-selection: #162e56;
   --color-nav-bg: rgba(243, 241, 234, 0.92);
   --color-hero-start: rgba(253, 252, 249, 0.94);
   --color-hero-end: rgba(249, 248, 243, 0.84);
@@ -96,6 +99,12 @@
 }
 
 * { box-sizing: border-box; }
+
+/* Selected text: white on a deep blue that suits whichever theme is active */
+::selection {
+  background: var(--color-selection);
+  color: #ffffff;
+}
 
 /* Inline SVG icons from the {% icon %} shortcode in .eleventy.js */
 .icon {
