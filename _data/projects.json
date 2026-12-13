@@ -17,12 +17,12 @@
                 "Images/Logos/Tech/unity.svg",
                 "Images/Logos/Tech/csharp.svg"
             ],
-            "description": "Untitled Shooter Project is a work-in-progress, single-player FPS I am developing in Unity as a personal project. It is my attempt to better execute the dual-wield idea behind Dual Wield, where the pairing of the weapons in your two hands matters more than either gun on its own.",
+            "description": "A work-in-progress, single-player FPS I am developing in Unity as a personal project. It is my attempt to better execute the dual-wield idea behind Dual Wield, where the pairing of the weapons in your two hands matters more than either gun on its own.",
             "summary": "A work-in-progress solo FPS in Unity, revisiting the dual-wield design of Dual Wield."
         },
         {
             "link": "DualWield.html",
-            "img": "Images/Project Screenshots/Dual Wield/Dual Wield Title Screen.webp",
+            "img": "Images/Project Screenshots/Dual Wield/Dual Wield Cover.webp",
             "title": "Dual Wield",
             "role": "Gameplay programmer, 3D modeller",
             "genre": "First-person shooter",
@@ -49,7 +49,7 @@
         },
         {
             "link": "Caved-In.html",
-            "img": "Images/Project Screenshots/Caved In/Caved In Menu.webp",
+            "img": "Images/Project Screenshots/Caved In/Caved In Cover.webp",
             "title": "Caved In",
             "role": "Gameplay and UI programmer",
             "genre": "Co-op survival",
@@ -97,7 +97,7 @@
         },
         {
             "link": "Wormy.html",
-            "img": "Images/Project Screenshots/Wormy/Wormy (1).webp",
+            "img": "Images/Project Screenshots/Wormy/Wormy Cover.webp",
             "title": "Wormy",
             "role": "Level designer, programmer",
             "genre": "Puzzle",
@@ -121,7 +121,7 @@
         },
         {
             "link": "PacStudent.html",
-            "img": "Images/Project Screenshots/PacStudent/PacStudent1.webp",
+            "img": "Images/Project Screenshots/PacStudent/PacStudent2.webp",
             "title": "PacStudent",
             "role": "Solo developer",
             "genre": "Arcade maze",
@@ -163,7 +163,7 @@
         },
         {
             "link": "GroceryStore.html",
-            "img": "Images/Project Screenshots/Grocery Store/Grocery Store (1).webp",
+            "img": "Images/Project Screenshots/Grocery Store/Grocery Store Cover.webp",
             "title": "Online Grocery Store",
             "role": "Solo developer",
             "team": "Solo",
@@ -182,7 +182,7 @@
         },
         {
             "link": "CarRentalSystem.html",
-            "img": "Images/Project Screenshots/Car Rental System/HomePage.webp",
+            "img": "Images/Project Screenshots/Car Rental System/Car Rental Cover.webp",
             "title": "Online Car Rental",
             "role": "Solo developer",
             "team": "Solo",
@@ -204,7 +204,7 @@
     "mobile": [
         {
             "link": "Quiz-App.html",
-            "img": "Images/Project Screenshots/Quiz App/Quiz App.webp",
+            "img": "Images/Project Screenshots/Quiz App/Quiz App Cover.webp",
             "title": "Quiz App",
             "role": "API integration and quiz setup UI",
             "team": "Group project",
@@ -224,7 +224,7 @@
         },
         {
             "link": "OnTaskPro.html",
-            "img": "Images/Project Screenshots/OnTaskPro/TaskTracker.webp",
+            "img": "Images/Project Screenshots/OnTaskPro/Task Tracker Cover.webp",
             "title": "Task Tracker App",
             "role": "Solo developer",
             "team": "Solo",
@@ -245,7 +245,7 @@
     "modelling": [
         {
             "link": "Blender.html",
-            "img": "Images/Project Screenshots/Blender/Blender Shot (1).webp",
+            "img": "Images/Project Screenshots/Blender/Blender Cover.webp",
             "title": "3D Modelling Project",
             "role": "Solo artist",
             "team": "Solo",
