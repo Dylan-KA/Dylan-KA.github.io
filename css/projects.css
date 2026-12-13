@@ -302,7 +302,13 @@
 }
 
 @media (max-width: 459px) {
-  .project-page-container { flex-direction: column; gap: 30px; }
+  .project-page-container { flex-direction: column; align-items: stretch; gap: 30px; }
+
+  /* Screenshots go straight after the facts box, ahead of the text. The rest of the right
+     column (the YouTube video) stays below it. */
+  .project-page-container > .right-column { display: contents; }
+  .right-column > .gallery,
+  .right-column > .lead-video { order: -1; }
 }
 
 .project-page-container > .left-column,

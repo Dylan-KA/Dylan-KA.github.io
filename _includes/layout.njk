@@ -73,7 +73,7 @@
         </div>
         {%- endfor %}
         <a href="/Resume.pdf" target="_blank" rel="noopener">Resume</a>
-        <a href="/index.html#contact">Contact</a>
+        <a href="#contact">Contact</a>
       </div>
       <button class="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false">
         <span class="theme-toggle-track" aria-hidden="true">
@@ -88,9 +88,11 @@
     </nav>
     <main class="site-shell">
       {{ content | safe }}
+      {% include "components/contact.njk" %}
     </main>
     {% include "components/footer.njk" %}
     <script src="/Scripts/NavMenu.js" defer></script>
+    <script src="/Scripts/ContactForm.js" defer></script>
     <button class="back-to-top" type="button" aria-label="Return to top">
       {% icon "arrow-up" %}
     </button>

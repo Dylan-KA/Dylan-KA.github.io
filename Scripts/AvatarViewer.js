@@ -14,6 +14,12 @@ const MODEL_BOTTOM = -0.36;
 const REVEAL_END = 0.2; // a little above the hair, so the scan line has left the model
 const REVEAL_SECONDS = 1.8;
 
+// The furthest the head (and, with it, the body) turns towards the cursor, in radians.
+const MAX_HEAD_YAW = 0.55;
+const MAX_BODY_YAW = 0.2;
+// The slice of the head beside the speech bubble, from the mouth to the forehead (world y).
+const FACE_BAND = [-0.09, 0.08];
+
 const container = document.querySelector("[data-avatar-viewer]");
 const canvas = container && container.querySelector(".avatar-canvas");
 const toggle = container && container.querySelector(".avatar-toggle");
@@ -115,6 +121,7 @@ function init() {
       node.matrix.decompose(node.position, node.quaternion, node.scale);
       (HEAD_PARTS.includes(part) ? headParts : avatar).add(node);
     }
+    faceOutline = outlineOf(parts.filter((node) => node.isLineSegments && HEAD_PARTS.includes(node.name.replace(/_lines$/, ""))));
     readAccent();
     container.classList.add("is-ready", "is-3d");
     if (toggle) {
@@ -125,6 +132,65 @@ function init() {
   }, undefined, () => {
     container.classList.remove("is-ready", "is-3d");
   });
+
+  // --- speech bubble position --------------------------------------------------
+  // The bubble sits beside the face and follows its right-hand edge as the head turns, so it
+  // never covers it. The edge goes to css/header-and-profile.css as --face-edge, in pixels.
+  let faceOutline = [];
+  let faceEdge = null;
+  let sentEdge = null;
+  const facePoint = new THREE.Vector3();
+
+  // The outermost point in each direction around the neck: enough to find the edge at any angle.
+  function outlineOf(nodes) {
+    const outermost = new Map();
+    for (const node of nodes) {
+      const position = node.geometry.attributes.position;
+      for (let i = 0; i < position.count; i++) {
+        const point = new THREE.Vector3().fromBufferAttribute(position, i).applyMatrix4(node.matrix);
+        if (point.y < FACE_BAND[0] || point.y > FACE_BAND[1]) {
+          continue;
+        }
+        point.sub(NECK_PIVOT);
+        const direction = Math.round(Math.atan2(point.z, point.x) * 16);
+        const best = outermost.get(direction);
+        if (!best || Math.hypot(point.x, point.z) > Math.hypot(best.x, best.z)) {
+          outermost.set(direction, point);
+        }
+      }
+    }
+    return [...outermost.values()];
+  }
+
+  // Where the right-hand edge of the face is, as a fraction of the canvas width.
+  function edgeAt(headYaw, bodyYaw) {
+    let edge = -1;
+    for (const point of faceOutline) {
+      facePoint.copy(point).applyAxisAngle(THREE.Object3D.DEFAULT_UP, headYaw).add(NECK_PIVOT)
+        .applyAxisAngle(THREE.Object3D.DEFAULT_UP, bodyYaw).project(camera);
+      edge = Math.max(edge, facePoint.x);
+    }
+    return (edge + 1) / 2;
+  }
+
+  function placeBubble(dt) {
+    if (!faceOutline.length) {
+      return;
+    }
+    if (reduceMotion.matches) {
+      // Stay still, clear of the widest turn.
+      faceEdge = edgeAt(MAX_HEAD_YAW, MAX_BODY_YAW);
+    } else {
+      // Move out of the face's way quickly, and drift back slowly.
+      const edge = edgeAt(pose.headYaw, pose.bodyYaw);
+      faceEdge = faceEdge === null ? edge : faceEdge + (edge - faceEdge) * (1 - Math.exp(-dt * (edge > faceEdge ? 12 : 2)));
+    }
+    const px = (faceEdge * canvas.clientWidth).toFixed(1);
+    if (px !== sentEdge) {
+      sentEdge = px;
+      container.style.setProperty("--face-edge", `${px}px`);
+    }
+  }
 
   // --- interaction -----------------------------------------------------------
   const pose = { headYaw: 0, headPitch: 0, bodyYaw: 0 };
@@ -146,9 +212,9 @@ function init() {
     const rect = canvas.getBoundingClientRect();
     const nx = THREE.MathUtils.clamp((event.clientX - (rect.left + rect.width / 2)) / (window.innerWidth / 2), -1, 1);
     const ny = THREE.MathUtils.clamp((event.clientY - (rect.top + rect.height * 0.35)) / (window.innerHeight / 2), -1, 1);
-    target.headYaw = nx * 0.55;
+    target.headYaw = nx * MAX_HEAD_YAW;
     target.headPitch = ny * 0.22;
-    target.bodyYaw = nx * 0.2;
+    target.bodyYaw = nx * MAX_BODY_YAW;
     lastPointer = performance.now();
     requestRender();
   }, { passive: true });
@@ -195,6 +261,7 @@ function init() {
     avatar.rotation.y = pose.bodyYaw;
     const nod = talking && !reduceMotion.matches ? Math.sin(now / 1000 * 11) * 0.025 + Math.sin(now / 1000 * 4.3) * 0.015 : 0;
     headPivot.rotation.set(pose.headPitch + nod, pose.headYaw, 0, "YXZ");
+    placeBubble(dt);
 
     if (revealStart && uniforms.reveal.value < REVEAL_END) {
       const k = Math.min((now - revealStart) / (REVEAL_SECONDS * 1000), 1);
