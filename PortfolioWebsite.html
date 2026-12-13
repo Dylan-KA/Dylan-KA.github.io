@@ -115,7 +115,7 @@
           </div>
         </div>
         <a href="/Resume.pdf" target="_blank" rel="noopener">Resume</a>
-        <a href="/index.html#contact">Contact</a>
+        <a href="#contact">Contact</a>
       </div>
       <button class="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false">
         <span class="theme-toggle-track" aria-hidden="true">
@@ -266,7 +266,7 @@
       <button class="timeline-jump" type="button" data-show-slide="0" aria-controls="design-history" aria-label="October 2024: show this version in the slideshow"><time datetime="2024-10">October 2024</time></button>
       <div>
         <ul class="skill-chips" aria-label="Added"><li>W3.CSS</li><li>GitHub Pages</li></ul>
-        <p>A template from a W3.CSS, edited by hand and served by GitHub Pages with no build step.</p>
+        <p>A W3.CSS template, edited by hand and served by GitHub Pages with no build step.</p>
       </div>
     </li>
     <li>
@@ -312,6 +312,44 @@
 <script src="Scripts/Gallery.js"></script>
 
 
+      
+<section class="content-section contact-section" id="contact" aria-labelledby="contact-heading">
+  <div class="section-heading">
+    <h2 id="contact-heading">Contact</h2>
+  </div>
+  <p class="contact-intro">
+    Open to game programming and full-stack roles in Sydney or remote. Send me a message and I'll reply by email.
+  </p>
+  <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" data-contact-form>
+    <input type="hidden" name="access_key" value="2c8d53e3-bc09-4e0e-a5c3-ed82b227c9df">
+    <input type="hidden" name="subject" value="New message from dylan-archer-dev.com">
+    <input type="hidden" name="from_name" value="Portfolio contact form">
+    <!-- Says which page the message was sent from. -->
+    <input type="hidden" name="page" value="Portfolio Website">
+    <!-- Honeypot: people never see or tick this, so Web3Forms drops any submission where it is ticked. -->
+    <input type="checkbox" name="botcheck" class="contact-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <div class="contact-row">
+      <div class="contact-field">
+        <label for="contact-name">Name</label>
+        <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="100">
+      </div>
+      <div class="contact-field">
+        <label for="contact-email">Email</label>
+        <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="200">
+      </div>
+    </div>
+    <div class="contact-field">
+      <label for="contact-message">Message</label>
+      <textarea id="contact-message" name="message" rows="6" required maxlength="5000"></textarea>
+    </div>
+    <div class="contact-actions">
+      <button type="submit" class="contact-submit">Send message</button>
+      <p class="contact-status" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+</section>
+
     </main>
     <footer class="container">
     <div class="footer-content">
@@ -333,6 +371,7 @@
 </footer>
 
     <script src="/Scripts/NavMenu.js" defer></script>
+    <script src="/Scripts/ContactForm.js" defer></script>
     <button class="back-to-top" type="button" aria-label="Return to top">
       <svg class="icon icon-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V5M6 11l6-6 6 6"/></svg>
     </button>
