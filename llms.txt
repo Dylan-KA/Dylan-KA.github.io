@@ -2,7 +2,7 @@
 
 > Game developer and full-stack web developer based in Sydney, NSW, Australia, with a Bachelor of Science in Games Development (Distinction) from UTS. Builds games in Unity and Unreal, plus web and mobile apps, with one year of professional full-stack experience.
 
-Dylan's background in games development gives him a strong foundation in problem-solving, performance, and user experience, which carries over into web, mobile, and software projects. This site is a portfolio: an About section, awards, and a catalogue of projects grouped by discipline (games, web, mobile, 3D modelling/animation, other).
+Making games taught him to track down stubborn bugs, keep things running fast and notice when something is awkward to use, and he brings those habits to web and mobile work. This site is a portfolio: an About section, awards, and a catalogue of projects grouped by discipline (games, web, mobile, 3D modelling/animation, other).
 
 ## Pages
 
